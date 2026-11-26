@@ -1,0 +1,3381 @@
+(function(){'use strict';
+const MANIFEST=[{"p":"assets/anim/cat.win.pack.mp4","s":196693,"v":"90ef2da1"},{"p":"assets/anim/cat.win.webm","s":340270,"v":"498de77d"},{"p":"assets/anim/caterpillar.win.pack.mp4","s":126150,"v":"0e05167a"},{"p":"assets/anim/caterpillar.win.webm","s":238569,"v":"f347ca8f"},{"p":"assets/anim/clubs.win.pack.mp4","s":136433,"v":"822561ae"},{"p":"assets/anim/clubs.win.webm","s":287902,"v":"e97111fb"},{"p":"assets/anim/crown.win.pack.mp4","s":122427,"v":"d899c765"},{"p":"assets/anim/crown.win.webm","s":316110,"v":"fb71031d"},{"p":"assets/anim/diamonds.win.pack.mp4","s":119610,"v":"61b318f7"},{"p":"assets/anim/diamonds.win.webm","s":246288,"v":"5bce4429"},{"p":"assets/anim/hat.win.pack.mp4","s":171592,"v":"7deae1a2"},{"p":"assets/anim/hat.win.webm","s":397311,"v":"395e48a1"},{"p":"assets/anim/hearts.win.pack.mp4","s":115338,"v":"d3db8eb9"},{"p":"assets/anim/hearts.win.webm","s":237192,"v":"afd31148"},{"p":"assets/anim/hole.win.pack.mp4","s":268201,"v":"c18c2ccf"},{"p":"assets/anim/hole.win.webm","s":531091,"v":"23bd4272"},{"p":"assets/anim/rabbit.bait.pack.mp4","s":1363210,"v":"b672281c"},{"p":"assets/anim/rabbit.bait.webm","s":2150110,"v":"1063c2e6"},{"p":"assets/anim/rabbit.bigwin.pack.mp4","s":1470015,"v":"6e22dd72"},{"p":"assets/anim/rabbit.bigwin.webm","s":2690848,"v":"0168fbab"},{"p":"assets/anim/rabbit.bored.pack.mp4","s":1502810,"v":"7dcfbf84"},{"p":"assets/anim/rabbit.bored.webm","s":2435694,"v":"52fb1a1f"},{"p":"assets/anim/rabbit.drink.pack.mp4","s":1874022,"v":"76c8c72c"},{"p":"assets/anim/rabbit.drink.webm","s":3432189,"v":"68f08725"},{"p":"assets/anim/rabbit.flinch.pack.mp4","s":1620561,"v":"2b08ab64"},{"p":"assets/anim/rabbit.flinch.webm","s":2653033,"v":"a530e6c4"},{"p":"assets/anim/rabbit.idle.pack.mp4","s":1416906,"v":"2f902462"},{"p":"assets/anim/rabbit.idle.webm","s":2088183,"v":"d30011a4"},{"p":"assets/anim/rabbit.max.pack.mp4","s":1955864,"v":"7d3ce556"},{"p":"assets/anim/rabbit.max.webm","s":4333202,"v":"aad668ed"},{"p":"assets/anim/rabbit.multi.pack.mp4","s":1408571,"v":"d7a4dc69"},{"p":"assets/anim/rabbit.multi.webm","s":2496193,"v":"e7a22521"},{"p":"assets/anim/rabbit.throw.pack.mp4","s":1533426,"v":"25a9b833"},{"p":"assets/anim/rabbit.throw.webm","s":2795550,"v":"2b563d89"},{"p":"assets/anim/spades.win.pack.mp4","s":94758,"v":"ff7b4149"},{"p":"assets/anim/spades.win.webm","s":182258,"v":"b19cc63a"},{"p":"assets/anim/watch.win.pack.mp4","s":188246,"v":"cbd26d0f"},{"p":"assets/anim/watch.win.webm","s":366772,"v":"03265f71"},{"p":"assets/audio/bagChime.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/bagChime.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/bagSlap.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/bagSlap.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/bagTrigger.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/bagTrigger.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/bigOrder.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/bigOrder.ogg","s":91421,"v":"620f3e88"},{"p":"assets/audio/broke.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/broke.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/buyCancel.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/buyCancel.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/buyConfirm.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/buyConfirm.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/clang.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/clang.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/click.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/click.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/countBell.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/countBell.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/countBoom.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/countBoom.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/deposit.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/deposit.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/fanfare0.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare0.ogg","s":91421,"v":"cd672746"},{"p":"assets/audio/fanfare1.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare1.ogg","s":91421,"v":"43849f2a"},{"p":"assets/audio/fanfare2.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare2.ogg","s":91421,"v":"a08cbf00"},{"p":"assets/audio/fanfare3.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare3.ogg","s":91421,"v":"32b036d8"},{"p":"assets/audio/fanfare4.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare4.ogg","s":91421,"v":"f59a9e5b"},{"p":"assets/audio/lastTick.mp3","s":5060,"v":"9006ff0e"},{"p":"assets/audio/lastTick.ogg","s":6997,"v":"16b8ecbd"},{"p":"assets/audio/line.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/line.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/lose.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/lose.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/musicBase.mp3","s":467741,"v":"166e6d5f"},{"p":"assets/audio/musicBase.ogg","s":343241,"v":"6ca43804"},{"p":"assets/audio/musicRush.mp3","s":384045,"v":"67db6d68"},{"p":"assets/audio/musicRush.ogg","s":272824,"v":"35f43c4e"},{"p":"assets/audio/ping.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/ping.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/reelStop.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/reelStop.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/rush1.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush1.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush2.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush2.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush3.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush3.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rushEnd.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/rushEnd.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/sizzle.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/sizzle.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/spin.mp3","s":6941,"v":"f757ea0b"},{"p":"assets/audio/spin.ogg","s":7763,"v":"a0aec648"},{"p":"assets/audio/spinBed.mp3","s":56886,"v":"3eb7e280"},{"p":"assets/audio/spinBed.ogg","s":42184,"v":"1c250e3d"},{"p":"assets/audio/splat.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/splat.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/tease.mp3","s":18853,"v":"c4d4d51a"},{"p":"assets/audio/tease.ogg","s":13892,"v":"f3df1465"},{"p":"assets/audio/tick.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/tick.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/watchVanish.mp3","s":6941,"v":"b4144b1f"},{"p":"assets/audio/watchVanish.ogg","s":8100,"v":"fb96b083"},{"p":"assets/audio/whoosh.mp3","s":5687,"v":"d7aed6b5"},{"p":"assets/audio/whoosh.ogg","s":7596,"v":"4172d321"},{"p":"assets/audio/winSmall.mp3","s":7881,"v":"66172600"},{"p":"assets/audio/winSmall.ogg","s":9384,"v":"c3e4536f"},{"p":"assets/audio/winTiny.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/winTiny.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/bg/base.webp","s":193618,"v":"7b6a4f98"},{"p":"assets/letters/curious.webp","s":208172,"v":"e04f207b"},{"p":"assets/letters/curiouser.webp","s":162110,"v":"639b1332"},{"p":"assets/letters/digits.json","s":460,"v":"9c5fee84"},{"p":"assets/letters/digits.webp","s":153782,"v":"0fea8162"},{"p":"assets/letters/down-the-rabbit-hole.webp","s":132270,"v":"4f1393b0"},{"p":"assets/letters/drink-me.webp","s":178894,"v":"d61d83cc"},{"p":"assets/letters/hole-wipe.webp","s":363846,"v":"aa9a6ae3"},{"p":"assets/letters/mad-as-a-hatter.webp","s":152272,"v":"7d26be0a"},{"p":"assets/letters/mad-tea-party.webp","s":200118,"v":"24c7f946"},{"p":"assets/letters/now-or-never.webp","s":152692,"v":"af1cd0b9"},{"p":"assets/letters/off-the-clock.webp","s":150626,"v":"413a6bb9"},{"p":"assets/letters/off-with-their-heads.webp","s":135808,"v":"abc1b92b"},{"p":"assets/letters/running-late.webp","s":156078,"v":"3a8ba806"},{"p":"assets/letters/times-up.webp","s":162922,"v":"2d11c53f"},{"p":"assets/loader/hooligans-logo.webp","s":13818,"v":"10e92930"},{"p":"assets/loader/title-hood.svg","s":3133,"v":"51565af7"},{"p":"assets/rabbit/clips.json","s":1179,"v":"2bcadd2f"},{"p":"assets/rabbit/pose-bait.webp","s":73966,"v":"e7ac4f36"},{"p":"assets/rabbit/pose-bigwin.webp","s":76654,"v":"8d9c6d21"},{"p":"assets/rabbit/pose-bored.webp","s":81636,"v":"0b632c79"},{"p":"assets/rabbit/pose-drink.webp","s":123868,"v":"7a18d9ed"},{"p":"assets/rabbit/pose-flinch.webp","s":75522,"v":"c3acb71c"},{"p":"assets/rabbit/pose-idle.webp","s":82254,"v":"1f54cae5"},{"p":"assets/rabbit/pose-max.webp","s":104764,"v":"8bebd142"},{"p":"assets/rabbit/pose-multi.webp","s":68604,"v":"817a9d61"},{"p":"assets/rabbit/pose-throw.webp","s":80168,"v":"826db607"},{"p":"assets/scenes/curious-p.webp","s":148204,"v":"f2b59390"},{"p":"assets/scenes/curious.webp","s":173512,"v":"e3c7c51a"},{"p":"assets/scenes/curiouser-p.webp","s":155280,"v":"c4e3a0fa"},{"p":"assets/scenes/curiouser.webp","s":201244,"v":"bbd3d651"},{"p":"assets/scenes/end-p.webp","s":106088,"v":"a82d5277"},{"p":"assets/scenes/end.webp","s":283492,"v":"f3210285"},{"p":"assets/scenes/hatter-p.webp","s":91224,"v":"8f68c258"},{"p":"assets/scenes/hatter.webp","s":255148,"v":"2dce4a5e"},{"p":"assets/scenes/intro-1-p.webp","s":79602,"v":"87f015da"},{"p":"assets/scenes/intro-1.webp","s":192676,"v":"7f30aa5c"},{"p":"assets/scenes/intro-2-p.webp","s":91396,"v":"b0b215e8"},{"p":"assets/scenes/intro-2.webp","s":258910,"v":"1db13a43"},{"p":"assets/scenes/intro-3-p.webp","s":163264,"v":"1c7b0282"},{"p":"assets/scenes/intro-3.webp","s":162294,"v":"8441356a"},{"p":"assets/scenes/max-p.webp","s":164476,"v":"2e9f79fd"},{"p":"assets/scenes/max.webp","s":205390,"v":"338b3734"},{"p":"assets/scenes/offclock-p.webp","s":90842,"v":"1c186f41"},{"p":"assets/scenes/offclock.webp","s":242890,"v":"00bdd192"},{"p":"assets/sprite/cat.win.0.webp","s":122154,"v":"85eba591"},{"p":"assets/sprite/caterpillar.win.0.webp","s":84366,"v":"05a0df48"},{"p":"assets/sprite/clubs.win.0.webp","s":71776,"v":"e78e6cd0"},{"p":"assets/sprite/crown.win.0.webp","s":76174,"v":"f2111f07"},{"p":"assets/sprite/diamonds.win.0.webp","s":78024,"v":"3815205e"},{"p":"assets/sprite/hat.win.0.webp","s":100354,"v":"ee0e5a2a"},{"p":"assets/sprite/hearts.win.0.webp","s":60174,"v":"b4028d9f"},{"p":"assets/sprite/hole.win.0.webp","s":97914,"v":"ca13e48a"},{"p":"assets/sprite/rabbit.bait.0.webp","s":576812,"v":"8a6b40b5"},{"p":"assets/sprite/rabbit.bigwin.0.webp","s":654260,"v":"affc2eec"},{"p":"assets/sprite/rabbit.bored.0.webp","s":626640,"v":"1af4b2ec"},{"p":"assets/sprite/rabbit.drink.0.webp","s":751390,"v":"6fe113d4"},{"p":"assets/sprite/rabbit.flinch.0.webp","s":682176,"v":"7090b1a0"},{"p":"assets/sprite/rabbit.idle.0.webp","s":656028,"v":"d037bda1"},{"p":"assets/sprite/rabbit.max.0.webp","s":787766,"v":"708ee6c0"},{"p":"assets/sprite/rabbit.multi.0.webp","s":602136,"v":"698d5ad7"},{"p":"assets/sprite/rabbit.throw.0.webp","s":627782,"v":"16ed0c30"},{"p":"assets/sprite/spades.win.0.webp","s":54808,"v":"bb64f349"},{"p":"assets/sprite/watch.win.0.webp","s":119996,"v":"4bf8dbb0"},{"p":"assets/stage5/bg-1.webp","s":295990,"v":"cc793d97"},{"p":"assets/stage5/bg-2.webp","s":304908,"v":"7d78371d"},{"p":"assets/stage5/bg-3.webp","s":330392,"v":"367d1ebb"},{"p":"assets/stage5/logo.webp","s":169202,"v":"2b4458d2"},{"p":"assets/stage5/tier-big.webp","s":318384,"v":"485a0578"},{"p":"assets/stage5/tier-huge.webp","s":348566,"v":"c1cc3c58"},{"p":"assets/stage5/tier-max.webp","s":411556,"v":"9b951b6f"},{"p":"assets/stage5/title-1.webp","s":104070,"v":"1e510388"},{"p":"assets/stage5/title-2.webp","s":88288,"v":"593c7de0"},{"p":"assets/stage5/title-3.webp","s":95536,"v":"11022b53"},{"p":"assets/sym/cat.webp","s":40178,"v":"bae5515e"},{"p":"assets/sym/caterpillar.webp","s":30128,"v":"351cbd70"},{"p":"assets/sym/clubs.webp","s":29762,"v":"390185a0"},{"p":"assets/sym/crown.webp","s":30552,"v":"087bc0ee"},{"p":"assets/sym/diamonds.webp","s":24882,"v":"eeafb71a"},{"p":"assets/sym/hat.webp","s":35206,"v":"21b17c35"},{"p":"assets/sym/hearts.webp","s":26828,"v":"ddcaa88a"},{"p":"assets/sym/hole.webp","s":48936,"v":"1ff41e49"},{"p":"assets/sym/spades.webp","s":21542,"v":"c2b723ab"},{"p":"assets/sym/watch-red.webp","s":57968,"v":"12936955"},{"p":"assets/sym/watch.webp","s":59620,"v":"7fd91458"},{"p":"assets/ui/btn-auto.webp","s":7484,"v":"41b880dd"},{"p":"assets/ui/btn-info.webp","s":3628,"v":"a65e9629"},{"p":"assets/ui/btn-menu.webp","s":4958,"v":"e2a2767d"},{"p":"assets/ui/btn-minus.webp","s":4036,"v":"03437af3"},{"p":"assets/ui/btn-plus.webp","s":4686,"v":"837da8d3"},{"p":"assets/ui/btn-settings.webp","s":6618,"v":"b13ce3e1"},{"p":"assets/ui/btn-sound.webp","s":5982,"v":"d8002674"},{"p":"assets/ui/btn-spin.webp","s":15088,"v":"fefbc239"},{"p":"assets/ui/btn-turbo.webp","s":5906,"v":"542d88d7"},{"p":"assets/ui/frame.webp","s":115050,"v":"3e7ce229"},{"p":"assets/ui/layout.json","s":3416,"v":"2992906c"},{"p":"assets/ui/plate-1.webp","s":6110,"v":"b4a06524"},{"p":"assets/ui/plate-2.webp","s":5794,"v":"b29f4c11"},{"p":"assets/ui/plate-3.webp","s":5404,"v":"dd9da9c6"},{"p":"assets/ui/slab.webp","s":6518,"v":"6cc7607f"}];
+// ---- 00-config.js
+// API base: ?rgs= (local testing), else FRIES5_RGS at build time, else the live casino.
+const Q = new URLSearchParams(location.search);
+const LIVE_RGS = 'https://sk8.pred2upredictions.top';
+const BUILD_RGS = 'https://sk8.pred2upredictions.top';
+const LOCAL_PAGE = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+function pickRgs() { const q = Q.get('rgs'); if (LOCAL_PAGE && q && /^https?:\/\//.test(q)) return q.replace(/\/+$/, ''); return BUILD_RGS.startsWith('http') ? BUILD_RGS : LIVE_RGS; }
+const RGS = pickRgs();
+const TEST_SPEED = LOCAL_PAGE && +Q.get('speed') > 0 ? +Q.get('speed') : 1;   // ?speed=0.1 runs the animations 10x faster, local pages only
+// The game no longer follows the device's "Reduce Motion" setting (Oz 2026-11-22: on his phone "most animations are broken, we
+// don't see the graffiti can, and the timing is weird"). With that setting on, the game used to drop the spray can, freeze Hank,
+// stop the symbol animations and shorten pauses, which reads as a broken game, not a calmer one. A slot is its animation; every
+// device now gets the same game. RM stays as a constant so the reduced paths are easy to bring back behind a setting.
+const RM = false;
+const UA = navigator.userAgent;
+const APPLE_MOBILE = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const SAFARI = /^((?!chrome|android|crios|fxios|edg).)*safari/i.test(UA);
+// Safari paints a layer taller than 2048 device pixels in tiles, and an iPhone short of memory lets tiles go blank while the layer moves:
+// a reel strip was 20 symbols tall (about 4200 px on an iPhone), so its symbols vanished mid-spin. Each symbol gets a small layer of its own there (css .own-layers);
+// the slam-down drop (art pass 2) moves each symbol on its own, so this still holds.
+if (APPLE_MOBILE || SAFARI || Q.has('ownlayers')) document.documentElement.classList.add('own-layers');
+let STILLS = Q.has('stills');   // held poses and CSS squash instead of clips
+let PACKED = !STILLS && LOCAL_PAGE && Q.has('packed');   // H.264 clips with alpha packed beside the colour: kept for testing only (?packed=1 on local pages)
+let SPRITES = !STILLS && !PACKED && (APPLE_MOBILE || SAFARI || (LOCAL_PAGE && Q.has('sprites')));   // no VP9 alpha: WebP sprite sheets, no video decoder at all; ?sprites=1 forces it on local pages
+
+const API = 1e6;
+const SID_KEY = 'timesup.sid', BET_KEY = 'timesup.bet', MUTE_KEY = 'timesup.mute', TURBO_KEY = 'timesup.turbo', VOL_KEY = 'timesup.vol';
+const SID_RE = /^[A-Za-z0-9_-]{16,64}$/;
+const SYM = ['hat','cat','crown','caterpillar','hearts','spades','clubs','diamonds','hole','watch'];
+const PREMIUM = 4;   // symbols 0 to 3 are the Wonderland characters; 4 to 7 the card guards
+const SYMBOL_NAME = { 0: "Hatter's Hat", 1: 'Cheshire Cat', 2: "Queen's Crown", 3: 'Caterpillar', 4: 'Hearts Guard', 5: 'Spades Guard', 6: 'Clubs Guard', 7: 'Diamonds Guard', 8: 'Rabbit Hole', 9: 'Stopwatch' };   // the math still calls these by the FRIES food names; only what the player reads changes
+const LOOPED = new Set([]);   // the Rabbit's bait clip plays once (FRIES looped its tease)
+const BORED_AFTER = 8000, DRINK_MIN = 20000, DRINK_SPAN = 20000;   // Time's Up: bored after 8 s with no spin (once per wait), a Drink Me sip every 20 to 40 s of idle
+const SCRATCH_MIN = 9000, SCRATCH_SPAN = 7000;   // Hank breathes at rest, and every 9 to 16 seconds scratches or wipes his hands on his apron (was a frozen frame and one scratch every 22 to 38 s; player feedback: the mascot is lifeless)
+const BG_OF_TIER = { 0: 'base', 1: 'hole', 2: 'tea', 3: 'heads' };
+const THEME_OF_TIER = { 0: 'theme-base', 1: 'theme-hole', 2: 'theme-tea', 3: 'theme-heads' };
+const WIN_TIERS = [[10, 'Curious'], [50, 'Curiouser'], [250, 'Mad As A Hatter'], [1000, 'Off The Clock']];   // the top tier, Time's Up, is the max win
+const MAX_TIER_NAME = "Time's Up";
+// the three bonuses, by the math's Rush tier (3, 4 or 5 Rabbit Holes); the math still sends the FRIES Rush names
+const BONUS = { 1: { name: 'Down The Rabbit Hole', holes: 3 }, 2: { name: 'Mad Tea Party', holes: 4 }, 3: { name: 'Off With Their Heads', holes: 5 } };
+const bonusName = r => (r && BONUS[r.tier] ? BONUS[r.tier].name : (r && r.name) || '');
+const LOTTERY = new Set(['BON']);
+const BUY_ORDER = ['SALT', 'ORDER', 'BON', 'LUNCH', 'DINNER'];
+const ARMABLE = new Set(['SALT', 'ORDER', 'BON']);   // buys that stay on, spin after spin
+const ARM_CONFIRM = new Set(['ORDER', 'BON']);   // the dear ones ask once before they switch on (Oz 2026-11-18: the Secret Menu buys are switches too)
+// Time's Up v1 math facts for the rules page (times-up-v1.json): the values a watch can show (weight above 0), the timers per
+// bonus and tier, and what each bonus opens with. The API does not send these.
+const TU_RULES = {
+  values: { S: [1, 2, 3], M: [5, 10, 15, 20, 25, 50], L: [25, 50, 75, 100, 250] },
+  timers: { 1: { S: 3, M: 2, L: 1 }, 2: { S: 4, M: 3, L: 2 }, 3: { S: 5, M: 4, L: 3 } },
+  openers: { 1: '1 Small watch, timer 2', 2: '1 Small watch, timer 2, and 1 Medium watch, timer 5', 3: 'a full row of 5 watches, timer 4 each' },
+};
+
+// ---- 10-util.js
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private window: keep going without it */ } },
+};
+
+// One clock for every pause: turbo and a slam (press Spin while it plays) shorten pauses already running.
+const TURBO = 2.2;
+// sup = Super Turbo: turbo pace, and every reel lands at the same moment.
+// hold = Spin or Space is being held down: a temporary Super Turbo for as long as it is held (Oz 2026-11-21: "like a hold down for
+// turbo button"). It does not touch the player's own speed setting, which is kept in _turbo and _sup.
+const Time = { _turbo: false, _sup: false, hold: false, slam: false,
+  get turbo() { return this._turbo || this.hold; }, set turbo(v) { this._turbo = !!v; },
+  get sup() { return this._sup || this.hold; }, set sup(v) { this._sup = !!v; } };
+// how much faster than written a Hank clip runs right now: the same clock as every pause (turbo, and a skip's x6), so his arm and
+// the baskets it throws stay together when a spin is skipped (Oz 2026-11-21). Browsers play video up to 16x.
+// A skip no longer runs him nine times as fast: that read as Hank "tweaking out" (Oz 2026-11-23). His clip goes up to about three
+// times its pace at most, and the baskets wait for his arm (Hank.reach), so the two still leave together.
+const clipSpeed = (r, cap) => Math.min(cap || 3.2, r * turboRate() * (Time.slam ? 1.6 : 1));   // cap: a dud throw may run faster (art pass)
+const turboRate = () => (Time.turbo ? TURBO : 1);   // the factor video clips use, so a clip and its wait stay together
+const rate = () => turboRate() * (Time.slam ? 6 : 1) / TEST_SPEED;
+async function wait(ms) { let left = ms; while (left > 0) { const r = rate(), step = Math.min(left / r, 30); await sleep(Math.max(step, 1)); left -= Math.max(step, 1) * r; } }
+
+const fmtMoney = units => (units / API).toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const fmtX = x => (+x).toLocaleString('en-US', { minimumFractionDigits: (+x >= 100 || Number.isInteger(+x)) ? 0 : 2, maximumFractionDigits: +x >= 100 ? 0 : 2 }) + 'x';   // 25,000x and 36.05x, never 25,000.00x
+const fmtPrice = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'x';
+const fmtPlain = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+const tokenText = v => v === 1 ? '' : 'x' + v;   // Time's Up: a plain watch shows no number   // a plain basket has no multiplier to show: x1 is not an allowed value
+
+// long numbers shrink to fit their ticket instead of being cut off
+function fitText(e, text, room) { e.textContent = text; e.style.setProperty('--k', Math.min(1, room / text.length).toFixed(3)); }
+
+const TRACE = [];
+function trace(ev, data) { TRACE.push({ ev, data, t: Math.round(performance.now()) }); if (!LOCAL_PAGE && TRACE.length > 4000) TRACE.splice(0, 1000); }
+
+const toastEl = () => $('toast'); let toastT = 0;
+function toast(msg, ms = 3200, sticky = false) { const t = toastEl(); t.textContent = msg; t.classList.add('on'); trace('toast', msg); clearTimeout(toastT); if (!sticky) toastT = setTimeout(() => t.classList.remove('on'), ms); }
+function toastClear() { clearTimeout(toastT); toastEl().classList.remove('on'); }
+
+// ---- 20-api.js
+// Server client. Every number the player sees about money starts here.
+class ApiError extends Error { constructor(code, status, message) { super(message || code); this.code = code; this.status = status; } }
+
+const CALL_TIMEOUT_MS = 20000;
+async function rawCall(path, body) {
+  // a hung request counts as a lost connection: the caller asks the server what happened
+  const signal = AbortSignal.timeout ? AbortSignal.timeout(CALL_TIMEOUT_MS) : undefined;
+  let res;
+  try {
+    res = await fetch(RGS + path, Object.assign({ signal }, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {}));
+  } catch (e) { throw new ApiError('ERR_NET', 0, e && e.name === 'TimeoutError' ? 'timeout' : 'network'); }
+  const j = await res.json().catch(() => null);
+  if (!j && signal && signal.aborted) throw new ApiError('ERR_NET', 0, 'timeout');
+  if (!res.ok || !j || j.error) throw new ApiError((j && j.code) || 'ERR_HTTP', res.status, j && j.message);
+  return j;
+}
+
+// ERR_RATE: the contract says wait 60ms and retry. The player sees it if it keeps happening.
+async function apiCall(path, body) {
+  for (let i = 0; ; i++) {
+    try { return await rawCall(path, body); }
+    catch (e) {
+      if (e.code !== 'ERR_RATE' || i >= 20) throw e;
+      if (i >= 1) toast('The server is busy. Retrying...', 1500);
+      trace('rateRetry', { path, i });
+      await sleep(60 + i * 40);
+    }
+  }
+}
+
+function makeSid() { const b = new Uint8Array(12); crypto.getRandomValues(b); return 't' + Array.from(b, x => x.toString(16).padStart(2, '0')).join(''); }
+function loadSid() {
+  let id = store.get(SID_KEY);
+  if (!id || id[0] !== 't' || !SID_RE.test(id)) { id = makeSid(); store.set(SID_KEY, id); }
+  return id;
+}
+
+const Server = {
+  sid: null,
+  game: () => apiCall('/game?game=timesup'),
+  auth: () => apiCall('/wallet/authenticate', { sessionID: Server.sid }),
+  deposit: amount => apiCall('/wallet/deposit', { sessionID: Server.sid, amount }),
+  play: (mode, amount, cost) => apiCall('/wallet/play', { sessionID: Server.sid, mode, amount, cost }),
+  endRound: () => apiCall('/wallet/end-round', { sessionID: Server.sid }),
+  balance: () => apiCall('/wallet/balance', { sessionID: Server.sid }),
+  history: () => apiCall('/wallet/history', { sessionID: Server.sid, limit: 100 }),
+};
+
+const ERR_TEXT = {
+  ERR_IPB: 'Not enough play money for that.',
+  ERR_GEN: 'Server error. No money moved. Try again.',
+  ERR_GLE: 'The casino is full right now. Try again in a while.',
+  ERR_RATE: 'Too many spins at once. Give it a second.',
+  ERR_NET: 'Cannot reach the server. Check your connection.',
+  ERR_HTTP: 'The server sent something unexpected. Try again.',
+  ERR_IS: 'Your session was not found. Reconnecting...',
+  ERR_STALE: 'The menu just changed. Nothing was charged. Check the new price and try again.',
+  GAME_DOWN: 'The game is down for a moment. Nothing was charged. Try again soon.',
+};
+function errText(e) {
+  if (e.code === 'ERR_GLE' && e.status !== 429) return 'You reached the $1,000,000 play-money limit.';
+  return ERR_TEXT[e.code] || ('Server said no: ' + (e.message || e.code));
+}
+
+// ---- 30-audio.js
+// Sounds. Sound effects: ElevenLabs takes brought in by tools/sfx/import_el.py. Music: Suno tracks cut by tools/sfx/suno_loop.py (both 2026-11-18; the code-made set from tools/sfx/make_all.py is in git history):
+// no samples, nothing downloaded, nothing to license. They arrive after the board is up (loadLateAssets) and are
+// decoded once the first tap has started audio. Until a sound's file is in, its old synthesised version plays instead.
+// the music sits above the effects (Oz 2026-11-18): at the default sliders it plays at 0.44, the effects bus at 0.33
+const MASTER_VOL = 0.55, SFX_GAIN = 0.6, MUSIC_GAIN = 1.0, MUSIC_KEY = 'timesup.music', MUSIC_VOL_KEY = 'timesup.musicvol';
+const STAMPEDE_PEAK = 1.38;   // seconds into stampede.ogg where the crowd is loudest
+const AUDIO_EXT = (() => { try { const a = document.createElement('audio'); return a.canPlayType('audio/ogg; codecs="vorbis"') === 'probably' ? 'ogg' : 'mp3'; } catch (e) { return 'mp3'; } })();
+// loop files hold LOOP_PAD seconds of wrap-around on both ends; the loop itself is exactly this long (tools/sfx/loops.json)
+const LOOP_PAD = 0.25, LOOPS = { spinBed: 3, sizzleBed: 5, musicBase: 38.400091, musicRush: 31.438707 };   // Time's Up: base-4 and bonus-4 (audio/loops, cut by suno_loop.py), the 3 s ElevenLabs spinBed
+// a loop file may carry the song's own opening before the loop (tools/sfx/suno_loop.py ... intro): it plays once, then the loop holds
+const LOOP_INTRO = {};
+const Sfx = {
+  ctx: null, master: null, noise: null, muted: store.get(MUTE_KEY) === '1', vol: (v => (v === null || v === undefined || v === '' || isNaN(+v)) ? 1 : Math.max(0, Math.min(1, +v / 100)))(store.get(VOL_KEY)), beds: new Set(),
+  musicOn: store.get(MUSIC_KEY) !== '0', musicBus: null, sfxBus: null, music: null, musicWant: 'musicBase',
+  files: {}, busy: {}, buf: {}, stats: {}, fallbacks: {},
+  // one Sound switch over everything (Engine guideline 107: a single control has to silence all audio); the two switches under it stay as they were
+  soundOn: store.get('timesup.sound') !== '0',
+  setSound(on) { this.soundOn = !!on; store.set('timesup.sound', on ? '1' : '0'); this._apply(); this.setMusicVolume(this.musicVol * 100); this._musicSync(); },
+  _level() { return this.muted || !this.soundOn ? 0 : MASTER_VOL * this.vol; },
+  // music has its own level and its own switch: the Sound effects switch and slider do not touch it (Oz 2026-11-18)
+  musicVol: (v => (v === null || v === undefined || v === '' || isNaN(+v)) ? 0.8 : Math.max(0, Math.min(1, +v / 100)))(store.get(MUSIC_VOL_KEY)),
+  _musicLevel() { return this.musicOn && this.soundOn ? MUSIC_GAIN * MASTER_VOL * this.musicVol : 0; },
+  init() {
+    if (this.ctx) { if (this.ctx.state !== 'running') this.ctx.resume().then(() => this._musicSync()).catch(() => {}); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try {
+      const c = this.ctx = new AC();
+      const comp = c.createDynamicsCompressor(); comp.connect(c.destination);
+      this.master = c.createGain(); this.master.gain.value = this._level(); this.master.connect(comp);
+      this.sfxBus = c.createGain(); this.sfxBus.gain.value = SFX_GAIN; this.sfxBus.connect(this.master);
+      this.musicBus = c.createGain(); this.musicBus.gain.value = this._musicLevel(); this.musicBus.connect(comp);   // past the master, so only its own controls move it
+      const len = c.sampleRate * 1.2 | 0, buf = this.noise = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      // iPhone: a silent buffer started inside the first tap unlocks the context for good
+      const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, c.sampleRate); s.connect(c.destination); s.start(0);
+      if (c.state !== 'running') c.resume().then(() => this._musicSync()).catch(() => {}); else this._musicSync();
+      Object.keys(this.files).forEach(n => this._decode(n));
+    } catch (e) { this.ctx = null; }
+  },
+  suspend() { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {}); },
+  setMuted(m) {
+    this.muted = m; store.set(MUTE_KEY, m ? '1' : '0'); this._apply();
+  },
+  setVolume(pct) { this.vol = Math.max(0, Math.min(1, pct / 100)); store.set(VOL_KEY, Math.round(pct)); this._apply(); },
+  setMusicVolume(pct) { this.musicVol = Math.max(0, Math.min(1, pct / 100)); store.set(MUSIC_VOL_KEY, Math.round(pct)); if (this.musicBus) { const t = this.ctx.currentTime, g = this.musicBus.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this._musicLevel(), t + 0.03); } },
+  setMusic(on) {
+    this.musicOn = !!on; store.set(MUSIC_KEY, on ? '1' : '0');
+    if (this.musicBus) { const t = this.ctx.currentTime, g = this.musicBus.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this._musicLevel(), t + 0.3); }
+    this._musicSync();
+  },
+  _apply() {
+    if (!this.master) return;
+    const t = this.ctx.currentTime, g = this.master.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this._level(), t + 0.03);
+  },
+  _ok() { return this.ctx && this.ctx.state === 'running' && !this.muted && this.soundOn; },
+  _pitch() { return 1 + (Math.random() - .5) * .08; },   // about 4 percent either way, so repeats do not sound stamped
+
+  // ---- the made sounds: files in, decoded, played ----
+  // called by loadLateAssets for each assets/audio/ file in this browser's format
+  attach(p) {
+    const m = /([\w-]+)\.(ogg|mp3)$/.exec(p); if (!m) return;
+    this.files[m[1]] = Assets.url(p); if (Assets.blobs && Assets.blobs[p]) (this.blobs || (this.blobs = {}))[m[1]] = Assets.blobs[p];
+    if (this.ctx) this._decode(m[1]);
+  },
+  // Decoding is queued, two files at a time: the base-game music first (it has to be playing when the game opens), short sounds next, the Rush music last. All 38 at once on the first tap
+  // made a phone stutter through its first spins (Oz 2026-11-18: reels blinking while spinning).
+  _decode(name) {
+    if (this.buf[name] || this.busy[name] || !this.files[name]) return;
+    const q = this._q || (this._q = []); if (!q.includes(name)) { if (name === 'musicBase') q.unshift(name); else if (name.startsWith('music')) q.push(name); else { const i = q.findIndex(n => n.startsWith('music')); q.splice(i < 0 ? q.length : i, 0, name); } }
+    this._pump();
+  },
+  _pump() {
+    const q = this._q || []; this._run = this._run || 0;
+    while (this._run < 2 && q.length) { const n = q.shift(); if (this.buf[n] || this.busy[n]) continue; this._run++; this._decodeNow(n).then(() => { this._run--; this._pump(); }); }
+  },
+  _decodeNow(name) {
+    const c = this.ctx; this.busy[name] = true;
+    const bl = this.blobs && this.blobs[name];   // read the downloaded file straight from memory; fetching its blob: address is blocked on Stake Engine
+    return (bl && bl.arrayBuffer ? bl.arrayBuffer() : fetch(this.files[name]).then(r => r.arrayBuffer())).then(ab => new Promise((ok, no) => { const p = c.decodeAudioData(ab, ok, no); if (p && p.catch) p.catch(no); }))
+      .then(b => { this.buf[name] = b; if (name.startsWith('music')) this._musicSync(); })
+      .catch(e => { trace('audioDecodeFailed', name + ': ' + String(e && (e.message || e)).slice(0, 120) + ' @ ' + String(this.files[name]).slice(0, 80)); })
+      .then(() => { this.busy[name] = false; });
+  },
+  // one buffer through the effects bus. Returns false when the file is not in yet, so the caller plays the synth instead.
+  _play(name, { rate = 1, vol = 1, at = 0, vary = false } = {}) {
+    if (!this._ok()) return true;   // muted or not started: nothing plays, and no fallback either
+    const b = this.buf[name]; if (!b) { this.fallbacks[name] = (this.fallbacks[name] || 0) + 1; return false; }
+    if (vary) { rate *= 1 + (Math.random() - .5) * .07; vol *= 0.85 + Math.random() * .15; }
+    const c = this.ctx, s = c.createBufferSource(), g = c.createGain();
+    s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol;
+    s.connect(g); g.connect(this.sfxBus); s.start(c.currentTime + at);
+    const live = { name, s, g }; (this.live || (this.live = new Set())).add(live);
+    s.onended = () => { this.live.delete(live); s.disconnect(); g.disconnect(); };
+    this.stats[name] = (this.stats[name] || 0) + 1;
+    return true;
+  },
+  // a seamless loop: plays from LOOP_PAD to LOOP_PAD + its length, which is seamless even with an MP3 decoder's offset
+  _loop(name, vol, bus, from) {
+    const c = this.ctx, b = this.buf[name], I = LOOP_INTRO[name] || 0, L = Math.min(LOOPS[name], b.duration - LOOP_PAD - I - 0.01);
+    const s = c.createBufferSource(), g = c.createGain(), t = c.currentTime;
+    s.buffer = b; s.loop = true; s.loopStart = LOOP_PAD + I; s.loopEnd = LOOP_PAD + I + L;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.05);
+    s.connect(g); g.connect(bus); s.start(t, LOOP_PAD + (from === undefined ? I + Math.random() * L : from));   // from 0 = from the top, the intro included
+    this.stats[name] = (this.stats[name] || 0) + 1;
+    return { s, g };
+  },
+  // a held bed that fades in and out; returns its stop. Runs muted too, so unmuting mid-bed just works.
+  _bedFile(name, synth) {
+    if (!this.ctx || this.ctx.state !== 'running') return () => {};
+    if (!this.buf[name]) { this.fallbacks[name] = (this.fallbacks[name] || 0) + 1; return synth(); }
+    const { s, g } = this._loop(name, 1, this.sfxBus), c = this.ctx;
+    const stop = () => { if (!this.beds.delete(stop)) return; const e = c.currentTime; g.gain.cancelScheduledValues(e); g.gain.setValueAtTime(g.gain.value, e); g.gain.linearRampToValueAtTime(0, e + 0.08); s.stop(e + 0.1); };
+    this.beds.add(stop); return stop;
+  },
+  // ---- music: one loop at a time, base game or Rush, crossfaded. Music off stops the loop outright. ----
+  _musicSync() {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    const want = this.musicOn && this.soundOn ? this.musicWant : null, cur = this.music;
+    if (cur && cur.name === want) return;
+    if (want && !this.buf[want]) return;   // not in yet: whatever plays keeps playing until it is
+    const c = this.ctx, e = c.currentTime;
+    if (cur) { cur.g.gain.cancelScheduledValues(e); cur.g.gain.setValueAtTime(cur.g.gain.value, e); cur.g.gain.linearRampToValueAtTime(0, e + 0.6); cur.s.stop(e + 0.65); this.music = null; }
+    if (!want) return;
+    const n = this._loop(want, 1, this.musicBus, 0); n.name = want;
+    n.g.gain.cancelScheduledValues(e); n.g.gain.setValueAtTime(0, e); n.g.gain.linearRampToValueAtTime(1, e + (cur ? 0.6 : 1.5));
+    this.music = n;
+  },
+  _musicTo(name) { this.musicWant = name; this._musicSync(); },
+  // big moments push the music down for a while so the stinger owns the room
+  _duck(sec) {
+    if (!this.musicBus || !this.musicOn) return;
+    const t = this.ctx.currentTime, g = this.musicBus.gain;
+    g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this._musicLevel() * 0.3, t + 0.08);
+    g.setValueAtTime(this._musicLevel() * 0.3, t + sec); g.linearRampToValueAtTime(this._musicLevel(), t + sec + 0.8);
+  },
+
+  // ---- old synth kit, still used as the fallback ----
+  tone(freq, dur, { type = 'square', vol = 0.2, at = 0, to = null, attack = 0.004, pitch = this._pitch() } = {}) {
+    if (!this._ok()) return; const c = this.ctx, t = c.currentTime + at, o = c.createOscillator(), g = c.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq * pitch, t); if (to) o.frequency.exponentialRampToValueAtTime(to * pitch, t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.02);
+  },
+  burst(dur, { vol = 0.2, at = 0, filter = 'bandpass', f = 1800, to = null, q = 1 } = {}) {
+    if (!this._ok()) return; const c = this.ctx, t = c.currentTime + at, s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter();
+    s.buffer = this.noise; s.loop = true; fl.type = filter; fl.Q.value = q; fl.frequency.setValueAtTime(f, t); if (to) fl.frequency.exponentialRampToValueAtTime(to, t + dur);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t, Math.random()); s.stop(t + dur + 0.02);
+  },
+  // a tune stays in tune: its notes share one pitch
+  notes(list, step, opt) { const pitch = opt.pitch || this._pitch(); list.forEach((n, i) => this.tone(n, opt.dur || step * 1.6, Object.assign({}, opt, { at: i * step, pitch }))); },
+  bed({ filter = 'bandpass', f = 900, q = 1, vol = 0.05 } = {}) {
+    if (!this.ctx || this.ctx.state !== 'running') return () => {};
+    const c = this.ctx, s = c.createBufferSource(), g = c.createGain(), fl = c.createBiquadFilter(), t = c.currentTime;
+    s.buffer = this.noise; s.loop = true; fl.type = filter; fl.frequency.value = f; fl.Q.value = q;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.05);
+    s.connect(fl); fl.connect(g); g.connect(this.master); s.start(t, Math.random());
+    const stop = () => { if (!this.beds.delete(stop)) return; const e = c.currentTime; g.gain.cancelScheduledValues(e); g.gain.setValueAtTime(g.gain.value, e); g.gain.linearRampToValueAtTime(0, e + 0.06); s.stop(e + 0.08); };
+    this.beds.add(stop); return stop;
+  },
+  stopBeds() { Array.from(this.beds).forEach(s => s()); this._musicTo('musicBase'); },   // a round is over: back to the base-game music
+
+  // ---- the cues the game calls ----
+  click() { this._play('click', { vary: true }) || SYNTH.click.call(this); },
+  spin() { this._play('spin') || SYNTH.spin.call(this); },
+  spinBed() { const stop = this._bedFile('spinBed', () => SYNTH.spinBed.call(this)); this._spinStop = stop; return stop; },
+  // the player skipped: the reel whirr stops on the spot, so the landing thunks are all that is left to hear (Oz 2026-11-18)
+  // ...and the build-up sounds that were timed to the slow reels (the tease roll, the spin whoosh) are cut with it, so nothing
+  // drags on after the board has already landed
+  slam() {
+    if (this._spinStop) { this._spinStop(); this._spinStop = null; }
+    if (this.live && this.ctx) { const t = this.ctx.currentTime; for (const l of this.live) if (l.name === 'tease' || l.name === 'spin') { try { l.g.gain.cancelScheduledValues(t); l.g.gain.setValueAtTime(l.g.gain.value, t); l.g.gain.linearRampToValueAtTime(0, t + 0.05); l.s.stop(t + 0.06); } catch (e) { /* already over */ } } }
+  },
+  // heavy: the last reel, or a teased reel slamming down: the same thud, lower and louder, with the Rabbit Hole slap deep under it
+  reelStop(heavy) { if (!this._play('reelStop', heavy ? { rate: .8, vol: 1.3 } : { vary: true })) return SYNTH.reelStop.call(this); if (heavy) this._play('bagSlap', { rate: .55, vol: .35 }); },
+  // n: Bags landed so far this spin; the chime climbs a pentatonic step for each one
+  bag(n) {
+    if (!this._play('bagSlap', { vary: true })) return SYNTH.bag.call(this, n);
+    const steps = [0, 2, 4, 7, 9, 12, 14, 16], k = steps[Math.max(0, Math.min(steps.length - 1, (n | 0) - 1))];
+    this._play('bagChime', { rate: Math.pow(2, k / 12), at: 0.035 });
+  },
+  // n: how many reels have teased already this spin; each one sits a little higher
+  tease(n = 0) { if (Time.slam) return; this._play('tease', { rate: Math.pow(1.06, Math.min(n, 5)) }) || SYNTH.tease.call(this, n); },   // a skipped spin has no time for a build-up
+  tossWarn() {},   // Time's Up: the swing whoosh at the release does this job
+  lastTick() { this._play('lastTick', { vol: 1.1 }) || SYNTH.tick.call(this); },
+  vanish() { this._play('watchVanish') || SYNTH.sizzle.call(this); },
+  whoosh() { this._play('whoosh', { vary: true }) || SYNTH.whoosh.call(this); },
+  splat() { this._play('splat', { vary: true }) || SYNTH.splat.call(this); },
+  clang() { this._play('clang', { vary: true }) || SYNTH.clang.call(this); },
+  // v: the basket's multiplier; bigger values ping higher, up to almost an octave
+  ping(v) { const n = Math.min(1, Math.log((+v || 0) + 1) / Math.log(101)); this._play('ping', { rate: 1 + n * 0.85, vary: true }) || SYNTH.ping.call(this, v); },
+  sizzle() { this._play('sizzle', { vary: true }) || SYNTH.sizzle.call(this); },
+  sizzleBed() { return () => {}; },   // Time's Up has no tier-win bed
+  winTiny() { this._play('winTiny', { vary: true }) || SYNTH.winTiny.call(this); },
+  winSmall() { this._play('winSmall') || SYNTH.winSmall.call(this); },
+  line() { this._play('line', { vary: true }) || SYNTH.line.call(this); },
+  bagTrigger(n) { const k = Math.pow(2, (Math.max(3, Math.min(6, n | 0)) - 3) * 2 / 12); if (this._play('bagTrigger', { rate: k })) this._duck(1.2); else SYNTH.bagTrigger.call(this, n); },
+  fanfare(lv) { lv = Math.max(0, Math.min(4, lv | 0)); if (this._play('fanfare' + lv)) this._duck([1.6, 2.2, 2.8, 3.4, 4.2][lv]); else SYNTH.fanfare.call(this, lv); },
+  tick() { this._play('tick', { vary: true }) || SYNTH.tick.call(this); },
+  // art pass 2, the time's up moment, from sounds already in the set: the hands' fast sweep is the tick run quick and high, the stamp
+  // is the Rabbit Hole slap pitched down with a soft clang under it; a watch on its last spin ticks softly as that spin starts
+  sweep() { if (!this._play('tick', { rate: 1.7, vol: .8 })) return SYNTH.tick.call(this); this._play('tick', { rate: 1.9, vol: .7, at: .07 }); this._play('tick', { rate: 2.1, vol: .6, at: .13 }); },
+  stamp() { if (!this._play('bagSlap', { rate: .74, vol: 1 })) return SYNTH.splat.call(this); this._play('clang', { rate: .8, vol: .35, at: .01 }); },
+  softTick() { this._play('tick', { rate: .9, vol: .45 }) || SYNTH.tick.call(this); },
+  countHit(lv) {
+    if (!this._play('countBoom')) return SYNTH.countHit.call(this, lv);
+    this._play('countBell', { rate: Math.pow(2, Math.max(0, Math.min(4, lv | 0)) * 2 / 12) });
+  },
+  lose() { this._play('lose') || SYNTH.lose.call(this); },
+  rush(tier = 1) { tier = Math.max(1, Math.min(3, tier | 0)); if (this._play('rush' + tier)) this._duck(1.6); else SYNTH.rush.call(this, tier); this._musicTo('musicRush'); },
+  rushEnd() { this._play('rushEnd') || SYNTH.rushEnd.call(this); this._musicTo('musicBase'); },
+  // One recorded stampede (ElevenLabs, 2026-11-20); a bigger Rush plays it a touch lower and louder. The recording swells to its peak
+  // STAMPEDE_PEAK seconds in. It is started part-way in, so that peak always lands on the middle of the transition (where the dust
+  // closes over the screen), and it is faded out as the transition ends: in Turbo and Super Turbo the sound is as short as the picture.
+  stampede() {},   // Time's Up: the clock wipe ticks with Sfx.tick
+  bigOrder() { if (this._play('bigOrder')) this._duck(4); else SYNTH.bigOrder.call(this); },
+  buyConfirm() { this._play('buyConfirm') || SYNTH.buyConfirm.call(this); },
+  buyCancel() { this._play('buyCancel') || SYNTH.buyCancel.call(this); },
+  deposit() { this._play('deposit') || SYNTH.deposit.call(this); },
+  broke() { this._play('broke') || SYNTH.broke.call(this); },
+};
+
+// The old oscillator versions, called with this = Sfx. They play only while a cue's file is not decoded yet.
+const SYNTH = {
+  click() { this.tone(520, 0.05, { vol: 0.12 }); },
+  spin() { this.burst(0.35, { vol: 0.3, f: 500, to: 2400 }); },
+  spinBed() { return this.bed({ f: 900, vol: 0.05 }); },
+  reelStop() { this.tone(150, 0.09, { type: 'triangle', vol: 0.32, to: 70 }); this.tone(420, 0.06, { type: 'triangle', vol: 0.16, to: 180 }); this.burst(0.05, { vol: 0.1, f: 3000 }); },
+  bag(n) { this.tone(95, 0.22, { type: 'sine', vol: 0.5, to: 45 }); this.tone(330 * Math.pow(1.26, n), 0.3, { type: 'triangle', vol: 0.22, at: 0.04 }); },
+  tease(n = 0) {
+    const k = Math.pow(1.06, n);
+    for (let i = 0; i < 3; i++) {
+      this.tone(60 * k, 0.12, { type: 'sine', vol: 0.3, at: i * 0.42 }); this.tone(55 * k, 0.12, { type: 'sine', vol: 0.24, at: i * 0.42 + 0.16 });
+      this.tone(180 * k, 0.12, { type: 'triangle', vol: 0.12, at: i * 0.42 }); this.tone(165 * k, 0.12, { type: 'triangle', vol: 0.1, at: i * 0.42 + 0.16 });
+    }
+  },
+  tossWarn() { this.tone(520, 0.12, { type: 'triangle', vol: 0.2, to: 780 }); this.tone(620, 0.16, { type: 'triangle', vol: 0.2, at: 0.13, to: 1040 }); },
+  whoosh() { this.burst(0.3, { vol: 0.4, f: 700, to: 2600, q: 2 }); },
+  splat() { this.burst(0.14, { vol: 0.3, filter: 'lowpass', f: 2200, to: 200 }); this.tone(170, 0.11, { type: 'triangle', vol: 0.3, to: 80 }); },
+  clang() { [810, 1370, 2120].forEach((f, i) => this.tone(f, 0.32, { type: 'square', vol: 0.09, at: i * 0.008 })); this.burst(0.08, { vol: 0.2, f: 5000 }); },
+  ping(v) { const n = Math.min(1, Math.log(v + 1) / Math.log(101)); this.tone(620 + n * 900, 0.16, { type: 'triangle', vol: 0.26 }); this.tone((620 + n * 900) * 1.5, 0.2, { type: 'sine', vol: 0.16, at: 0.05 }); },
+  sizzle() { this.burst(0.28, { vol: 0.13, filter: 'highpass', f: 4200 }); },
+  sizzleBed() { return this.bed({ filter: 'highpass', f: 4200, q: 0.7, vol: 0.035 }); },
+  winTiny() { this.tone(660, 0.1, { type: 'triangle', vol: 0.09 }); },
+  winSmall() { this.notes([523, 659, 784], 0.07, { type: 'triangle', vol: 0.18, dur: 0.14 }); },
+  line() { this.tone(880, 0.08, { type: 'triangle', vol: 0.14 }); },
+  bagTrigger(n) { const k = Math.pow(2, (n - 3) * 2 / 12); this.tone(80, 0.4, { type: 'sine', vol: 0.5, to: 40 }); this.notes([392 * k, 494 * k, 587 * k, 784 * k], 0.09, { type: 'triangle', vol: 0.24, dur: 0.26, at: 0.05, pitch: 1 }); },
+  fanfare(lv) {
+    const seqs = [[523, 659, 784, 1047], [523, 659, 784, 1047, 1319], [392, 523, 659, 784, 1047, 1319], [392, 523, 659, 784, 1047, 1319, 1568], [392, 523, 659, 784, 1047, 1319, 1568, 2093]];
+    this.notes(seqs[lv], 0.11, { type: 'sawtooth', vol: [.10, .13, .16, .20, .24][lv], dur: 0.24, pitch: 1 }); this.notes(seqs[lv].map(f => f / 2), 0.11, { type: 'square', vol: 0.08, dur: 0.24, pitch: 1 });
+  },
+  tick() { this.tone(1200, 0.03, { vol: 0.05 }); },
+  countHit(lv) { this.tone(110, 0.28, { type: 'sine', vol: 0.45, to: 55 }); this.tone(1047 + lv * 131, 0.22, { type: 'triangle', vol: 0.2 }); this.burst(0.12, { vol: 0.14, f: 3200 }); },
+  lose() { this.tone(330, 0.3, { type: 'sawtooth', vol: 0.14 }); this.tone(294, 0.3, { type: 'sawtooth', vol: 0.14, at: 0.3 }); this.tone(262, 0.9, { type: 'sawtooth', vol: 0.15, at: 0.6, to: 150 }); },
+  rush(tier = 1) { const k = Math.pow(2, [0, 3, 7][tier - 1] / 12); this.notes([262, 330, 392, 523, 392, 523, 659].map(f => f * k), 0.09, { type: 'square', vol: 0.13, dur: 0.16, pitch: 1 }); this.burst(0.6, { vol: 0.14, f: 900, to: 4000, at: 0.1 }); },
+  rushEnd() { this.notes([659, 523, 392], 0.13, { type: 'triangle', vol: 0.16, dur: 0.24 }); },
+  // placeholder until a recorded stampede is in: a low rumble that swells, a hail of footfalls, and the mob's roar on top
+  stampede(tier, dur) {
+    this.burst(dur, { vol: .30 + tier * .05, filter: 'lowpass', f: 90, to: 240, q: .7 });
+    this.burst(dur * .8, { vol: .05 + tier * .02, filter: 'bandpass', f: 500, to: 1100, q: .6, at: dur * .1 });
+    const n = Math.round(dur * (14 + tier * 8));
+    for (let i = 0; i < n; i++) { const at = (i + Math.random() * .8) * dur * .85 / n, k = Math.sin(Math.PI * Math.min(1, at / (dur * .85))); this.tone(52 + Math.random() * 46, .09, { type: 'sine', vol: (.10 + tier * .04) * (.35 + k), at, to: 38, pitch: 1 }); }
+  },
+  bigOrder() { for (let i = 0; i < 6; i++) this.tone(80 + i * 40, 0.3, { type: 'sawtooth', vol: 0.2, at: i * 0.2 }); this.burst(1.3, { vol: 0.3, filter: 'lowpass', f: 300, to: 5000 }); },
+  buyConfirm() { this.notes([523, 784], 0.08, { type: 'triangle', vol: 0.2, dur: 0.14 }); },
+  buyCancel() { this.notes([494, 370], 0.08, { type: 'triangle', vol: 0.14, dur: 0.12 }); },
+  deposit() { this.notes([988, 1319, 1568], 0.07, { type: 'triangle', vol: 0.18, dur: 0.16 }); },
+  broke() { this.tone(180, 0.14, { type: 'square', vol: 0.09 }); this.tone(150, 0.2, { type: 'square', vol: 0.09, at: 0.15 }); },
+};
+// read-only peek for the audio tests: which files decoded, how many buffers each cue started, which fell back to synth
+window.__friesAudio = { get ext() { return AUDIO_EXT; }, get stampedeAt() { return Sfx.stampedeAt || null; }, get loaded() { return Object.keys(Sfx.buf); }, get stats() { return Object.assign({}, Sfx.stats); }, get fallbacks() { return Object.assign({}, Sfx.fallbacks); },
+  get state() { return Sfx.ctx ? Sfx.ctx.state : 'none'; }, get level() { return Sfx.master ? Sfx.master.gain.value : null; }, get music() { return Sfx.music ? Sfx.music.name : null; }, get musicOn() { return Sfx.musicOn; }, get beds() { return Sfx.beds.size; }, get musicLevel() { return Sfx.musicBus ? Sfx.musicBus.gain.value : null; },
+  cue(name, ...a) { if (typeof Sfx[name] === 'function' && !name.startsWith('_')) { const r = Sfx[name](...a); if (typeof r === 'function') setTimeout(r, 600); } } };   // tests fire each cue once
+
+// ---- 40-assets.js
+// The kit the first spin needs is fetched before play, with a byte-accurate bar; everything else follows in the background.
+const Assets = {
+  urls: {}, have: p => !!Assets.urls[p], url: p => Assets.urls[p],
+  sym: id => Assets.urls[`assets/sym/${SYM[id]}.webp`],
+  key: k => Assets.urls[`assets/sym/${k}.webp`],
+  anim: k => Assets.urls[`assets/anim/${k}.win.${PACKED ? 'pack.mp4' : 'webm'}`],
+  hank: k => Assets.urls[`assets/anim/rabbit.${k}.${PACKED ? 'pack.mp4' : 'webm'}`],
+  pose: k => Assets.urls[`assets/rabbit/pose-${k}.webp`],
+  ui: k => Assets.urls[`assets/ui/${k}.webp`],
+  art: k => Assets.urls[`assets/stage5/${k}.webp`],   // Stage 5 art (logo, titles, bonus backgrounds, tier art): missing = the stand-in
+  bg: k => Assets.urls[`assets/bg/${k}.webp`] || Assets.urls[`assets/stage5/bg-${{ hole: 1, tea: 2, heads: 3 }[k]}.webp`],
+};
+
+async function fetchOne(entry, onBytes) {
+  for (let i = 0; i < 3; i++) {
+    let got = 0;
+    try {
+      const res = await fetch(entry.p + '?v=' + entry.v);
+      if (!res.ok) throw new Error('http ' + res.status);
+      let blob;
+      if (res.body && res.body.getReader) {
+        const r = res.body.getReader(), parts = [];
+        for (;;) { const { done, value } = await r.read(); if (done) break; parts.push(value); got += value.length; onBytes(value.length); }
+        blob = new Blob(parts, { type: entry.p.endsWith('.mp4') ? 'video/mp4' : res.headers.get('content-type') || '' });   // Safari will not play a blob with no type
+      } else { blob = await res.blob(); if (entry.p.endsWith('.mp4')) blob = blob.slice(0, blob.size, 'video/mp4'); got = blob.size; onBytes(got); }
+      // a .webm clip plays from its own address when this host will not play video from memory (see mediaFromMemory): the download above has put it in the browser's cache
+      Assets.urls[entry.p] = entry.p.endsWith('.webm') && Assets.direct ? entry.p + '?v=' + entry.v : URL.createObjectURL(blob);
+      if (entry.p.startsWith('assets/audio/')) (Assets.blobs || (Assets.blobs = {}))[entry.p] = blob;   // audio is decoded from the blob itself: Stake Engine's hosting forbids fetching blob: addresses (connect-src), which left every sound on its synth fallback there
+      if (entry.p.startsWith('assets/sprite/')) Sprites.blobs[entry.p] = blob;   // decoded later, only when its clip is about to play
+      return true;
+    } catch (e) { onBytes(-got); await sleep(300 * (i + 1)); }
+  }
+  return false;
+}
+
+// Stake Engine's hosting refuses to play a video handed over from memory (a blob: address: "Media load rejected by URL safety check").
+// The alpha check below then failed, the game took the browser for one without see-through video, and every player on Engine got the
+// small 12-frames-a-second sprite Hank and sprite symbol clips (found 2026-11-20; Oz: "the engine version is super blurry"). So: try one
+// clip from memory; if the host refuses it, every clip is played from its own address instead.
+async function mediaFromMemory(url) {
+  if (!url || !url.startsWith('blob:')) return true;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  try { return await Promise.race([new Promise(r => { v.onloadedmetadata = () => r(true); v.onerror = () => r(false); v.src = url; }), sleep(4000).then(() => true)]); }
+  finally { v.removeAttribute('src'); v.load(); }
+}
+function useDirectMedia() {
+  Assets.direct = true; trace('directMedia');
+  for (const e of MANIFEST) if (e.p.endsWith('.webm') && Assets.urls[e.p] && Assets.urls[e.p].startsWith('blob:')) { URL.revokeObjectURL(Assets.urls[e.p]); Assets.urls[e.p] = e.p + '?v=' + e.v; }
+}
+// A real check, not a guess: decode a frame and read a corner pixel. Opaque corner means this browser drops the alpha channel.
+async function videoHasAlpha(url) {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+  try {
+    await Promise.race([new Promise((ok, no) => { v.onloadeddata = ok; v.onerror = no; }), sleep(4000).then(() => { throw new Error('timeout'); })]);
+    v.currentTime = 0.1;
+    await Promise.race([new Promise(ok => { v.onseeked = ok; }), sleep(1500)]);
+    const c = document.createElement('canvas'); c.width = 32; c.height = 56;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(v, 0, 0, 32, 56);
+    const a = x.getImageData(1, 1, 1, 1).data[3];
+    return a < 40;
+  } catch (e) { return false; } finally { v.removeAttribute('src'); v.load(); }
+}
+
+// Rabbit clips held back until first needed (video paths only; sprite sheets already decode on demand)
+const LAZY_CLIP = /^assets\/anim\/rabbit\.(bored|bigwin|bait|flinch|drink|max)\.(webm|pack\.mp4)$/;
+// what the first spin cannot do without
+const BLOCKING = /^assets\/(sym\/|ui\/|bg\/base\.|anim\/rabbit\.idle\.|sprite\/rabbit\.idle\.|rabbit\/pose-idle\.|stage5\/logo\.)/;
+const isPack = e => e.p.endsWith('.pack.mp4'), isVideo = e => e.p.endsWith('.webm') || isPack(e);
+const isSprite = e => e.p.startsWith('assets/sprite/');
+const isAudio = e => e.p.startsWith('assets/audio/');
+const usable = e => isAudio(e) ? e.p.endsWith('.' + AUDIO_EXT) : isSprite(e) ? !STILLS && SPRITES : !isVideo(e) || (!STILLS && !SPRITES && isPack(e) === PACKED);   // a phone only ever downloads the set it can play; sounds come in one format
+// symbols decoded once and held, so a reel never lands on a picture that is still being decoded
+const Decoded = [];
+function predecode() {
+  const urls = Object.keys(Assets.urls).filter(p => /^assets\/(sym|ui)\//.test(p)).map(p => Assets.urls[p]);
+  return Promise.race([Promise.all(urls.map(u => { const im = new Image(); im.src = u; Decoded.push(im); return im.decode ? im.decode().catch(() => {}) : 0; })), sleep(2000)]);
+}
+
+async function loadAssets(onProgress) {
+  if (PACKED && !canPlayPacked()) { PACKED = false; STILLS = true; trace('noPacked'); }
+  const list = MANIFEST.filter(e => BLOCKING.test(e.p) && usable(e));
+  const total = list.reduce((n, e) => n + e.s, 0) || 1; let got = 0;
+  const failed = [];
+  const queue = list.slice().sort((a, b) => a.s - b.s);
+  const worker = async () => { while (queue.length) { const e = queue.shift(); const ok = await fetchOne(e, n => { got += n; onProgress(Math.min(1, got / total)); }); if (!ok) failed.push(e.p); } };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  trace('assets', { files: list.length, bytes: total, failed: failed.length });
+  if (!STILLS && !PACKED && !SPRITES) {
+    if (!(await mediaFromMemory(Assets.hank('idle')))) useDirectMedia();
+    const idle = Assets.hank('idle');
+    if (!idle || !(await videoHasAlpha(idle))) {
+      trace('noAlpha');
+      const sheets = MANIFEST.filter(e => e.p.startsWith('assets/sprite/rabbit.idle.'));   // this browser drops alpha from video: sprite sheets need no decoder
+      SPRITES = true;
+      const ok = sheets.length && (await Promise.all(sheets.map(e => fetchOne(e, () => {})))).every(Boolean);
+      if (!ok) { SPRITES = false; STILLS = true; }
+    }
+  }
+  await predecode();
+  // the board cannot run without its symbols; the clips and art all have fallbacks
+  const needed = SYM.map(s => `assets/sym/${s}.webp`).filter(p => failed.includes(p));
+  if (needed.length) throw new Error('symbols failed to load');
+  return failed;
+}
+
+// After the Go button is up: the rest, stills first, each put to use the moment it is in memory. Until then everything has a fallback.
+async function loadLateAssets() {
+  // the rare Rabbit clips (bored, bigwin, bait, flinch, drink, max) are not fetched here: Hank.lazy() fetches one on its first need
+  const late = MANIFEST.filter(e => !BLOCKING.test(e.p) && usable(e) && !e.p.startsWith('assets/loader/') && !LAZY_CLIP.test(e.p) && !e.p.startsWith('assets/scenes/'));   // the loading screen's own art is in already; the painted card scenes come after, by Scenes.prefetch
+  const need = e => !isSprite(e) ? 0 : /rabbit\.throw\./.test(e.p) ? 0 : /\.win\./.test(e.p) && !/^assets\/sprite\/rabbit/.test(e.p) ? 1 : /rabbit\.(bigwin|multi|bait|flinch)\./.test(e.p) ? 2 : 3;   // sprites in the order a round needs them
+  const first = e => /\/musicBase\./.test(e.p) ? 0 : /^assets\/bg\/|^assets\/stage5\/(bg|title)-|^assets\/letters\//.test(e.p) ? 1 : 2;   // then the stampede's crowd and sound: a Rush can start on the first spins, and without them it has no stampede (seen on Engine 2026-11-20)
+  const queue = late.slice().sort((a, b) => first(a) - first(b) || isVideo(a) - isVideo(b) || need(a) - need(b) || a.s - b.s);
+  const worker = async () => { while (queue.length) { const e = queue.shift(); if (!(await fetchOne(e, () => {}))) { trace('lateClipFailed', e.p); continue; }
+    if (isAudio(e)) { Sfx.attach(e.p); continue; }
+    if (e.p.startsWith('assets/bg/')) applyArt();
+    if (isSprite(e)) { const k = /^assets\/sprite\/(.+)\.\d+\.webp$/.exec(e.p); if (k && Sprites.have(k[1])) { if (k[1].startsWith('rabbit.')) Hank.attach(k[1].slice(7)); else Clips.attach(k[1].replace(/\.win$/, '')); } continue; }
+    const hank = /rabbit\.(\w+)\.(?:pack\.mp4|webm)$/.exec(e.p), sym = /([\w-]+)\.win\.(?:pack\.mp4|webm)$/.exec(e.p);
+    if (hank) Hank.attach(hank[1]); else if (sym) Clips.attach(sym[1]); } };
+  await Promise.all(Array.from({ length: 2 }, worker));   // two at a time, so the board and the first rounds keep the bandwidth
+  trace('lateClips', { files: late.length });
+  Scenes.prefetch();   // then the card scenes, for this screen shape only, one at a time
+}
+
+// ---- 45-unpack.js
+// Packed clips, for browsers with no VP9 alpha (iPhone, Safari): one H.264 video, colour on the left half and alpha on the right.
+// One shared WebGL context joins the halves; the result is copied into ordinary 2D canvases.
+const INK_RGB = [0x1a / 255, 0x14 / 255, 0x10 / 255];   // what tools/pack-clips.js flattened the colour over
+const Unpack = {
+  gl: null, cv: null, tex: null, up: null, dead: false, vids: [], lastV: null, lastT: -1, size: 640,
+  init() {
+    if (this.gl) return true; if (this.dead) return false;
+    const cv = this.cv || document.createElement('canvas'); if (!this.direct) cv.width = cv.height = this.size;
+    const gl = cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: LOCAL_PAGE });
+    if (!gl) { this.dead = true; return false; }
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const p = gl.createProgram();
+    gl.attachShader(p, sh(gl.VERTEX_SHADER, 'attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0.,1.);}'));
+    // the colour was laid over the ink, so taking the ink back out leaves clean edges with no dark fringe
+    gl.attachShader(p, sh(gl.FRAGMENT_SHADER, `precision mediump float;varying vec2 u;uniform sampler2D t;uniform float h;const vec3 k=vec3(${INK_RGB.map(x => x.toFixed(4)).join(',')});
+void main(){float x=clamp(u.x*.5,h,.5-h);float a=texture2D(t,vec2(.5+x,u.y)).r;vec3 c=texture2D(t,vec2(x,u.y)).rgb;gl_FragColor=vec4(clamp(c-k*(1.-a),0.,a),a);}`));
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { this.dead = true; return false; }
+    gl.useProgram(p);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const a = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    this.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.tex);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    this.up = gl.getUniformLocation(p, 'h'); gl.clearColor(0, 0, 0, 0);
+    cv.addEventListener('webglcontextlost', e => { e.preventDefault(); this.dead = true; this.gl = null; goStills(); });
+    this.gl = gl; this.cv = cv; return true;
+  },
+  // paints the video's current frame into a 2D context. False means there is no real frame yet, so the caller keeps what is showing
+  draw(v, ctx, w, h) {
+    if (this.dead || !this.init() || v.readyState < 2 || !v.videoWidth) return false;
+    const gl = this.gl;
+    try {
+      if (v !== this.lastV || v.currentTime !== this.lastT) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, v); this.lastV = v; this.lastT = v.currentTime; }
+      gl.viewport(0, 0, w, h); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(this.up, .5 / v.videoWidth); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (!v._pkOk) {   // an iPhone can hand back an empty picture before the first real frame: never show that
+        const px = new Uint8Array(4); let seen = false;
+        for (let i = 1; i < 6 && !seen; i++) for (let j = 1; j < 6 && !seen; j++) { gl.readPixels((w * i / 6) | 0, (h * j / 6) | 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); seen = px[3] > 8; }
+        if (!seen) return false;
+        v._pkOk = true;
+      }
+      if (!this.direct) { ctx.clearRect(0, 0, w, h); ctx.drawImage(this.cv, 0, this.size - h, w, h, 0, 0, w, h); }   // Hank is direct: his canvas is the WebGL one, because copying WebGL into 2D every frame is what made him stutter on iPhone
+      return true;
+    } catch (e) { trace('unpackError', String(e)); return false; }
+  },
+  // iPhones only decode a video that has been played, and in Low Power Mode only after a tap: run each one for a moment
+  add(v) { this.vids.push(v); this.prime(v); },
+  prime(v) {
+    if (v._primed || v._priming) return; v._priming = true;
+    const p = v.play();
+    if (!p) { v._priming = false; return; }
+    p.then(() => { v._priming = false; v._primed = true; if (v._claimed) return; v.pause(); try { v.currentTime = 0; } catch (e) { /* not ready yet */ } }, () => { v._priming = false; });
+  },
+  primeAll() { this.vids.forEach(v => this.prime(v)); },
+};
+// the file's own URL, for a phone that refuses to play the in-memory copy
+function packDirect(p) { const e = MANIFEST.find(x => x.p === p); return e ? e.p + '?v=' + e.v : ''; }
+function retryDirect(v, p) { if (!PACKED || v._direct) return false; const u = packDirect(p); if (!u) return false; v._direct = true; trace('packDirect', p); v._primed = v._priming = false; v.src = u; v.load(); Unpack.prime(v); return true; }
+function canPlayPacked() { return !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') && Unpack.init(); }
+function goStills() { if (STILLS) return; STILLS = true; PACKED = SPRITES = false; document.body.classList.remove('packed'); document.body.classList.add('stills'); trace('stills'); Hank.pose(Hank.name); Clips.stopAll(); }
+
+// ---- 46-sprite-meta.js
+// Written by tools/sprite-clips.js: frame layout of each sprite sheet clip. Do not edit by hand.
+const SPRITE_META = {"cat.win":{"fps":12,"n":25,"w":192,"h":192,"cols":5,"per":25,"sheets":1},"caterpillar.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"clubs.win":{"fps":12,"n":20,"w":192,"h":192,"cols":5,"per":20,"sheets":1},"crown.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"diamonds.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hat.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hearts.win":{"fps":12,"n":18,"w":192,"h":192,"cols":5,"per":18,"sheets":1},"hole.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"rabbit.bait":{"fps":12,"n":43,"w":438,"h":360,"cols":6,"per":43,"sheets":1},"rabbit.bigwin":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.bored":{"fps":12,"n":44,"w":438,"h":360,"cols":7,"per":44,"sheets":1},"rabbit.drink":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.flinch":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.idle":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.max":{"fps":12,"n":45,"w":438,"h":360,"cols":7,"per":45,"sheets":1},"rabbit.multi":{"fps":12,"n":46,"w":438,"h":360,"cols":7,"per":46,"sheets":1},"rabbit.throw":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"spades.win":{"fps":12,"n":19,"w":192,"h":192,"cols":5,"per":19,"sheets":1},"watch.win":{"fps":12,"n":17,"w":192,"h":192,"cols":5,"per":17,"sheets":1}};
+
+// ---- 47-sprites.js
+// Sprite sheet clips for iPhones and Safari: no video decoder, no WebGL. A SpriteClip acts like the slice of
+// HTMLVideoElement that Hank and Clips use (play, pause, currentTime, playbackRate, loop, ended, readyState, events),
+// so all the timing in 50-hank.js runs unchanged. Sheets are decoded only when a clip is about to play, and the
+// least recently used ones are released when the decoded total passes the budget.
+const SPRITE_KEEP = new Set(['rabbit.idle', 'rabbit.throw', 'rabbit.bigwin']);
+// decoded bytes kept at once (Olly: an iPhone tab blanks or dies well above this); idle, throw and win stay, the rest is decoded to play and released after.
+// Olly 2026-11-11: at 60 MB a session released and re-decoded sheets 24 times mid-round, so the budget holds idle + throw + win + every symbol clip + the biggest other Hank clip.
+// Olly 2026-11-13: worked out from the sheets now. The fixed 100 MB stopped holding that set when Hank went to 300x534 (it needs 128 MB): 29 sheet releases and re-decodes in 20 Order Up spins.
+const sheetBytes = m => m.sheets * m.cols * m.w * Math.ceil(m.per / m.cols) * m.h * 4;
+const SPRITE_BUDGET = (() => {
+  const e = Object.entries(SPRITE_META), sum = l => l.reduce((a, [, m]) => a + sheetBytes(m), 0);
+  const kept = sum(e.filter(([k]) => SPRITE_KEEP.has(k))), syms = sum(e.filter(([k]) => !k.startsWith('rabbit.')));
+  const other = Math.max(0, ...e.filter(([k]) => k.startsWith('rabbit.') && !SPRITE_KEEP.has(k)).map(([, m]) => sheetBytes(m)));
+  return Math.max(100 * 1048576, kept + syms + other + 1048576);
+})();
+class SpriteClip {
+  constructor(key) {
+    const m = SPRITE_META[key];
+    Object.assign(this, { key, m, n: m.n, fps: m.fps, duration: m.n / m.fps, videoWidth: m.w, videoHeight: m.h, loop: false, paused: true, ended: false, seeking: false, error: null, readyState: 1, dataset: {}, bitmaps: null, used: 0 });
+    this._t = 0; this._t0 = 0; this._r = 1; this._ev = {}; this._on = false;
+    this.classList = { add: () => { this._on = true; }, remove: () => { this._on = false; }, contains: () => this._on, toggle: (c, f) => { this._on = f === undefined ? !this._on : !!f; } };
+  }
+  get bytes() { return sheetBytes(this.m); }
+  // time stands still until the pictures are decoded, so a clip always opens on its first frame
+  _now() { return this.paused || this.ended || !this.bitmaps ? this._t : Math.min(this.duration, this._t + (performance.now() - this._t0) / 1000 * this._r); }
+  get currentTime() { return this._now(); }
+  set currentTime(x) { this._t = Math.max(0, Math.min(+x || 0, this.duration)); this._t0 = performance.now(); this.ended = false; }
+  get playbackRate() { return this._r; }
+  set playbackRate(r) { this._t = this._now(); this._t0 = performance.now(); this._r = r; }
+  // Hank swaps clips on this, like a video's first painted frame. Without it every swap waited out his 160 ms timer
+  // while the new clip's clock ran, so the clip came in two or three frames late (Olly fix 2).
+  requestVideoFrameCallback(cb) { this.load().then(() => requestAnimationFrame(t => cb(t, { mediaTime: this._now() }))); return 0; }
+  play() {
+    if (this.ended) { this._t = 0; this.ended = false; }
+    if (this.paused) { this.paused = false; this._t0 = performance.now(); Sprites.playing.add(this); }
+    this.used = performance.now(); this.load(); Sprites.kick(); this._emit('playing');
+    return Promise.resolve();
+  }
+  pause() { if (this.paused) return; this._t = this._now(); this.paused = true; Sprites.playing.delete(this); }
+  addEventListener(t, f, o) { (this._ev[t] = this._ev[t] || []).push({ f, once: !!(o && o.once) }); }
+  removeEventListener(t, f) { if (this._ev[t]) this._ev[t] = this._ev[t].filter(x => x.f !== f); }
+  _emit(t) { const l = this._ev[t]; if (!l || !l.length) return; this._ev[t] = l.filter(x => !x.once); l.forEach(x => { try { x.f(); } catch (e) { trace('spriteEventError', String(e)); } }); }
+  // decodes every sheet of this clip; resolves when it can draw
+  load() {
+    if (this.bitmaps) return Promise.resolve(true);
+    if (this._loading) return this._loading;
+    const urls = Array.from({ length: this.m.sheets }, (_, i) => `assets/sprite/${this.key}.${i}.webp`);
+    this._loading = Promise.all(urls.map(p => Sprites.decode(p))).then(bm => {
+      this._loading = null;
+      if (bm.some(b => !b)) { this.error = { code: 4 }; trace('spriteDecodeFailed', this.key); this._emit('error'); return false; }
+      this.bitmaps = bm; this.readyState = 4; Sprites.bytes += this.bytes; this._t0 = performance.now();
+      Sprites.trim(this); this._emit('loadeddata'); return true;
+    });
+    return this._loading;
+  }
+  release() { if (!this.bitmaps) return; this.bitmaps.forEach(b => { if (b.close) b.close(); }); this.bitmaps = null; this.readyState = 1; Sprites.bytes -= this.bytes; }
+  // the frame for the current time into a 2D context; false while nothing is decoded, so the caller keeps its last picture
+  drawTo(ctx, w, h) {
+    if (!this.bitmaps) return false;
+    const m = this.m, i = Math.min(m.n - 1, Math.floor(this._now() * m.fps)), s = Math.floor(i / m.per), j = i % m.per;
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(this.bitmaps[s], (j % m.cols) * m.w, Math.floor(j / m.cols) * m.h, m.w, m.h, 0, 0, w, h);
+    this.lastFrame = i;
+    return true;
+  }
+}
+const Sprites = {
+  playing: new Set(), clips: new Set(), bytes: 0, raf: 0, blobs: {},
+  make(key) { if (!SPRITE_META[key]) return null; const c = new SpriteClip(key); this.clips.add(c); return c; },
+  have(key) { const m = SPRITE_META[key]; return !!m && Array.from({ length: m.sheets }, (_, i) => `assets/sprite/${key}.${i}.webp`).every(p => this.blobs[p]); },
+  async decode(p) {
+    const blob = this.blobs[p]; if (!blob) return null;
+    try { if (window.createImageBitmap) return await createImageBitmap(blob); } catch (e) { trace('spriteBitmapFallback', p); }
+    const im = new Image(); im.src = Assets.urls[p];
+    try { await im.decode(); return im; } catch (e) { return null; }
+  },
+  // over budget: release the clips used longest ago, never the one asking, a playing one or Hank's resting pose
+  trim(keep) {
+    if (this.bytes <= SPRITE_BUDGET) return;
+    const old = [...this.clips].filter(c => c.bitmaps && c !== keep && c.paused && !SPRITE_KEEP.has(c.key) && c !== Hank.cur).sort((a, b) => a.used - b.used);
+    for (const c of old) { if (this.bytes <= SPRITE_BUDGET) break; c.release(); trace('spriteRelease', c.key); }
+  },
+  // decoding a big sheet takes a moment: done between rounds, never in the middle of one
+  whenIdle(fn) { const go = () => { if (typeof busy !== 'undefined' && busy) setTimeout(go, 250); else fn(); }; go(); },
+  // one clock for every playing clip: ends, loops and the ended event, like a video would
+  kick() { if (!this.raf) this.raf = requestAnimationFrame(() => this._tick()); },
+  _tick() {
+    this.raf = 0;
+    for (const c of [...this.playing]) {
+      if (!c.bitmaps || c._now() < c.duration) continue;
+      if (c.loop) { c._t = 0; c._t0 = performance.now(); continue; }
+      c._t = c.duration; c.ended = true; c.paused = true; this.playing.delete(c); c._emit('ended');
+    }
+    if (this.playing.size) this.kick();
+  },
+};
+
+// ---- 48-clip-geo.js
+// Written by tools/tu-assets.py: where the symbol rests in each win clip, and where the art sits in each still. Do not edit by hand.
+const CLIP_GEO = {"cat": {"w": 560, "h": 560, "rx": 108, "ry": 110, "rw": 344, "rh": 340}, "caterpillar": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "clubs": {"w": 560, "h": 560, "rx": 110, "ry": 112, "rw": 340, "rh": 337}, "crown": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "diamonds": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 340, "rh": 340}, "hat": {"w": 560, "h": 560, "rx": 120, "ry": 110, "rw": 320, "rh": 340}, "hearts": {"w": 560, "h": 560, "rx": 110, "ry": 111, "rw": 340, "rh": 339}, "hole": {"w": 560, "h": 560, "rx": 107, "ry": 110, "rw": 347, "rh": 340}, "spades": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "watch": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 341, "rh": 340}};
+const STILL_GEO = {"cat": {"x": 0.0147, "y": 0.0149, "w": 0.9706, "h": 0.9702}, "caterpillar": {"x": 0.0147, "y": 0.0147, "w": 0.9705, "h": 0.9706}, "clubs": {"x": 0.0118, "y": 0.0147, "w": 0.9765, "h": 0.9706}, "crown": {"x": 0.0147, "y": 0.0147, "w": 0.9705, "h": 0.9706}, "diamonds": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "hat": {"x": 0.0156, "y": 0.0147, "w": 0.9688, "h": 0.9735}, "hearts": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "hole": {"x": 0.0118, "y": 0.012, "w": 0.9765, "h": 0.964}, "spades": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "watch": {"x": 0.0111, "y": 0.0111, "w": 0.9778, "h": 0.9722}};
+
+// ---- 49-layout-data.js
+// Written by tools/tu-assets.py from build/one-screen/assets/manifest.json: art sizes, the frame opening and the Rabbit silhouette. Do not edit by hand.
+const LAYOUT_DATA = {"images":{"rabbit":[1168,960],"hat":[321,340],"cat":[340,336],"crown":[339,340],"caterpillar":[339,340],"hearts":[338,340],"spades":[338,340],"clubs":[337,340],"diamonds":[338,340],"watch":[360,360],"watch-red":[360,360],"hole":[340,333],"btn-menu":[176,176],"btn-sound":[176,176],"btn-info":[176,176],"btn-settings":[176,176],"btn-turbo":[170,176],"btn-minus":[176,176],"btn-plus":[177,176],"plate-1":[328,178],"plate-2":[328,178],"plate-3":[307,178],"btn-spin":[337,336],"frame":[2025,1440],"background":[2730,1536]},"frameOpening":[157,117,1727,1233],"rabbitSoleY":832,"rabbitProfile":{"right":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.4221,0.4264,0.4315,0.4375,0.4443,0.4495,0.4563,0.4589,0.4606,0.4615,0.4615,0.4615,0.4606,0.4589,0.4572,0.4563,0.4563,0.464,0.47,0.4717,0.4743,0.4777,0.4795,0.4863,0.4923,0.4923,0.4923,0.488,0.4812,0.4812,0.4803,0.47,0.5599,0.5839,0.5856,0.5916,0.5925,0.5916,0.5925,0.5925,0.5916,0.601,0.6027,0.6027,0.5985,0.6019,0.6113,0.6173,0.6207,0.6224,0.6224,0.6224,0.6216,0.619,0.6156,0.6096,0.6002,0.494,0.482,0.4726,0.4717,0.4837,0.5308,0.542,0.5471,0.5488,0.5471,0.5205,0.3878,0.3818,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"left":[1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,0.4084,0.3065,0.3057,0.3065,0.3074,0.3091,0.3108,0.3134,0.3168,0.3185,0.3211,0.3262,0.3339,0.3442,0.3545,0.3647,0.3724,0.3784,0.3759,0.3716,0.369,0.3673,0.3639,0.3562,0.351,0.3527,0.3519,0.3579,0.3604,0.3682,0.3733,0.3613,0.3579,0.3519,0.345,0.3382,0.3305,0.3228,0.3176,0.3151,0.3116,0.3005,0.2979,0.2962,0.2928,0.2902,0.2834,0.286,0.2868,0.2834,0.2834,0.2842,0.2894,0.2954,0.3091,0.3322,0.3322,0.3322,0.333,0.3348,0.3622,0.3587,0.3553,0.3502,0.3433,0.3305,0.3245,0.3219,0.3219,0.3271,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0,1.0]},"clip":[1168,960]};
+
+// ---- 50-hank.js
+const NOOP2D = { clearRect() {}, drawImage() {} };
+// Chef Hank: one stacked <video> per clip so a swap never shows an empty frame.
+const Hank = {
+  vids: {}, pend: {}, shown: null, cur: null, name: 'idle', tok: 0, swapN: 0, poseTimer: 0, scratchTimer: 0, resting: false, failed: {}, live: false, cv: null, ctx: null, pv: null, pt: -1,
+  async init() {
+    if (PACKED || SPRITES) this._startPacked();
+    if (!STILLS) await this.attach('idle');
+    // packed: an iPhone may only start decoding after the first tap, so a slow idle clip is not a failure. Hank holds his pose until it comes in
+    if (!STILLS && !this.vids.idle && (!(PACKED || SPRITES) || this.failed.idle)) { STILLS = true; PACKED = SPRITES = false; document.body.classList.remove('packed'); }
+    if (STILLS) { this.pose('idle'); document.body.classList.add('stills'); return; }
+    this.pose('idle');
+    await this.idle();
+  },
+  // a clip joins only once it has a decoded frame, so play() can trust whatever is in vids
+  attach(c) {
+    if (SPRITES) return this._attachSprite(c);
+    const url = Assets.hank(c); if (!url || STILLS || this.vids[c]) return Promise.resolve();
+    if (this.pend[c]) return this.pend[c];   // asked for twice while still loading: one video per clip, ever. A second one would be left on screen with nothing to take it away (two Hanks)
+    const v = document.createElement('video');
+    Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: LOOPED.has(c), disablePictureInPicture: true });
+    v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.className = 'hankv'; v.dataset.clip = c; v.src = url;
+    v.addEventListener('ended', () => this._ended(v));
+    $(PACKED ? 'clipHost' : 'hank').appendChild(v);   // packed: the picture comes from the canvas, the video only has to keep decoding
+    const ready = Promise.race([new Promise(r => { v.addEventListener('loadeddata', () => { /* Time's Up: every Rabbit clip shares one 1168x960 canvas, so no wide-frame placement */   /* an action clip in the wide frame: placed so his resting pose sits exactly on the tall clips' (see .hankv.wide) */ this.vids[c] = v; r(); }, { once: true }); v.addEventListener('error', () => { if (retryDirect(v, `assets/anim/rabbit.${c}.pack.mp4`)) return; this.failed[c] = true; r(); if (PACKED && c === 'idle' && !this.vids.idle) goStills(); }); }), sleep(6000)]);
+    if (PACKED) Unpack.add(v);
+    this.pend[c] = ready;
+    return ready;
+  },
+  // sprites: the clip counts as present at once; it decodes when it is about to play (idle and the common clips decode now)
+  _attachSprite(c) {
+    if (STILLS || this.vids[c] || !Sprites.have('rabbit.' + c)) return Promise.resolve();
+    const v = Sprites.make('rabbit.' + c); v.loop = LOOPED.has(c); v.dataset.clip = c;
+    v.addEventListener('ended', () => this._ended(v));
+    v.addEventListener('error', () => { this.failed[c] = true; delete this.vids[c]; });
+    this.vids[c] = v;
+    if (c === 'idle') return Promise.race([v.load(), sleep(6000)]);   // a slow decode is not a failure: idle() already made this clip current, so it paints the moment it is ready; only a decode error drops it
+    if (HANK_PREDECODE.has(c)) Sprites.whenIdle(() => v.load());
+    return Promise.resolve();
+  },
+  _ended(v) {
+    if (this.cur !== v || v.dataset.clip !== this.name) return;   // a newer clip is already on its way in: this one must not cancel it
+    if (!v._loop) { this.idle(); return; }
+    try { v.currentTime = v._loop.tail ? Math.max(0, v.duration - v._loop.tail) : 0; } catch (e) { /* not ready yet */ }
+    const p = v.play(); if (p) p.catch(() => {});
+  },
+  pose(c) { const u = Assets.pose(c) || Assets.pose('idle'); if (u) $('hankStill').src = u; $('hank').className = STILLS || ((PACKED || SPRITES) && !this.live) ? 'pose pose-' + c : ''; },
+  _unpose() { const h = $('hank'); if (h.classList.contains('pose-show')) { h.classList.remove('pose-show'); const u = Assets.pose('idle'); if (u) $('hankStill').src = u; } },
+  _startPacked() {
+    document.body.classList.add('packed', 'packed-wait');
+    const cv = this.cv = el('canvas', ''); cv.id = 'hankPack';   // packed draws through WebGL, sprites through plain 2D; both reuse the packed classes for showing the canvas
+    if (SPRITES) { const m = SPRITE_META['rabbit.idle']; cv.width = m.w; cv.height = m.h; this.ctx = cv.getContext('2d'); }
+    else { cv.width = 720; cv.height = 1280; this.unp = Object.assign(Object.create(Unpack), { gl: null, cv, tex: null, up: null, dead: false, direct: true, lastV: null, lastT: -1, vids: [], texW: 0, texH: 0 }); }
+    $('hank').insertBefore(cv, $('bubble'));
+    const tick = () => { if (STILLS) return; requestAnimationFrame(tick); this._paint(); }; tick();   // stops for good once the game falls back to stills
+  },
+  // the current clip into the canvas; if there is no new frame the last picture simply stays up, so a swap is never blank
+  _paint() {
+    const v = this.cur; if (!(PACKED || SPRITES) || !v || v.readyState < 2 || v.seeking) return;
+    if (SPRITES) { const f = Math.min(v.n - 1, Math.floor(v.currentTime * v.fps)); if (v === this.pv && f === this.pt) return; if (!v.drawTo(this.ctx, this.cv.width, this.cv.height)) return; this.paints = (this.paints || 0) + 1; this.pv = v; this.pt = f; this.cv.dataset.clip = v.dataset.clip; if (!this.live) { this.live = true; document.body.classList.remove('packed-wait'); $('hank').className = ''; } return; }
+    if (v === this.pv && v.currentTime === this.pt) return;
+    if (!v._pkOk && !Unpack.draw(v, NOOP2D, 64, 64)) return;   // first frame of a clip is checked off screen, so an undecoded frame never wipes Hank off his own canvas
+    if (!this.unp.draw(v, null, this.cv.width, this.cv.height)) return;
+    this.paints = (this.paints || 0) + 1;
+    this.pv = v; this.pt = v.currentTime; this.cv.dataset.clip = v.dataset.clip;
+    if (!this.live) { this.live = true; document.body.classList.remove('packed-wait'); $('hank').className = ''; }
+  },
+  _rest(on) { this.resting = on; $('hankStage').classList.toggle('resting', on); if (!on) this._breathe(false); },
+  // Resting Hank breathes on his own canvas. Scaling the video element itself moved him in whole-pixel steps (the browser snaps a video
+  // layer to the pixel grid), which read as jitter (Oz 2026-11-20). Here the resting frame is redrawn every frame at a fractional size,
+  // so he glides. One slow cosine: no stop-start at either end. iPhone (packed, sprites) and stills keep the CSS breath.
+  _breathe(on) {
+    cancelAnimationFrame(this.braf); this.braf = 0;
+    const host = $('hank');
+    if (!on || RM || STILLS || PACKED || SPRITES) { host.classList.remove('breathing'); return; }   // iPhone paths are left alone: memory there is tight
+    const src = this.cur; if (!src || src.readyState < 2) return;
+    const sw = src.videoWidth, sh = src.videoHeight; if (!sw || !sh) return;
+    // The canvas is twice the clip's own pixel size (1.5 times on a phone) and the browser fits it to the screen as it fits the video.
+    // Measured fine ink detail against the plain video (tests/hank-breath-sharp.js): 94 to 99% this way, 83 to 92% at the clip's own
+    // size, 64 to 79% for the first version, which shrank the frame and redrew that (Oz 2026-11-20: "he's blurry"). Letting the browser
+    // scale a once-painted canvas was tried too: 67%, and jumpier.
+    const full = this.bfull || (this.bfull = document.createElement('canvas')); full.width = sw; full.height = sh; full.getContext('2d').drawImage(src, 0, 0, sw, sh);
+    let c = this.bc; if (!c) { c = this.bc = el('canvas', ''); c.id = 'hankBreath'; host.appendChild(c); }
+    const K = matchMedia('(pointer: coarse)').matches ? 1.5 : 2, cw = Math.round(sw * K), ch = Math.round(sh * K), pad = Math.ceil(ch * .02), t0 = performance.now(); let drawn = -1e9;
+    if (c.width !== cw || c.height !== ch + pad) { c.width = cw; c.height = ch + pad; }
+    c.style.top = (-pad / ch * 100) + '%'; c.style.height = ((ch + pad) / ch * 100) + '%';
+    const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+    const tick = now => {
+      this.braf = requestAnimationFrame(tick);
+      if (now - drawn < 40) return; drawn = now;   // about 24 repaints a second: his head moves under a twentieth of a pixel between them
+      const sc = 1 + BREATH * (.5 - .5 * Math.cos((now - t0) / BREATH_MS * 2 * Math.PI));
+      x.clearRect(0, 0, cw, ch + pad); x.drawImage(full, 0, pad + ch * RABBIT_SOLE * (1 - sc), cw, ch * sc);   // grows upward from the soles of his shoes
+    };
+    tick(t0); host.classList.add('breathing');
+  },
+  // Now and then he does a bit of business (a scratch, wiping his hands on his apron), alternating. It starts at the end of a breath,
+  // where the breathing loop is back on the resting pose, so nothing jumps.
+  // Time's Up idle director: bored after BORED_AFTER ms with no spin (once per wait), a Drink Me sip every DRINK_MIN to
+  // DRINK_MIN + DRINK_SPAN ms of idle. Both start at the end of an idle loop, where the clip is back on the resting pose.
+  _planScratch() {
+    clearTimeout(this.scratchTimer);
+    const now = performance.now(); if (!this.quietSince) this.quietSince = now;
+    if (!this.nextDrink || this.nextDrink < now) this.nextDrink = now + DRINK_MIN + Math.random() * DRINK_SPAN;
+    const bored = !this.boredDone && this.vids.bored, at = bored ? Math.max(0, this.quietSince + BORED_AFTER - now) : Math.max(0, this.nextDrink - now);
+    this.scratchTimer = setTimeout(() => {
+      const v = this.vids.idle, clip = bored ? 'bored' : 'drink';
+      if (!this.resting || document.hidden || !v || !this.vids[clip] || (typeof busy !== 'undefined' && busy)) { this._planScratch(); return; }
+      const left = v.duration && !v.paused ? (v.duration - (v.currentTime % v.duration)) * 1000 : 0;
+      this.scratchTimer = setTimeout(() => { if (!this.resting || document.hidden || (typeof busy !== 'undefined' && busy)) { this._planScratch(); return; }
+        if (bored) this.boredDone = true; else this.nextDrink = 0;
+        trace('idleBeat', clip); this.play(clip); }, Math.max(0, left - 40));
+    }, at);
+  },
+  // a spin starts: the wait is over, so the next bored beat needs a fresh 8 s
+  woke() { this.quietSince = 0; this.boredDone = false; },
+  // The resting Hank breathes: the idle clip is his breathing loop (two slow breaths, made to start and end on the resting pose).
+  // With reduced motion he holds its first frame.
+  // force: cut to rest now, whatever is playing (a bonus is starting, or play is fast and the last spin's clip must not run on)
+  async idle(force) {
+    const v = this.vids.idle;
+    if (this.cur === v && v && this.resting && this.name === 'idle' && (RM || !v.paused)) return;   // already resting: do not restart the breath
+    // An action clip that is still playing is left to finish: it ends on the resting pose and comes back here by itself (_ended).
+    // Cutting it short snapped him to rest with an arm still out. The tease is a loop and the Big Order has its own release: those stop now.
+    const c = this.cur;
+    if (!force && c && c !== v && !STILLS && c.dataset && !LOOPED.has(c.dataset.clip) && !c._loop && !c.loop && !c.paused && !c.ended && c.duration && c.duration - c.currentTime > .15 && this.name === c.dataset.clip) return;
+    trace('hank', 'rest');
+    this.name = 'idle'; CardRabbit.follow('idle'); clearTimeout(this.scratchTimer); this._unpose();
+    const tok = ++this.tok;
+    Object.values(this.vids).forEach(x => { x._loop = null; });
+    this._rest(true);
+    if (STILLS || !v) { this.pose('idle'); return; }
+    v.loop = !RM; v.playbackRate = 1;
+    if (PACKED) v._pkOk = false;   // a rewound clip can hand an iPhone an empty first frame again: re-check before it reaches the screen
+    if (RM) v.pause();
+    if (v.currentTime > 0) { try { v.currentTime = 0; } catch (e) { /* not ready yet */ } }
+    const shown = RM ? (v.seeking ? this._onFrame(v) : Promise.resolve()) : this._onFrame(v);
+    if (!RM) { const p = v.play(); if (p) p.catch(() => {}); }
+    await shown;
+    if (tok !== this.tok) return;
+    this._swap(v);
+    this._planScratch();
+  },
+  // a rare clip is fetched the first time it is needed (or when a round that will need it starts); resolves once it can play
+  lazy(name) {
+    if (STILLS || SPRITES || this.vids[name] || this.failed[name]) return Promise.resolve(!!this.vids[name]);
+    if (this.lazyP && this.lazyP[name]) return this.lazyP[name];
+    const p = `assets/anim/rabbit.${name}.${PACKED ? 'pack.mp4' : 'webm'}`, e = MANIFEST.find(x => x.p === p); if (!e) return Promise.resolve(false);
+    trace('lazyClip', name);
+    return ((this.lazyP || (this.lazyP = {}))[name] = (Assets.have(p) ? Promise.resolve(true) : fetchOne(e, () => {})).then(ok => ok ? this.attach(name).then(() => !!this.vids[name]) : false));
+  },
+  // resolves once the new clip is on screen; hold keeps a pose up instead of timing back to idle
+  async play(name, { rate: r = 1, hold = false, cap = 0 } = {}) {
+    trace('hank', name);
+    clearTimeout(this.scratchTimer); this._rest(false);
+    this.name = name; CardRabbit.follow(name);
+    const tok = ++this.tok;
+    const v = this.vids[name];
+    // not in yet: its still stands in for it while it loads (E9: the fallback says so)
+    if (!v && !STILLS && LAZY_CLIP.test(`assets/anim/rabbit.${name}.webm`)) { trace('clipFallback', { clip: name, to: 'still', why: 'loading' }); this.lazy(name); $('hank').classList.add('pose-show'); }
+    Object.values(this.vids).forEach(x => { if (x !== v) x._loop = null; });
+    if (STILLS || !v) {
+      this.pose(name); if (!STILLS) $('hank').classList.add('pose-show'); clearTimeout(this.poseTimer);
+      if (!LOOPED.has(name) && !hold) this.poseTimer = setTimeout(() => { if (this.tok === tok) this.idle(); }, 1500 / Math.max(rate(), 1));
+      return;
+    }
+    if (this.cur === v && !v.paused && !v.ended) return;   // already on: let it run instead of restarting it
+    v._claimed = true;
+    v._r = r; v._cap = cap; v.playbackRate = clipSpeed(r, cap);
+    if (PACKED) v._pkOk = false;   // a rewound clip can hand an iPhone an empty first frame again: re-check before it reaches the screen
+    if (v.currentTime > 0) try { v.currentTime = 0; } catch (e) { /* not ready yet */ }
+    const shown = this._onFrame(v);
+    const p = v.play(); if (p) p.catch(() => { v._claimed = false; /* a blocked play: Hank keeps the current clip */ });
+    await shown;
+    if (tok !== this.tok) return;
+    this._swap(v);
+  },
+  // resolves when the named clip has played to second t of its own time (his arm is where the throw leaves it), whatever speed it
+  // runs at. Also resolves if that clip is no longer the one playing, or after maxMs, so nothing can hang on him.
+  reach(name, t, maxMs) {
+    const v = this.vids[name], t0 = performance.now();
+    return new Promise(res => { const tick = () => { if (!v || STILLS || this.name !== name || v.ended || v.currentTime >= t || performance.now() - t0 > maxMs) return res(); setTimeout(tick, 16); }; tick(); });
+  },
+  // the named clip, if it is the one playing, goes on at a new pace (the throw's wind-up runs fast, the rest at its own pace)
+  setRate(name, r) { const v = this.vids[name]; if (!v || this.name !== name || v.ended) return; v._r = r; v._cap = 0; try { v.playbackRate = clipSpeed(r); } catch (e) { /* out of range on this browser: it keeps its speed */ } },
+  // a skip, or the speed setting changed: the clip that is playing follows the game's clock at once
+  resync() { const v = this.cur; if (v && v !== this.vids.idle && !v.paused && v._r) { try { v.playbackRate = clipSpeed(v._r, v._cap); } catch (e) { /* out of range on this browser: it keeps its speed */ } } },
+  // The new clip goes on first and the old one stays up for two more screen frames, then leaves. A clip that was hidden needs a
+  // frame or two before the browser actually draws it, and taking the old one away in the same instant left Hank missing for a
+  // frame at every hand-off (Oz 2026-11-19: "his character disappears/flashes once in a while").
+  _swap(v) {
+    this._unpose();
+    const old = this.cur; this.cur = v;
+    if (old === v) { if (!v.classList.contains('pre')) v.classList.add('on'); return; }
+    // The new clip fades in on top of the one that is really on screen, which stays fully up underneath until the fade is over and
+    // only then leaves (Oz 2026-11-20, player feedback: "in places the frames jump from one to the next"). No moment is see-through.
+    // Never more than two: the clip the player is looking at (shown) and the one coming in. A hand-off that is overtaken by the next
+    // one before it reached the screen leaves at once. Before, each overtaken clip stayed up until the newest had drawn, and fast
+    // rounds stacked three Hanks in different poses for half a second (Oz 2026-11-20: "an overlay of one hank over another").
+    const keep = this.shown && this.shown !== v && this.shown.classList && this.shown.classList.contains('on') ? this.shown : (old && old !== v ? old : null);
+    this._drop(x => x !== v && x !== keep);
+    for (const x of this._layers()) x.classList.remove('top');
+    if (!keep) { v.classList.remove('pre'); v.classList.add('on', 'top'); this.shown = v; return; }
+    // Until the new clip has really drawn a fresh frame it is in the page but see-through ('pre'). On Engine the clips stream from
+    // the network and a rewind can take over a second; shown early, the clip sat there on a stale frame over the breathing Hank
+    // underneath: two Hanks, one over the other (measured on Engine v36: 1.2 s). Only one Hank is ever visible until the fade.
+    if (!v.classList.contains('on')) v.classList.add('pre');
+    // The old clip leaves only after the new one has really put a picture on screen. A clip that was hidden (or has never played)
+    // can take a few hundred milliseconds to present its first frame in a real browser; removing the old one on a timer left a
+    // moment with no Hank at all (caught on the live site 2026-11-20: a faint ghost of him over the jukebox).
+    const sw = ++this.swapN;
+    const go = () => { if (sw !== this.swapN) return;
+      // Fast play (turbo, a held Spin, a skipped spin): a clean cut, the old clip leaves in the same frame the new one shows. The soft
+      // fade puts two half-seen Hanks in different poses on screen for a moment; at normal pace that reads as a blend, but with a
+      // hand-off every second it read as a second Hank (Oz 2026-11-21: "double hank still appears when i quick spin bag or nothing").
+      // Time's Up art pass: always a clean cut. Every Rabbit clip starts and ends on the same rest frame, so the cut is invisible,
+      // while the fade showed two Rabbits at once (round 3 reviewer: two heads and two watches).
+      const cut = true;
+      v.classList.remove('pre'); v.classList.toggle('cut', cut); v.classList.add('on', 'top'); this.shown = v;
+      if (cut) this._drop(x => x !== this.cur); else setTimeout(() => { if (sw !== this.swapN) return; this._drop(x => x !== this.cur); }, 150); };
+    let done = false; const once = () => { if (done) return; done = true; go(); };
+    if (v.requestVideoFrameCallback && !v.paused) v.requestVideoFrameCallback(once); else requestAnimationFrame(() => requestAnimationFrame(once));
+    setTimeout(once, 1500);   // never wait for ever: a clip that will not draw still takes over
+  },
+  // every Hank clip in the page, also one this object has lost track of
+  _layers() { const dom = [...document.querySelectorAll('.hankv')]; for (const x of Object.values(this.vids)) if (x.classList && !dom.includes(x)) dom.push(x); return dom; },
+  // takes clips off the screen, rewound so their next turn opens on frame 0
+  _drop(which) { for (const x of this._layers()) { if (!which(x) || !(x.classList.contains('on') || x.classList.contains('pre'))) continue; x.classList.remove('on', 'top', 'pre'); if (x !== this.cur) { x.pause(); try { x.currentTime = 0; } catch (e) { /* not ready yet */ } } } },
+  // the frame that counts is one after the rewind: a callback during the seek would be the stale last frame
+  _onFrame(v) {
+    const sought = v.seeking ? new Promise(res => v.addEventListener('seeked', res, { once: true })) : Promise.resolve();
+    return Promise.race([
+      sought.then(() => new Promise(res => { if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(() => res()); else v.addEventListener('playing', () => res(), { once: true }); })),
+      sleep(160),
+    ]);
+  },
+  // keeps the clip going until the promise settles, then lets it finish. tail: replay only the last seconds instead of the whole clip
+  playUntil(name, until, { rate: r = 1, tail = 0 } = {}) {
+    const v = this.vids[name], still = STILLS || !v;
+    this.play(name, { rate: r, hold: still });
+    const tok = this.tok;
+    if (!still) v._loop = { tail };
+    until.then(() => { if (!still) v._loop = null; else if (this.tok === tok) this.idle(); });
+  },
+};
+function say(text) { const b = $('bubble'); if (!text) { b.classList.remove('on'); return; } b.textContent = text; b.classList.add('on'); }
+
+// Symbol win clips: one decoder per symbol, painted into as many cell canvases as need it.
+const CLIP_PX = 360;   // the size of a win clip with no entry in CLIP_GEO
+// A symbol's win clip is drawn on a canvas that floats over the whole board frame, not inside its cell: the clips have room around the
+// symbol for the hopping drumstick, the cherry and the splashes, and nothing may cut them off (Oz 2026-11-20). The canvas is sized and
+// placed so the symbol's resting shape in the clip lies exactly on the still it replaces (numbers in 48-clip-geo.js, tools/clip-geo.py).
+const clipSize = key => { const g = CLIP_GEO[key]; return g ? [g.w, g.h] : [CLIP_PX, CLIP_PX]; };
+function placeClip(t, key) {
+  const g = CLIP_GEO[key], s = STILL_GEO[key], cv = t.canvas, im = t.hide; if (!g || !s || !im || cv.parentNode !== $('clipLayer')) return;
+  const fr = $('clipLayer').getBoundingClientRect(), r = im.getBoundingClientRect(), cs = getComputedStyle(im);
+  const pl = parseFloat(cs.paddingLeft) || 0, pt = parseFloat(cs.paddingTop) || 0, bw = r.width - pl - (parseFloat(cs.paddingRight) || 0), bh = r.height - pt - (parseFloat(cs.paddingBottom) || 0);
+  const side = Math.min(bw, bh), ix = r.left + pl + (bw - side) / 2, iy = r.top + pt + (bh - side) / 2;   // the still is square and drawn "contain"
+  const k = s.h * side / g.rh, cx = ix + (s.x + s.w / 2) * side, cy = iy + (s.y + s.h / 2) * side;      // scale: the still's art height over the clip's resting height
+  cv.style.width = (g.w * k).toFixed(2) + 'px'; cv.style.height = (g.h * k).toFixed(2) + 'px';
+  cv.style.left = (cx - (g.rx + g.rw / 2) * k - fr.left).toFixed(2) + 'px'; cv.style.top = (cy - (g.ry + g.rh / 2) * k - fr.top).toFixed(2) + 'px';
+}
+addEventListener('resize', () => { for (const run of Clips.runs) if (run.key) run.targets.forEach(t => placeClip(t, run.key)); });
+const BREATH_CANVAS = false;
+const BREATH = .012, BREATH_MS = 3800;   // how far he swells and how long one breath takes
+const RABBIT_SOLE = 832 / 960;   // his soles, share of the clip canvas (ui/layout.json rabbitSoleY)
+const HANK_PREDECODE = new Set(['throw', 'multi', 'bigwin']);   // win plays on every Rush intro, tier win, bag trigger and win over 20x (Olly fix 3)   // sprites: the clip most rounds use is decoded ahead (between rounds); the others decode as they start
+const PACKED_CLIP_LIMIT = 9;   // an iPhone runs out of video decoders; past this a symbol wiggles instead
+// a still that wins bounces, glows and gets a light sweeping across it, cut to its own outline (the picture is the mask), so it stays razor sharp at any size
+const shine = (t, on) => {
+  let sh = t.host.querySelector(':scope > .shine');
+  if (!on) { if (sh) sh.remove(); return; }
+  if (sh || RM || !t.hide) return;
+  const src = t.hide.currentSrc || t.hide.src; if (!src) return;
+  sh = el('i', 'shine' + (t.hide.classList.contains('sym') ? ' on-sym' : '')); sh.style.setProperty('--m', `url("${src}")`); t.host.appendChild(sh);
+};
+const wig = (t, on) => { t.host.classList.toggle('wiggle', on); if (t.hide && t.hide.classList.contains('sym')) t.hide.classList.toggle('s-wig', on); shine(t, on); };   // no clip yet: the symbol itself squashes, nothing drawn around it
+// baskets win as their own clean picture with a bounce: their clips were soft and carried green edges from the keying (Oz 2026-11-19)
+const STILL_WIN = new Set(['watch-red']);   // every symbol, the watch and the Rabbit Hole have a real win clip (Stage 5)   // the Bag too: its clip was soft, lost the still's glow and had green specks
+// how many frames a video has presented: a webm win clip runs at about 24 fps, the screen at 60, so the cells are only repainted
+// when the clip has a new picture (Gate 5 perf, the webm twin of Olly fix 1)
+function vfCount(v) { if (!v.__vfOn) { v.__vfOn = true; v.__vf = 0; const cb = () => { v.__vf++; v.requestVideoFrameCallback(cb); }; v.requestVideoFrameCallback(cb); } return v.__vf; }
+const Clips = {
+  vids: {}, runs: new Set(), raf: 0,
+  attach(k) {
+    if (STILL_WIN.has(k)) return;
+    if (SPRITES) { if (STILLS || this.vids[k] || !Sprites.have(k + '.win')) return; const v = Sprites.make(k + '.win'); this.vids[k] = v; return; }   // decoded when its symbol wins, released when memory runs short
+    const url = Assets.anim(k); if (!url || STILLS || this.vids[k]) return;
+    const v = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto' }); v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.src = url;
+    v.addEventListener('loadeddata', () => { this.vids[k] = v; }, { once: true }); $('clipHost').appendChild(v);
+    if (PACKED) { this.vids[k] = v; v.addEventListener('error', () => retryDirect(v, `assets/anim/${k}.win.pack.mp4`)); Unpack.add(v); }   // an iPhone may hold a clip at no decoded frame until it is played, so it counts as available from the start
+  },
+  // loop: a line win's symbols keep playing their clip over and over until the next spin clears the board (Oz 2026-11-18);
+  // the promise still settles after the first pass, so the round moves on at the pace it always had
+  play(key, targets, r, loop) {
+    const v = STILL_WIN.has(key) ? null : this.vids[key];
+    if (STILLS || !v || (!PACKED && !SPRITES && v.readyState < 2) || (PACKED && [...this.runs].filter(x => x.v).length >= PACKED_CLIP_LIMIT)) { targets.forEach(t => { wig(t, true); if (STILL_WIN.has(key)) { const r = t.host.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 'spark', 10); } }); const run = { fallback: true, targets }; this.runs.add(run); return wait(key === 'hole' ? 1500 : 800).then(() => { if (!loop) this._end(run); }); }   // the Bags get the time their clip used to take, so the trigger sound and Hank's cheer still land   // a looping win keeps bouncing until the next spin clears the board
+    const run = { v, targets, key }; this.runs.add(run);
+    if ((PACKED || SPRITES) && v.readyState < 2) targets.forEach(t => wig(t, true));   // still decoding: the symbol reacts right away and the clip takes over at its first frame
+    trace('clip', { key, n: targets.length }); v._claimed = true;
+    const [cw, ch] = clipSize(key); run.w = cw; run.h = ch;
+    targets.forEach(t => { t.canvas.width = cw; t.canvas.height = ch; placeClip(t, key); });
+    if (!PACKED && !SPRITES) {   // webm: the cells' canvases hold only the pixels they show (at most 2 per css px), not the clip's full 560 (Gate 5 perf)
+      let css = 0; for (const t of targets) css = Math.max(css, t.canvas.getBoundingClientRect().width);
+      const s = css ? Math.min(1, css * Math.min(2, devicePixelRatio || 1) / cw) : 1;
+      if (s < .98) { run.w = Math.max(1, Math.round(cw * s)); run.h = Math.max(1, Math.round(ch * s)); targets.forEach(t => { t.canvas.width = run.w; t.canvas.height = run.h; }); } }
+    v.loop = !!loop; v.playbackRate = Math.min(4, r * turboRate()); try { v.currentTime = 0; } catch (e) { /* ignore */ }
+    const p = v.play(); if (p) p.catch(() => {});
+    if (!this.raf) this.raf = requestAnimationFrame(() => this._tick());
+    const dur = (v.duration || 2.5) * 1000 / r;   // measured at normal speed: wait() applies turbo itself
+    const lineDur = Math.min(dur, 1500);   // a looping line win holds the round for at most this long: the new clips run about four seconds, and the round must keep its pace
+    if (loop) return new Promise(res => { run.res = res; run.stop = () => {}; wait(lineDur + 200).then(() => { if (run.res) { run.res = null; res(); } }); });
+    return new Promise(res => { run.res = res; const stop = () => this._end(run); v.addEventListener('ended', stop, { once: true }); run.stop = stop; wait(dur + 200).then(stop); });
+  },
+  _tick() {
+    this.raf = 0; if (!this.runs.size || this.hushed) return;
+    for (const run of this.runs) {
+      if (run.fallback || run.v.readyState < 2 || run.v.seeking) continue;
+      const CW = run.w, CH = run.h;
+      // the still stays up until the clip has a real frame, so a cell is never blank
+      if (SPRITES) { const c0 = run.targets[0].canvas; c0._x = c0._x || c0.getContext('2d');
+      const f = Math.min(run.v.n - 1, Math.floor(run.v.currentTime * run.v.fps)); if (run.live && f === run.f) continue;   // same picture as last frame: nothing to draw (Olly fix 1)
+      if (!run.v.drawTo(c0._x, CW, CH)) continue; run.f = f;
+        if (!run.live) { run.live = true; run.targets.forEach(t => { wig(t, false); this._swap(run, t); }); }
+        for (const t of run.targets.slice(1)) { const c = t.canvas, x = c._x || (c._x = c.getContext('2d')); x.clearRect(0, 0, CW, CH); x.drawImage(c0, 0, 0); } continue; }
+      if (!run.live) { if (run.v.currentTime <= 0) continue; if (PACKED) { const t0 = run.targets[0], c0 = t0.canvas; c0._x = c0._x || c0.getContext('2d'); if (!Unpack.draw(run.v, c0._x, CW, CH)) continue; } run.live = true; run.targets.forEach(t => wig(t, false)); run.targets.forEach(t => { this._swap(run, t); }); }
+      if (PACKED) { const c0 = run.targets[0].canvas; Unpack.draw(run.v, c0._x, CW, CH); for (const t of run.targets.slice(1)) { const c = t.canvas, x = c._x || (c._x = c.getContext('2d')); x.clearRect(0, 0, CW, CH); x.drawImage(c0, 0, 0); } continue; }
+      if (run.v.requestVideoFrameCallback) { const fc = vfCount(run.v); if (run.drawn && fc === run.fc) continue; run.fc = fc; run.drawn = true; }   // no new video frame since the last paint: the cells already show it (Gate 5 perf)
+      // the video is decoded into the first cell once, the others copy that canvas: one video upload a frame, not one per cell (Gate 5 perf)
+      { const c0 = run.targets[0].canvas, x0 = c0._x || (c0._x = c0.getContext('2d')); x0.clearRect(0, 0, CW, CH); x0.drawImage(run.v, 0, 0, CW, CH);
+        for (const t of run.targets.slice(1)) { const c = t.canvas, x = c._x || (c._x = c.getContext('2d')); x.clearRect(0, 0, CW, CH); x.drawImage(c0, 0, 0); } } }
+    this.raf = requestAnimationFrame(() => this._tick());
+  },
+  // the clip fades in over the still for a moment, and only then the still goes: a straight swap showed as a small jump in size and sharpness (reviewer 2026-11-20)
+  _swap(run, t) {
+    t.canvas.classList.add('on');
+    const hide = () => { if (!this.runs.has(run) || !t.hide) return; if (t.hide.classList.contains('prem')) t.hide.classList.add('clipping'); else t.hide.style.visibility = 'hidden'; };
+    if (RM) hide(); else setTimeout(hide, 110);
+  },
+  _end(run) {
+    if (!this.runs.has(run)) return; this.runs.delete(run);
+    if (run.fallback) { run.targets.forEach(t => wig(t, false)); return; }
+    if (run.v) { run.v.removeEventListener('ended', run.stop); if (![...this.runs].some(x => x.v === run.v)) { run.v.pause(); run.v.loop = false; } }   // another line may still be using the same clip
+    run.targets.forEach(t => { wig(t, false); t.canvas.classList.remove('on'); if (t.hide) { t.hide.style.visibility = ''; t.hide.classList.remove('clipping'); } });
+    if (run.res) run.res();
+  },
+  stopAll() { for (const run of Array.from(this.runs)) this._end(run); },
+  // a full-screen card is up (the board sits dimmed under it): looping line wins hold their frame instead of decoding and repainting
+  // every cell under the card (art pass perf: the card, its clockwork and its Rabbit keep the frame budget), and go on after
+  hush(on) {
+    if (!!on === !!this.hushed) return; this.hushed = !!on;
+    for (const run of this.runs) if (run.v && !run.fallback && run.v.loop) { if (on) run.v.pause(); else { const p = run.v.play(); if (p) p.catch(() => {}); } }
+    if (!on && this.runs.size && !this.raf) this.raf = requestAnimationFrame(() => this._tick());
+  },
+};
+
+// ---- 60-board.js
+// The 5x4 board. Reels, cell effects, sticky baskets and thrown baskets. Draws only what it is told.
+// Art pass 2, the slam-down drop (Oz 2026-11-26: "the slot doesnt spin like a reel it drops the things in"). A reel is its four
+// cells and nothing else: one picture per cell, and the strip itself never moves. On a spin the pictures fall out of the board (bottom
+// row first, reel by reel left to right) and wait below it, out of view; only then is the next picture written into each one and
+// decoded, so no picture ever changes in view. At its stop the reel's pictures fall in from above and slam into their cells, bottom
+// row first: a fast fall, a stretched hit, a squash, a little rebound. Everything is a transform on the four pictures (Web
+// Animations), so nothing is laid out while the board drops.
+const R = 5, H = 4;
+const randSym = () => (Math.random() * 8) | 0;
+// DROP, the feel at normal speed (ms). out: the fall out; outRow / outReel: the stagger between rows and between reels; fall: the
+// fall in; row: the stagger between rows landing; settle: squash and rebound after the hit; far: how far above or below the board a
+// picture waits (in its own heights); peek: how much of its bottom picture a teased reel lets hang into view (%); tease: the extra
+// held breath of a teased reel at its stop
+const DROP = { out: 250, outRow: 22, outReel: 100, fall: 270, row: 40, settle: 190, far: 520, peek: 26, tease: 460 };
+const reduced = () => RM || document.documentElement.classList.contains('rm');
+
+class Reel {
+  constructor(i) {
+    this.i = i; this.el = el('div', 'reel'); this.strip = el('div', 'strip'); this.el.appendChild(this.strip); this.dust = el('div', 'dust'); this.el.appendChild(this.dust);
+    this.items = []; for (let n = 0; n < H; n++) { const im = el('img', 'sym'); im.alt = ''; im.draggable = false; this.strip.appendChild(im); this.items.push(im); }
+    this.anims = new Set(); this.out = null; this.swap = null; this.next = null; this.hang = null; this.pos = 0;
+    this.current = [randSym(), randSym(), randSym(), randSym()]; this.paint(this.current);
+    this.el.style.setProperty('--rd', (i * 0.22).toFixed(2) + 's'); this.el.classList.add('rest');   // the first board: reels come alive left to right
+  }
+  set(n, s) { const im = this.items[n]; if (!im || im._s === s) return; im._s = s; im._fresh = true; im.src = Assets.sym(s); im.classList.toggle('prem', s < PREMIUM); im.dataset.s = s; }   // an unchanged picture is not touched, so it needs no new decode
+  // waits for pictures that just changed, briefly: a slow phone must not land on half-decoded symbols, and nothing waits forever
+  ready() { const fresh = this.items.filter(i => i._fresh); fresh.forEach(i => { i._fresh = false; }); if (!fresh.length || !fresh[0].decode) return Promise.resolve(); return Promise.race([Promise.all(fresh.map(i => i.decode().catch(() => {}))), sleep(250)]); }
+  // every animation stays in the set until it is cancelled, finished ones too: a finished fall-out still holds its picture below the
+  // board (fill), and would show again if it were left running behind a landing that has ended
+  _anim(target, frames, opts) { const a = target.animate(frames, opts); this.anims.add(a); a.finished.catch(() => this.anims.delete(a)); return a; }
+  _drop(list) { list.forEach(a => { a.cancel(); this.anims.delete(a); }); }
+  _stopAll() { this._drop([...this.anims]); this.hang = null; this.items.forEach(i => i.classList.remove('falling')); }
+  paint(syms) {
+    this._stopAll(); this.out = this.swap = this.next = null; this.pos = 0;
+    this.current = syms.slice(); for (let n = 0; n < H; n++) this.set(n, syms[n]);
+  }
+  // the spin: the board's pictures fall out, bottom row first, this reel a beat after the one to its left
+  start() {
+    this.el.classList.remove('rest'); clearTimeout(this._restT); this.el.style.setProperty('--rd', '0s');
+    this._stopAll(); this.swap = this.next = null;
+    const sp = rate(), rm = reduced(), outs = [];
+    this.items.forEach((im, h) => {
+      im.classList.add('falling');   // a picture under a watch shows while it moves, so the board drops behind the watch
+      const delay = (this.i * DROP.outReel + (H - 1 - h) * DROP.outRow) / sp, tilt = ((Math.random() - .5) * 14).toFixed(1);
+      const a = rm ? this._anim(im, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 / sp, delay: this.i * 30 / sp, fill: 'forwards' })
+        : this._anim(im, [{ transform: 'translateY(0) rotate(0deg) scale(1)' }, { transform: `translateY(${DROP.far}%) rotate(${tilt}deg) scale(.96,1.06)` }],
+          { duration: DROP.out / sp, delay, easing: 'cubic-bezier(.55,0,1,.6)', fill: 'forwards' });
+      outs.push(a.finished.catch(() => {}));
+    });
+    this.pos = -DROP.far; this.out = Promise.all(outs);
+  }
+  // the pictures the reel will land on, written as soon as they have fallen out of view, so they are decoded long before the stop
+  prep(final) {
+    const out = this.out || Promise.resolve(); this.next = final;
+    this.swap = out.then(() => { if (this.next !== final) return; for (let n = 0; n < H; n++) this.set(n, final[n]); return this.ready(); });
+    return this.swap;
+  }
+  // the tease: the reel's pictures drop to just above the board and hang there trembling, the bottom one peeking in, until the stop
+  crawl() {
+    if (reduced() || Time.slam) return;
+    const token = {}; this.hang = token;
+    (this.swap || Promise.resolve()).then(() => {
+      if (this.hang !== token || Time.slam) return;
+      const y = -100 * H + DROP.peek, olds = [...this.anims];
+      this.items.forEach((im, h) => {
+        this._anim(im, [{ transform: `translateY(${-DROP.far}%)` }, { transform: `translateY(${y + 6}%) scale(.97,1.05)`, offset: .75 }, { transform: `translateY(${y}%)` }],
+          { duration: 240, delay: (H - 1 - h) * 20, easing: 'cubic-bezier(.3,0,.6,1)', fill: 'both' });
+      });
+      this._drop(olds); this.pos = y;
+      token.shake = this._anim(this.strip, [{ transform: 'translateX(-1.6%) rotate(-1.2deg)' }, { transform: 'translateX(1.6%) rotate(1.2deg)' }],
+        { duration: 70, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out' });
+    });
+  }
+  // the stop: the pictures fall in from above and slam into their cells, bottom row first. onImpact fires as the top picture hits
+  // (the reel is down). Each hit is read off the landing itself, not off a timer: a skip speeds a landing up while it is running
+  // (Board.slam), and a timer set at its old length fired late, so a reel that was already landing came down after the ones skipped
+  // behind it (Oz 2026-11-21: "it needs to skip from the reel its currently on then thru the rest of them in order").
+  async stop(final, onImpact) {
+    this.current = final.slice();
+    if (!this.swap || this.next !== final) this.prep(final);
+    await this.swap;   // fallen out of view, the new pictures written and decoded
+    const hang = this.hang && this.hang.shake ? this.hang : null; this.hang = null;
+    if (hang && !Time.slam) {   // a teased reel holds its breath a little longer, shaking harder and sagging in, before it lets go
+      hang.shake.updatePlaybackRate(1.7); const olds = [...this.anims].filter(a => a !== hang.shake);
+      this.items.forEach(im => this._anim(im, [{ transform: `translateY(${this.pos}%)` }, { transform: `translateY(${this.pos + 12}%)` }], { duration: DROP.tease, easing: 'ease-in', fill: 'forwards' }));
+      this._drop(olds); this.pos += 12;
+      await wait(DROP.tease);
+    }
+    const sp = rate(), rm = reduced(), teased = !!hang, from = this.pos;
+    const fall = (teased ? DROP.fall * .85 : DROP.fall) / sp, gap = (Time.sup ? DROP.row * .6 : DROP.row) / sp, settle = DROP.settle / sp, olds = [...this.anims];
+    const lands = this.items.map((im, h) => {
+      const delay = (H - 1 - h) * gap;
+      if (rm) return { a: this._anim(im, [{ opacity: 0, transform: 'translateY(-8%)' }, { opacity: 1, transform: 'none' }], { duration: 140 / sp, delay, fill: 'backwards' }), hit: delay, im };
+      const tot = fall + settle, f = fall / tot, sq = teased ? .8 : .85;
+      const a = this._anim(im, [
+        { transform: `translateY(${from}%) scale(.95,1.08)`, easing: 'cubic-bezier(.5,0,.95,.55)' },
+        { transform: 'translateY(0) scale(.93,1.1)', offset: f, easing: 'cubic-bezier(.2,.7,.4,1)' },
+        { transform: `translateY(5%) scale(1.13,${sq})`, offset: f + (1 - f) * .28, easing: 'ease-in-out' },
+        { transform: 'translateY(-4%) scale(.97,1.04)', offset: f + (1 - f) * .62, easing: 'ease-in-out' },
+        { transform: 'none' }], { duration: tot, delay, fill: 'backwards' });
+      return { a, hit: delay + fall, im };
+    });
+    this._drop(olds);   // the landing is on screen before the old pose goes: no frozen frame
+    this.pos = 0;
+    let n = 0;
+    const hitCell = l => {
+      l.done = true; l.im.classList.remove('falling'); n++;
+      if (l === lands[H - 1] && !rm) Board.dust(this.i, teased || this.i === R - 1);
+      if (l === lands[0]) { this.el.classList.add('rest'); trace('reelLand', { r: this.i, teased }); if (!rm) Board.jolt(teased ? 7 : this.i === R - 1 ? 5 : 3); if (onImpact) onImpact(); }   // its symbols start their idle motion as the reel hits (Oz 2026-11-19)
+    };
+    const order = lands.slice().reverse();   // bottom to top: a cell only hits after the ones under it
+    const watch = () => {
+      for (const l of order) { if (l.done) continue; const st = l.a.playState; if (st === 'idle' || st === 'finished' || (+l.a.currentTime || 0) >= l.hit) hitCell(l); else break; }
+      if (n < H) requestAnimationFrame(watch);
+    };
+    clearTimeout(this._restT); requestAnimationFrame(watch);
+    await Promise.all(lands.map(l => l.a.finished.catch(() => {})));
+    for (const l of order) if (!l.done) hitCell(l);
+    this._drop([...this.anims]);   // landed: the pictures rest with no animation on them
+  }
+  img(row) { return this.items[row]; }
+}
+
+const Board = {
+  // a skip: everything falling right now finishes fast, in place, so the order of the reels is kept; a hanging reel stops shaking
+  slam() { for (const r of this.reels) for (const a of [...r.anims]) { if (a.effect && a.effect.getTiming().iterations === Infinity) { a.cancel(); r.anims.delete(a); } else if (a.playState === 'running') a.updatePlaybackRate(6); } },
+  // the board jumps a few pixels as a reel slams down: the board only, under the painted frame (a transform on the frame would carry
+  // the fixed bonus bar with it, see FX.shake)
+  jolt(px) { const b = $('board'); if (!b || RM) return; if (this._jolt) this._jolt.cancel(); this._jolt = b.animate([{ transform: 'none' }, { transform: `translateY(${px}px)`, offset: .22 }, { transform: `translateY(${(-px * .35).toFixed(1)}px)`, offset: .55 }, { transform: 'none' }], { duration: 170 }); },
+  // a puff of moonlit dust and a few gold sparks at the foot of a reel that just landed: one drawn layer per reel, moved and faded
+  // on the compositor (particles on the page canvas cost about a sixth of the frames of a spin with the CPU slowed 4x)
+  dust(r, heavy) { const x = this.reels[r]; if (!x || RM) return; const s = heavy ? 1.4 : 1;
+    x.dust.animate([{ opacity: 0, transform: 'translateY(30%)' }, { opacity: heavy ? 1 : .8, transform: 'translateY(0)', offset: .22 }, { opacity: 0, transform: `translateY(${-14 * s}%)` }],
+      { duration: heavy ? 560 : 440, easing: 'cubic-bezier(.2,.7,.4,1)' }); },
+  reels: [], cells: [], baskets: new Map(), els: {},
+  init() {
+    const rs = $('reels'), cs = $('cells');
+    for (let r = 0; r < R; r++) { const reel = new Reel(r); rs.appendChild(reel.el); this.reels.push(reel); }
+    for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) {
+      const c = el('div', 'cell'); c.style.left = (r * 20) + '%'; c.style.top = (h * 25) + '%';
+      const cv = el('canvas', 'cv'); $('clipLayer').appendChild(cv); cs.appendChild(c); this.cells[r * H + h] = c; c._cv = cv;   // the clip canvas floats over the board frame (see placeClip)
+    }
+  },
+  cell(r, h) { return this.cells[r * H + h]; },
+  cellCenter(r, h) { const b = $('board').getBoundingClientRect(); return { x: b.left + (r + .5) * b.width / R, y: b.top + (h + .5) * b.height / H, w: b.width / R, h: b.height / H }; },
+  startAll() { this.reels.forEach(x => x.start()); Sfx.spin(); },
+  // each resting premium's own drawn extra while the game waits for a spin: cheese drips off the fries, steam off the burger, the chicken
+  // glints, the shake fizzes (three-star review 2026-11-23: no shared shine). The art's own motion is in game.css (tools/idle-css.py).
+  idleFx(on) {
+    this.cells.forEach(c => { const o = c.querySelector(':scope > .ifx'); if (o) o.remove(); });
+    if (!on || RM) return;
+    this.reels.forEach((x, r) => { for (let h = 0; h < H; h++) { const im = x.items[h], k = IDLE_FX[im._s];
+      if (!k || im.classList.contains('s-shade') || im.classList.contains('s-hit') || im.classList.contains('under-bk')) continue;
+      const f = el('div', 'ifx'); f.style.setProperty('--d', (-(r * 1.37 + h * 0.83) % 3).toFixed(2) + 's'); f.innerHTML = k; this.cell(r, h).appendChild(f); } });
+  },
+  resetFx() { this.idleFx(false); Clips.stopAll(); this.cells.forEach(c => c.classList.remove('hit', 'shade', 'wiggle')); this.reels.forEach(x => x.items.slice(0, 4).forEach(i => i.classList.remove('s-shade', 's-hit', 's-pop', 's-dead', 's-bag', 's-wig'))); this.baskets.forEach(b => b.el.classList.remove('winning', 'dimmed')); $('lines').innerHTML = ''; hideLineLabel(); },
+  clearBaskets() { this.baskets.forEach(b => b.el.remove()); this.baskets.clear(); this.syncUnder(); },
+  // a basket has no box of its own (the reels spin around it), so the symbol resting under it is hidden instead
+  // A basket is only its picture: nothing is painted behind it, and the reel is NOT cut away either (Oz 2026-11-19: "the background
+  // of the wild needs to let the other symbols spin behind it"). While the reel turns, its symbols pass behind the basket and show
+  // around it and through the gaps in its picture. Only the symbol that comes to rest under a basket is hidden.
+  syncUnder() {
+    this.reels.forEach((x, r) => {
+      for (let h = 0; h < H; h++) x.items[h].classList.toggle('under-bk', this.baskets.has(this.key(r, h)));
+      if (x.el.style.clipPath) { x.el.style.clipPath = ''; x.el.style.webkitClipPath = ''; }
+    });
+  },
+  key: (r, h) => r + ':' + h,
+  // A watch (the FRIES basket): the gold stopwatch, its countdown dial drawn in code (lit gold segments = spins left, the last one red
+  // and pulsing) and its multiplier printed in the house font. left is undefined in the base game: base watches pay on their spin only.
+  makeBasket(r, h, tier, value, left) {
+    const k = this.key(r, h), old = this.baskets.get(k); if (old) old.el.remove();
+    const d = el('div', 'bk tier' + tier + (r % 2 ? ' col2' : '')); d.style.left = (r * 20) + '%'; d.style.top = (h * 25) + '%';
+    const im = el('img', 'bkimg'); im.alt = ''; im.draggable = false; im.src = basketSrc(tier); d.appendChild(im);
+    const dial = el('div', 'dial'); d.appendChild(dial);
+    const cv = el('canvas', 'cv'); d.appendChild(cv);
+    const t = el('div', 'token', '<span></span>'); d.appendChild(t); t.firstChild.textContent = tokenText(value); t.classList.toggle('blank', !tokenText(value));   // no number, no plaque (Gate 5)
+    const lf = el('div', 'lefts'); d.appendChild(lf);   // the spins left, one big digit on the dial face (bonus only)
+    d.dataset.reel = r; d.dataset.row = h; d.dataset.tier = tier; d.dataset.value = value;
+    $('baskets').appendChild(d);
+    const obj = { el: d, img: im, cv, token: t, dial, lefts: lf, tier, value, r, h, left: undefined }; this.baskets.set(k, obj); this.setLeft(obj, left); this.syncUnder(); Strip.sync(); return obj;
+  },
+  setToken(b, value) { b.value = value; b.el.dataset.value = value; b.token.firstChild.textContent = tokenText(value); b.token.classList.toggle('blank', !tokenText(value)); Strip.sync(); },
+  setLeft(b, left) {
+    const last = left === 1; b.left = left; b.el.dataset.left = left == null ? '' : left;
+    b.el.classList.toggle('last', last); b.el.classList.toggle('timed', left != null);
+    const src = Assets.sym(9); if (src && b.img.getAttribute('src') !== src) b.img.src = src;   // the last tick keeps the plain watch: only the dial goes red (style bible)
+    b.dial.innerHTML = dialSvg(left == null ? 0 : left, last);
+    if (b.lefts) b.lefts.textContent = left == null || left < 1 ? '' : String(left);
+    Strip.sync();
+  },
+  // the watch's time is up (Gate 5 drawn vanish, watchVanish below): its hands race, the timer ring and the multiplier go with
+  // it at once, then the watch shatters into pieces of its own art, gold sparks and fairy-light motes. Its cell shows the
+  // symbol under it again as soon as it breaks. Nothing of the watch stays behind.
+  vanish(b, opts) {
+    const k = this.key(b.r, b.h); if (this.baskets.get(k) === b) this.baskets.delete(k);
+    watchVanish(b, () => this.syncUnder(), opts);
+    Strip.sync();
+  },
+  // the server's final word on the board after a spin
+  reconcile(list) {
+    const seen = new Set(); let mismatch = 0;
+    for (const b of list) {
+      const k = this.key(b.reel, b.row); seen.add(k); const cur = this.baskets.get(k);
+      if (!cur || cur.tier !== b.tier) { mismatch++; this.makeBasket(b.reel, b.row, b.tier, b.value, b.left); }
+      else { if (cur.value !== b.value) { mismatch++; this.setToken(cur, b.value); } if (cur.left !== b.left) this.setLeft(cur, b.left); }
+    }
+    for (const [k, b] of this.baskets) if (!seen.has(k)) { mismatch++; b.el.remove(); this.baskets.delete(k); }
+    this.syncUnder(); Strip.sync();
+    trace('reconcile', { mismatch, n: list.length });
+  },
+};
+function basketSrc() { return Assets.sym(9); }   // one gold stopwatch for every tier: the multiplier shows the tier
+// The countdown ring (port of the one-screen makeDial): 5 segments round the rim, gold = spins left, the last one red with a glow.
+// A dark bed hides the art's own empty slots. Drawn in a 100 x 100 box laid over the watch picture.
+const DIAL = { r: 40.5 / 1.06, band: 8.5 / 1.06, start: -52, span: 308, gap: 11, cy: .8 };
+function dialSvg(lit, last) {
+  const { r, band, start, span, gap, cy } = DIAL, seg = (span - gap * 4) / 5, rad = a => a * Math.PI / 180;
+  const arc = (R, a0, a1) => { const x0 = 50 + R * Math.cos(rad(a0)), y0 = 50 + cy + R * Math.sin(rad(a0)), x1 = 50 + R * Math.cos(rad(a1)), y1 = 50 + cy + R * Math.sin(rad(a1));
+    return `M${x0.toFixed(2)} ${y0.toFixed(2)}A${R.toFixed(2)} ${R.toFixed(2)} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; };
+  let glow = '', s = `<path d="${arc(r, start - 3, start + span + 3)}" stroke="#121B24" stroke-width="${(band + 2).toFixed(2)}" fill="none"/>`;
+  for (let i = 0; i < 5; i++) {
+    const a0 = start + i * (seg + gap), a1 = a0 + seg, on = i < lit, col = on ? (last ? '#E0352B' : '#F0B429') : '#3D5560';
+    s += `<path d="${arc(r, a0 - .7, a1 + .7)}" stroke="#0D1218" stroke-width="${(band + 3.3).toFixed(2)}" fill="none"/><path d="${arc(r, a0, a1)}" stroke="${col}" stroke-width="${band.toFixed(2)}" fill="none"/>`;
+    if (on) { s += `<path d="${arc(r + band * .22, a0 + 2, a1 - 2)}" stroke="${last ? '#FF9A8A' : '#FFE6A0'}" stroke-width="${(band * .22).toFixed(2)}" fill="none"/>`;
+      if (last) glow += `<path class="glow" d="${arc(r, a0, a1)}" stroke="#E0352B" stroke-opacity=".55" stroke-width="${(band * 2.4).toFixed(2)}" stroke-linecap="round" fill="none"/>`; }
+    else s += `<path d="${arc(r - band * .25, a0 + 2, a1 - 2)}" stroke="#1E2A33" stroke-width="${(band * .18).toFixed(2)}" fill="none"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${glow}${s}</svg>`;
+}
+function hideLineLabel() { $('lineLabel').classList.remove('on'); }
+function lineLabel(html) { const l = $('lineLabel'); l.innerHTML = html; l.classList.add('on'); }
+
+// Particles and thrown baskets live in a page-wide layer so they can cross from Hank to the board.
+// One canvas for every particle (Olly fix 5). Gate 5 perf (Olly): the screen size is read on resize, never inside the frame
+// (innerWidth in the frame forced a layout on every busy frame and was most of this canvas's cost); the canvas draws at a
+// pixel ratio capped at 1.5 on phones and 2 elsewhere; only the box the particles covered last frame is cleared; particles are
+// drawn kind by kind from one sprite each, off-screen ones are skipped, dead ones go back to a pool, and the frame loop stops
+// when the last one is gone. Phones hold fewer live particles.
+const FX_KINDS = ['smoke', 'oil', 'spark', 'mote'];   // drawn in this order: the motes rise over the sparks, as before
+const FX = {
+  ps: [], free: [], cv: null, ctx: null, raf: 0, art: {}, W: 0, H: 0, dpr: 1, phone: false, box: null,
+  _size() {
+    this.W = innerWidth; this.H = innerHeight; this.phone = Math.min(this.W, this.H) < 500 || this.W < 520;
+    this.dpr = Math.min(this.phone ? 1.5 : 2, devicePixelRatio || 1);
+    const w = Math.round(this.W * this.dpr), h = Math.round(this.H * this.dpr);
+    if (this.cv.width !== w || this.cv.height !== h) { this.cv.width = w; this.cv.height = h; }
+    this.box = null;   // a resize wipes the canvas
+  },
+  _ensure() {
+    if (this.cv) return;
+    this.cv = el('canvas', 'fxcv'); $('fly').appendChild(this.cv); this.ctx = this.cv.getContext('2d');
+    this._size(); addEventListener('resize', () => this._size());
+  },
+  // how many new particles fit: up to 90 live from bursts (60 on a phone), up to 120 with the vanish motes (80 on a phone)
+  _room(want, motes) { const cap = (motes ? 120 : 90) * (this.phone ? 2 / 3 : 1); return Math.max(0, Math.min(want, Math.floor(cap - this.ps.length))); },
+  _add(o) { const p = this.free.pop() || {}; p.x = o.x; p.y = o.y; p.tx = o.tx; p.ty = o.ty; p.rot = o.rot; p.t0 = o.t0; p.dur = o.dur; p.kind = o.kind; p.size = o.size || 0; this.ps.push(p); },
+  _go() { if (!this.raf) this.raf = requestAnimationFrame(() => this._tick()); },
+  burst(x, y, kind, count) {
+    if (RM) return; this._ensure(); const n = this._room(count, false); if (!n) return;
+    const now = performance.now();
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = 30 + Math.random() * 90;
+      this._add({ x, y, tx: Math.cos(a) * d, ty: Math.sin(a) * d - 20 + 70, rot: (Math.random() * 500) * Math.PI / 180, t0: now, dur: 420 + Math.random() * 300, kind }); }
+    this._go();
+  },
+  _sprite(kind, dpr) {   // each particle drawn once, glow included, then stamped
+    const k = kind + dpr; if (this.art[k]) return this.art[k];
+    const s = Math.ceil(24 * dpr), c = document.createElement('canvas'); c.width = c.height = s; const x = c.getContext('2d'); x.translate(s / 2, s / 2); x.scale(dpr, dpr);
+    if (kind === 'spark') { x.shadowColor = '#F0B429'; x.shadowBlur = 6; x.rotate(Math.PI / 4); x.fillStyle = '#FFE6A0'; x.fillRect(-3.5, -3.5, 7, 7); }
+    else if (kind === 'mote') { const g = x.createRadialGradient(0, 0, 0, 0, 0, 11); g.addColorStop(0, 'rgba(255,253,240,1)'); g.addColorStop(.25, 'rgba(255,246,214,.85)'); g.addColorStop(1, 'rgba(255,240,200,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 11, 0, Math.PI * 2); x.fill(); }
+    else if (kind === 'smoke') { const g = x.createRadialGradient(0, 0, 0, 0, 0, 11); g.addColorStop(0, 'rgba(242,237,228,.9)'); g.addColorStop(.6, 'rgba(220,214,200,.55)'); g.addColorStop(1, 'rgba(220,214,200,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 11, 0, Math.PI * 2); x.fill(); }
+    else { x.beginPath(); x.arc(0, 0, 4.5, 0, Math.PI * 2); x.fillStyle = '#9FE3E8'; x.shadowColor = '#5CC8D0'; x.shadowBlur = 5; x.fill(); }
+    return (this.art[k] = c);
+  },
+  _tick() {
+    this.raf = 0; const x = this.ctx, dpr = this.dpr, W = this.W, H = this.H, now = performance.now();
+    let live = 0;   // dead particles back to the pool, in place
+    for (let i = 0; i < this.ps.length; i++) { const p = this.ps[i]; if (now - p.t0 < p.dur) this.ps[live++] = p; else this.free.push(p); }
+    this.ps.length = live;
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    const b = this.box; if (b) x.clearRect(b[0], b[1], b[2] - b[0], b[3] - b[1]); else x.clearRect(0, 0, this.cv.width, this.cv.height);
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const kind of FX_KINDS) {
+      let img = null;
+      for (const p of this.ps) {
+        if (p.kind !== kind) continue; const t = (now - p.t0) / p.dur; if (t < 0) continue;
+        const e = 1 - Math.pow(1 - t, 3), px = p.x + p.tx * e, py = p.y + p.ty * e,
+          sc = kind === 'smoke' ? (p.size / 12) * (.6 + 1.1 * e) : kind === 'mote' ? (p.size / 12) * (1 + .25 * Math.sin(t * 19 + p.x)) : 1 - .5 * e,
+          r = 17 * sc + 1;   // half the stamp's diagonal, in css px
+        if (px + r < 0 || py + r < 0 || px - r > W || py - r > H) continue;   // off screen
+        const a = kind === 'mote' ? Math.min(1, t * 6) * (1 - t) * (.6 + .4 * Math.sin(t * 23 + p.y)) : 1 - t; if (a <= 0.004) continue;
+        if (!img) img = this._sprite(kind, dpr);
+        const m = dpr * sc, ang = p.rot * e, cs = Math.cos(ang) * m, sn = Math.sin(ang) * m;
+        x.globalAlpha = a; x.setTransform(cs, sn, -sn, cs, px * dpr, py * dpr); x.drawImage(img, -12, -12, 24, 24);
+        if (px - r < x0) x0 = px - r; if (py - r < y0) y0 = py - r; if (px + r > x1) x1 = px + r; if (py + r > y1) y1 = py + r;
+      }
+    }
+    x.globalAlpha = 1;
+    this.box = x1 > x0 ? [Math.max(0, Math.floor(x0 * dpr) - 2), Math.max(0, Math.floor(y0 * dpr) - 2), Math.min(this.cv.width, Math.ceil(x1 * dpr) + 2), Math.min(this.cv.height, Math.ceil(y1 * dpr) + 2)] : [0, 0, 0, 0];
+    if (this.ps.length) this._go();
+    else { x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, this.cv.width, this.cv.height); this.box = [0, 0, 0, 0]; }
+  },
+  // the poof of a watch whose time is up: bone-white smoke balls swell and fade, a few gold glints fall
+  puff(x, y, w) {
+    if (RM) return; this._ensure(); const now = performance.now();
+    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2 + Math.random() * .4, d = w * (.12 + Math.random() * .2);
+      this._add({ x, y, tx: Math.cos(a) * d, ty: Math.sin(a) * d - w * .08, rot: 0, t0: now, dur: 520 + Math.random() * 200, kind: 'smoke', size: w * (.18 + Math.random() * .1) }); }
+    for (let i = 0; i < 5; i++) { const a = Math.random() * Math.PI * 2, d = w * .3; this._add({ x, y, tx: Math.cos(a) * d, ty: Math.sin(a) * d + w * .25, rot: Math.random() * 6, t0: now, dur: 600, kind: 'spark' }); }
+    this._go();
+  },
+  // fairy-light motes for a vanishing watch: soft white specks that drift up and twinkle out (the scene's own motes)
+  motes(x, y, w, count) {
+    if (RM) return; this._ensure(); const n = this._room(count, true); if (!n) return; const now = performance.now();
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = w * (.08 + Math.random() * .3);
+      this._add({ x: x + Math.cos(a) * d * .5, y: y + Math.sin(a) * d * .5, tx: Math.cos(a) * d * .6, ty: -w * (.25 + Math.random() * .45), rot: 0, t0: now + Math.random() * 120, dur: 700 + Math.random() * 450, kind: 'mote', size: w * (.05 + Math.random() * .04) }); }
+    this._go();
+  },
+  // margins, not a transform: a transform would make the frame the containing block of the fixed bonus bar and carry it over the reels on phones (Gate 5)
+  shake(strength) { if (RM) return; const b = $('boardFrame'); const k = []; for (let i = 0; i < 10; i++) k.push({ marginLeft: `${(Math.random() - .5) * strength}px`, marginTop: `${(Math.random() - .5) * strength}px` }); k.push({ marginLeft: '0px', marginTop: '0px' }); b.animate(k, { duration: 380 }); },
+};
+
+// A watch whose time is up (Gate 5, replaces the white smoke puff). Three beats, about 0.85 s at normal speed:
+//  1. 0 to 0.3 s: its hands race round the dial (two drawn hands over the face, ink and gold like the art), the watch shivers and
+//     glows gold; the timer ring and the multiplier fade out in the first 0.16 s (css .bk.vanish), so no arc is ever left behind.
+//  2. at 0.3 s it shatters: the picture is cut into 13 pieces of its own art (clip-path on copies of the same image) that burst
+//     out, spin and fall away; gold sparks and fairy-light motes rise from the face. The cell shows its symbol again.
+//  3. by about 0.85 s every piece is gone and the watch element is removed.
+// Everything flies in #fly (page layer), placed from the picture's own box, so it follows wherever the watch is drawn.
+// Reduced motion: the watch just fades out.
+const VANISH = { face: { x: .484, y: .557 }, hand: .2, race: 300, burst: 560 };
+// the two drawn hands over the watch face (ink and gold like the art), in #fly, placed from the picture's own box
+function watchHands(b) {
+  const r = b.img.getBoundingClientRect(), cx = r.left + r.width * VANISH.face.x, cy = r.top + r.height * VANISH.face.y, L = r.width * VANISH.hand;
+  const hands = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); hands.setAttribute('class', 'vhands'); hands.setAttribute('viewBox', '-50 -50 100 100');
+  Object.assign(hands.style, { left: (cx - L) + 'px', top: (cy - L) + 'px', width: 2 * L + 'px', height: 2 * L + 'px' });
+  hands.innerHTML = '<g class="vh-m"><path d="M0 8L-3.2 0L0-46L3.2 0Z" fill="#14202A"/><path d="M0 4L-1.3 0L0-40L1.3 0Z" fill="#F0B429"/></g>'
+    + '<g class="vh-h"><path d="M0 7L-4.2 0L0-30L4.2 0Z" fill="#14202A"/><path d="M0 3L-1.8 0L0-25L1.8 0Z" fill="#F0B429"/></g><circle r="5.5" fill="#14202A"/><circle r="3" fill="#FFE6A0"/>';
+  $('fly').appendChild(hands); return hands;
+}
+// opts.race: how long the hands race before it breaks (ms at normal speed). A watch that already had its time's up moment
+// (timesUpSweep below) keeps its hands, now standing at 12, and its stamp, and breaks almost at once.
+function watchVanish(b, done, opts = {}) {
+  const sp = Math.max(rate(), .5), race = (opts.race != null ? opts.race : VANISH.race) / sp, burst = VANISH.burst / sp, img = b.img, r = img.getBoundingClientRect();
+  b.el.classList.add('vanish'); b.el.style.setProperty('--race', race + 'ms');
+  const stamp = b._stamp; b._stamp = null;
+  const finish = () => { b.el.remove(); if (stamp) stamp.remove(); done(); };
+  if (RM || !r.width) { if (b._hands) { b._hands.remove(); b._hands = null; } setTimeout(finish, 200); return; }
+  const fly = $('fly');
+  // 1. the hands race (or, after the time's up moment, they stand at 12 with the stamp on the face)
+  let hands = b._hands; b._hands = null;
+  if (!hands) {
+    hands = watchHands(b);
+    hands.querySelector('.vh-m').animate([{ transform: 'rotate(40deg)' }, { transform: 'rotate(1480deg)' }], { duration: race, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' });
+    hands.querySelector('.vh-h').animate([{ transform: 'rotate(-60deg)' }, { transform: 'rotate(300deg)' }], { duration: race, easing: 'cubic-bezier(.4,0,.9,.6)', fill: 'forwards' });
+  }
+  setTimeout(() => {
+    // 2. it breaks
+    const src = img.currentSrc || img.src, now = img.getBoundingClientRect(), W = now.width, H = now.height, fx = W * VANISH.face.x, fy = H * VANISH.face.y;
+    img.style.visibility = 'hidden'; hands.remove(); done();
+    if (stamp) stamp.animate([{ opacity: 1 }, { transform: stamp.style.transform + ' translateY(30%) scale(.8)', opacity: 0 }], { duration: burst * .55, easing: 'ease-in', fill: 'forwards' });
+    if (opts.onBreak) opts.onBreak();
+    const box = { left: now.left + 'px', top: now.top + 'px', width: W + 'px', height: H + 'px' };
+    for (const poly of watchShards()) {
+      const p = el('div', 'vshard'); Object.assign(p.style, box, { backgroundImage: `url("${src}")`, clipPath: `polygon(${poly.pts.map(([x, y]) => (x * 100).toFixed(1) + '% ' + (y * 100).toFixed(1) + '%').join(',')})`, transformOrigin: `${(poly.c[0] * 100).toFixed(1)}% ${(poly.c[1] * 100).toFixed(1)}%` });
+      fly.appendChild(p);
+      const dx = poly.c[0] * W - fx, dy = poly.c[1] * H - fy, dist = Math.hypot(dx, dy) || 1, push = W * (.28 + Math.random() * .3);
+      const tx = dx / dist * push, ty = dy / dist * push * .8, fall = H * (.35 + Math.random() * .35), spin = (Math.random() - .5) * 540;
+      p.animate([
+        { transform: 'translate(0,0) rotate(0deg) scale(1)', opacity: 1, filter: 'brightness(1.5)' },
+        { transform: `translate(${tx * .55}px,${ty * .55 - H * .06}px) rotate(${spin * .45}deg) scale(.92)`, opacity: 1, filter: 'brightness(1.15)', offset: .35 },
+        { transform: `translate(${tx}px,${ty + fall}px) rotate(${spin}deg) scale(.6)`, opacity: 0, filter: 'brightness(1)' }],
+        { duration: burst * (.85 + Math.random() * .3), easing: 'cubic-bezier(.2,.6,.5,1)', fill: 'forwards' }).finished.catch(() => {}).then(() => p.remove());
+    }
+    FX.burst(now.left + fx, now.top + fy, 'spark', 12); FX.motes(now.left + fx, now.top + fy, W, 14);
+    setTimeout(finish, burst * 1.15 + 40);
+  }, race);
+}
+// Art pass 2, the time's up moment (round 3 streamer: "the watch running out, the game's namesake, barely happens"). Before the
+// watch breaks: its hands sweep fast to 12 and stand there, the watch shakes and its ring goes dark (timesUpSweep), then a drawn
+// TIME'S UP stamp slams onto its face (timesUpStamp). watchVanish then breaks it as before, hands and stamp going with it.
+function timesUpSweep(b, ms) {
+  const sp = Math.max(rate(), .5), d = ms / sp;
+  b.el.classList.remove('last', 'ticked'); b.el.classList.add('expiring'); b.el.style.setProperty('--sweep', d + 'ms');
+  b.dial.innerHTML = dialSvg(0, false); if (b.lefts) b.lefts.textContent = '';
+  if (RM || !b.img.getBoundingClientRect().width) return;
+  const hands = b._hands = watchHands(b), m0 = 60 + Math.random() * 240, h0 = 30 + Math.random() * 300;
+  hands.querySelector('.vh-m').animate([{ transform: `rotate(${m0}deg)` }, { transform: 'rotate(1080deg)' }], { duration: d, easing: 'cubic-bezier(.3,0,.25,1)', fill: 'forwards' });
+  hands.querySelector('.vh-h').animate([{ transform: `rotate(${h0}deg)` }, { transform: 'rotate(720deg)' }], { duration: d, easing: 'cubic-bezier(.3,0,.25,1)', fill: 'forwards' });
+}
+function timesUpStamp(b, ms, tilt) {
+  const sp = Math.max(rate(), .5), d = ms / sp, r = b.img.getBoundingClientRect(), src = Letters.word("Time's Up");
+  if (!r.width) return null;
+  // a rubber-stamp plate (red ink rim on a dark slate) with the drawn lettering on it, so the gold words read on the gold watch
+  const st = el('div', 'tu-stamp', src ? `<img src="${src}" alt="" draggable="false">` : '<span>TIME&#39;S UP</span>');
+  const w = r.width * 1.08, fin = `translate(-50%,-50%) rotate(${tilt}deg)`;
+  Object.assign(st.style, { left: (r.left + r.width * .5) + 'px', top: (r.top + r.height * .56) + 'px', width: w + 'px', fontSize: (w * .17) + 'px', transform: fin });
+  $('fly').appendChild(st); b._stamp = st;
+  b.el.classList.remove('stamped'); void b.el.offsetWidth; b.el.classList.add('stamped');
+  const done = () => st.classList.add('landed');
+  if (RM) { done(); return st; }
+  st.animate([{ transform: `${fin} scale(2.3)`, opacity: 0 }, { transform: `${fin} scale(.9)`, opacity: 1, offset: .7 }, { transform: `${fin} scale(1)`, opacity: 1 }],
+    { duration: d, easing: 'cubic-bezier(.5,0,.75,0)' }).finished.catch(() => {}).then(done);
+  setTimeout(() => FX.burst(r.left + r.width * .5, r.top + r.height * .56, 'smoke', 5), d * .7);
+  return st;
+}
+
+// Art pass 2: the live-watch strip in the bonus bar. One chip per ticking watch, in board order: a small watch with its spins
+// left on the face (red and pulsing on its last spin) and its multiplier beside it (a plain watch has none). A watch whose time is up
+// stays on the strip crossed out until the next spin starts. Drawn from Board.baskets, so it always agrees with the board; each
+// change to a watch asks for one redraw on the next frame.
+const Strip = {
+  gone: [], raf: 0,
+  max() { return innerWidth < 520 || document.documentElement.dataset.layout === 'portrait' ? 6 : 8; },
+  newSpin() { this.gone = []; this.sync(); },
+  tooWide() {
+    const b = $('rushbar'); if (!b) return false; const r = b.getBoundingClientRect(); if (!r.width) return false;
+    if (r.left < 4 || r.right > innerWidth - 4 || b.scrollHeight > b.clientHeight + 2 || b.scrollWidth > b.clientWidth + 2) return true;
+    const lg = $('sideLogo'), l = lg && getComputedStyle(lg).visibility !== 'hidden' ? lg.getBoundingClientRect() : null;
+    return !!(l && l.width && !(r.right <= l.left || l.right <= r.left || r.bottom <= l.top || l.bottom <= r.top));
+  },
+  out(list) { for (const b of list) this.gone.push({ r: b.r, h: b.h, value: b.value, left: 0, out: true }); this.draw(); },
+  sync() { if (this.raf) return; this.raf = requestAnimationFrame(() => { this.raf = 0; this.draw(); }); },
+  draw() {
+    const s = $('wstrip'); if (!s) return;
+    const out = new Set(this.gone.map(c => c.r + ':' + c.h)), live = [...Board.baskets.values()].filter(b => b.left != null && !out.has(b.r + ':' + b.h)).map(b => ({ r: b.r, h: b.h, value: b.value, left: b.left }));
+    const all = live.concat(this.gone).sort((a, b) => a.r - b.r || a.h - b.h), icon = Assets.sym(9) || '';
+    const chip = c => `<i class="wc${c.out ? ' out' : c.left === 1 ? ' last' : ''}" data-k="${c.r}:${c.h}"><span class="wi"><img src="${icon}" alt="" draggable="false"><b>${c.out ? '' : +c.left}</b></span>${tokenText(c.value) ? `<em>${esc(tokenText(c.value))}</em>` : ''}</i>`;
+    const build = max => { const shown = all.slice(0, all.length > max ? max - 1 : max), more = all.length - shown.length; return shown.map(chip).join('') + (more > 0 ? `<i class="wc more">+${more}</i>` : ''); };
+    s.classList.toggle('empty', !all.length);
+    // as many chips as the bar has room for: it may not leave the screen, cover the logo or outgrow its box; the rest become "+k".
+    // If not every watch fits beside the bonus name, the name steps aside (it was on the intro card) to make room for more chips.
+    const bar = $('rushbar'), fit = (lo, tight) => { bar.classList.toggle('tight', tight);
+      for (let max = Math.min(this.max(), all.length); ; max--) { const html = build(max); if (s.innerHTML !== html) s.innerHTML = html; if (!this.tooWide()) return max >= all.length; if (max <= lo) return false; } };
+    if (!fit(1, false)) fit(2, true);
+  },
+};
+
+// 13 pieces of the watch picture (unit square): an inner ring of 5 round the face and an outer ring of 8, jittered each vanish
+function watchShards() {
+  const c = VANISH.face, cl = v => Math.min(1.08, Math.max(-.08, v)), pt = (a, rad) => [cl(c.x + Math.cos(a) * rad), cl(c.y + Math.sin(a) * rad)];
+  const ring = (n, off) => Array.from({ length: n }, (_, i) => off + (i + (Math.random() - .5) * .35) / n * Math.PI * 2), out = [];
+  const inner = ring(5, Math.random()), r1 = .2 + Math.random() * .06;
+  for (let i = 0; i < 5; i++) { const a0 = inner[i], a1 = inner[(i + 1) % 5] + (i === 4 ? Math.PI * 2 : 0), pts = [[c.x, c.y], pt(a0, r1), pt((a0 + a1) / 2, r1 * 1.08), pt(a1, r1)];
+    out.push({ pts, c: [(c.x * 2 + pts[1][0] + pts[3][0]) / 4, (c.y * 2 + pts[1][1] + pts[3][1]) / 4] }); }
+  const outer = ring(8, Math.random()), R = .9;
+  for (let i = 0; i < 8; i++) { const a0 = outer[i], a1 = outer[(i + 1) % 8] + (i === 7 ? Math.PI * 2 : 0), am = (a0 + a1) / 2;
+    out.push({ pts: [pt(a0, r1 * .96), pt(am, r1), pt(a1, r1 * .96), pt(a1, R), pt(am, R * 1.05), pt(a0, R)], c: pt(am, .42) }); }
+  return out;
+}
+
+// his hand at the release, share of the clip canvas (Oz rule 2026-11-25: 0.62 / 0.45)
+const HAND = { x: .62, y: .45 };
+function handPoint() { const r = $('hank').getBoundingClientRect(); return { x: r.left + r.width * HAND.x, y: r.top + r.height * HAND.y }; }
+
+// one basket through the air, from a point to a cell, resolving when it lands
+// bow: 0 flies straight, 1 or -1 bends the flight to that side and sets the spin direction
+function throwBasket(from, r, h, tier, bow = 0, ms = 380) {
+  const to = Board.cellCenter(r, h);
+
+  const f = el('img', 'flyer'); f.alt = ''; f.src = basketSrc(tier || 'S'); f.style.width = to.w * .95 + 'px';
+  f.style.left = '0'; f.style.top = '0'; $('fly').appendChild(f);
+  const dur = ms / Math.max(rate(), .5), steps = 14, frames = [], arc = Math.max(60, Math.abs(to.x - from.x) * .25 + 50);
+  for (let i = 0; i <= steps; i++) { const t = i / steps; const x = from.x + (to.x - from.x) * t + Math.sin(t * Math.PI) * bow * to.w * .7, y = from.y + (to.y - from.y) * t - Math.sin(t * Math.PI) * arc;
+    frames.push({ transform: `translate(${x - to.w * .475}px,${y - to.w * .475}px) rotate(${t * (bow < 0 ? -720 : 720)}deg) scale(${.7 + .3 * t})` }); }
+  const a = f.animate(frames, { duration: dur, easing: 'linear', fill: 'forwards' });
+  return a.finished.catch(() => {}).then(() => { f.remove(); return to; });
+}
+
+// ---- 61-idle-fx.js
+// Time's Up: each premium's idle motion is CSS on its own art (game.css, .sym[data-s]); no drawn extras
+const IDLE_FX = {};
+
+// ---- 62-frame.js
+// Time's Up: the board frame is painted stone art (assets/ui/frame.webp), no drawn checker band
+const FrameChecks = { draw() {} };
+
+// ---- 63-layout.js
+// Time's Up layout (port of the approved one-screen layout, GATE 4, build/one-screen/game.js): picked by aspect, not by device.
+//   aspect >= 1.2  landscape: the Rabbit beside the board, one compact bar along the bottom
+//   0.7 to 1.2     tall: the board big at the top, the Rabbit tucked under its left frame corner, one compact bar
+//   < 0.7          portrait: the board full width, the Rabbit perched on the frame's top-left corner, the small stones on the
+//                  frame's top edge, the bar in two tight rows right under the board
+// Every piece is placed in screen pixels (fixed position, set inline here); the background always covers the window.
+const Layout = (() => {
+  const D = LAYOUT_DATA, IM = D.images, RP = D.rabbitProfile, OPEN = D.frameOpening;
+  const FRW = IM.frame[0], FRH = IM.frame[1], FR = FRW / FRH, SIDE = OPEN[0] / FRW, TOPB = OPEN[1] / FRH;
+  const RW = IM.rabbit[0], RH = IM.rabbit[1], SOLE = D.rabbitSoleY / RH;
+  const FIG = SOLE - RP.right.findIndex(v => v > 0) / 100;   // his figure, share of the canvas height (the clip canvas has headroom)
+  const FACE = 0.245, MIN_Q = 0.87, leftMost = Math.min(...RP.left);
+  const OPB = (OPEN[1] + OPEN[3]) / FRH, CELLW = OPEN[2] / 5 / FRW;
+  const asp = n => IM[n][0] / IM[n][1];
+  const reachOf = (f0, f1) => { const a = Math.max(0, Math.floor(f0 * 100)), b = Math.min(100, Math.ceil(f1 * 100)); let r = 0; for (let i = a; i < b; i++) r = Math.max(r, RP.right[i]); return r; };
+  function rabbitBox(fig, sy, left) { const rh = fig / FIG, sc = rh / RH, tw = RW * sc, tx = left - leftMost * tw; return { rh, fig, sc, tw, tx, top: sy - SOLE * rh, sy }; }
+  const reachIn = (r, y0, y1) => { const f0 = (y0 - r.top) / r.rh, f1 = (y1 - r.top) / r.rh; return f1 <= 0 || f0 >= 1 ? -1e9 : r.tx + reachOf(f0, f1) * r.tw; };
+  const minFrameX = (r, fy, fw, fh) => Math.max(reachIn(r, fy, fy + OPB * fh) - SIDE * fw * 0.6, reachIn(r, fy + OPB * fh, fy + fh) - (SIDE + CELLW * 0.5) * fw);
+  const px = v => v.toFixed(1) + 'px';
+  function box(id, x, y, w, h) { const e = $(id); if (!e) return; const s = e.style; s.position = 'fixed'; s.left = px(x); s.top = px(y); s.width = px(w); s.height = px(h); s.margin = '0'; s.transform = ''; e.dataset.laid = '1'; }
+  // centre (cx, cy), height h, width from the art's shape
+  const put = (id, art, cx, cy, h) => { const w = h * asp(art); box(id, cx - w / 2, cy - h / 2, w, h); };
+  // bar pieces in bar units (1 unit = 1 css px at k = 1)
+  const piece = {
+    one: (id, art, h) => ({ w: h * asp(art), h, at: (x, y, k) => put(id, art, x, y, h * k) }),
+    smalls: (b, g) => ({ w: 2 * b + g, h: 2 * b + g, at: (x, y, k) => { const d = (b + g) / 2 * k;
+      put('btnMenu', 'btn-menu', x - d, y - d, b * k); put('btnSound', 'btn-sound', x + d, y - d, b * k); put('btnRules', 'btn-info', x - d, y + d, b * k); put('btnSettings', 'btn-settings', x + d, y + d, b * k); } }),
+    bet: (h, b, lap) => { const pw = h * asp('plate-3'), off = pw / 2 + b / 2 - lap;
+      return { w: pw + 2 * b - 2 * lap, h, at: (x, y, k) => { put('betTicket', 'plate-3', x, y, h * k); put('betDown', 'btn-minus', x - off * k, y, b * k); put('betUp', 'btn-plus', x + off * k, y, b * k); } }; },
+  };
+  const rowW = (items, gap) => items.reduce((a, it) => a + it.w, 0) + gap * (items.length - 1);
+  const rowH = items => Math.max(...items.map(it => it.h));
+  function row(items, gap, k, cx, cy) { let x = cx - rowW(items, gap) * k / 2; for (const it of items) { it.at(x + it.w * k / 2, cy, k); x += (it.w + gap) * k; } }
+  const buyOn = () => { const b = $('btnBuy'); return b && !b.hidden; };
+  let last = null;
+  function apply() {
+    const Wd = innerWidth, Hd = innerHeight; if (!Wd || !Hd) return;
+    const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
+    const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
+    let Fx, Fy, Fw, Fh, Rb, k, spinH;
+    if (mode !== 'portrait') {
+      // one compact bar: small stones (2x2) | BALANCE | - BET + | SPIN | turbo | WIN | BONUS BUY
+      const items = [piece.smalls(78, 6), piece.one('balTicket', 'plate-1', 118), piece.bet(118, 88, 18), piece.one('spin', 'btn-spin', 190), piece.one('btnTurbo', 'btn-turbo', 88), piece.one('winTicket', 'plate-2', 118)];
+      if (buyOn()) items.push(piece.one('btnBuy', 'plate-1', 118));
+      const gap = 14, bw = rowW(items, gap), bh = rowH(items);
+      k = Math.min(Hd * (mode === 'landscape' ? 0.17 : 0.14) / bh, (Wd - 2 * m) / bw);
+      const barTop = Hd - m - bh * k;
+      row(items, gap, k, Wd / 2, barTop + bh * k / 2);
+      spinH = 190 * k;
+      // the biggest board that leaves room for the Rabbit: his pixels may cover the frame's side stone, never a symbol
+      const sy = barTop - m * 0.3, top = m, fhMax = Math.min(barTop - m - top, (Wd - 2 * m) / FR);
+      let best = null;
+      for (let fh = Math.floor(fhMax); fh > 30 && !best; fh -= 1) {
+        const fw = fh * FR;
+        for (let q = 1.1; q >= MIN_Q - 1e-6; q -= 0.01) {
+          const r = rabbitBox(q * fh, sy, m); if (r.top < m * 0.5) continue;
+          const fx = Math.max(minFrameX(r, top, fw, fh), (Wd - fw) / 2);
+          if (fx + fw <= Wd - m + 0.5) { best = { fx, fh, fw, r }; break; }
+        }
+      }
+      if (!best) { const fh = fhMax * 0.6; best = { fh, fw: fh * FR, fx: (Wd - fh * FR) / 2, r: rabbitBox(fh * 0.6, sy, m) }; }
+      Fx = best.fx; Fy = top; Fw = best.fw; Fh = best.fh; Rb = best.r;
+      const spare = barTop - m - (Fy + Fh);
+      for (let d = Math.floor(spare / 2); d > 0; d -= 1) if (minFrameX(Rb, Fy + d, Fw, Fh) <= Fx) { Fy += d; break; }
+      const gapR = Fx - minFrameX(Rb, Fy, Fw, Fh); if (gapR > 0) Fx -= gapR;
+      const shift = Math.max(0, (Wd - m - (Fx + Fw)) / 2);
+      Fx += shift; Rb = rabbitBox(Rb.fig, Rb.sy, m + shift);
+    } else {
+      // portrait: row 1 BALANCE | - BET + | WIN; row 2 BONUS BUY | SPIN (centred, big) | turbo
+      const r1 = [piece.one('balTicket', 'plate-1', 118), piece.bet(118, 88, 18), piece.one('winTicket', 'plate-2', 118)];
+      const gap = 10; k = (Wd - 2 * m) / rowW(r1, gap);
+      const h1 = 118 * k, turboH = 100 * k, g = m * 0.6; spinH = 250 * k;
+      let fw = Wd - 2 * Math.max(2, m * 0.25), rh, sink, fh;
+      for (;;) { fh = fw / FR; sink = TOPB * fh * 0.45;
+        const above = Hd - 2 * m - fh - g - h1 - g * 0.5 - spinH; rh = Math.min(1.05 * fh, (above + sink) / SOLE);
+        if (rh >= MIN_Q * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
+      const total = rh * SOLE - sink + fh + g + h1 + g * 0.5 + spinH, y0 = m + Math.max(0, (Hd - 2 * m - total) / 2);
+      Fw = fw; Fh = fh; Fx = (Wd - fw) / 2; Fy = y0 + rh * SOLE - sink;
+      Rb = rabbitBox(rh, Fy + sink, Math.max(m, Fx + SIDE * fw * 0.15));
+      const y1 = Fy + fh + g + h1 / 2; row(r1, gap, k, Wd / 2, y1);
+      const ys = y1 + h1 / 2 + g * 0.5 + spinH / 2;
+      put('spin', 'btn-spin', Wd / 2, ys, spinH);
+      put('btnTurbo', 'btn-turbo', Wd / 2 + spinH * asp('btn-spin') / 2 + g + turboH * asp('btn-turbo') / 2, ys + spinH / 2 - turboH / 2, turboH);
+      if (buyOn()) { const bh = 104 * k, bw = bh * asp('plate-1'); put('btnBuy', 'plate-1', Math.max(m + bw / 2, Wd / 2 - spinH * asp('btn-spin') / 2 - g - bw / 2), ys + spinH / 2 - bh / 2, bh); }
+      const sb = Math.min(96 * k, Fh * TOPB * 2.2), sg = 6 * k;
+      const sx1 = Fx + Fw - SIDE * Fw * 0.6 - sb / 2, sY = Fy + Fh * TOPB * 0.75 - sb / 2;
+      [['btnSettings', 'btn-settings'], ['btnRules', 'btn-info'], ['btnSound', 'btn-sound'], ['btnMenu', 'btn-menu']].forEach(([id, art], i) => put(id, art, sx1 - i * (sb + sg), sY, sb));
+    }
+    box('boardFrame', Fx, Fy, Fw, Fh);
+    // the game logo (Stage 5 art), as FRIES placed it: big where the scene has room for it, hidden where it has none
+    // (it is on the loading screen and the splash either way). Landscape: above the Rabbit; tall: beside him under the board;
+    // portrait: right of him, above the small stones on the frame.
+    { const lg = $('sideLogo'), LA = 1024 / 837, figTop = Rb.top + (SOLE - FIG) * Rb.rh, fx0 = Rb.tx + Rb.tw * 0.62;
+      let r = null;
+      if (mode === 'landscape') r = [m, m, Fx - 2 * m, figTop - 2 * m];
+      else if (mode === 'tall') r = [fx0, Fy + Fh + m, Wd - m - fx0, Hd - Fy - Fh - 2 * m - (spinH || 0) * 1.05];
+      else { const sY = $('btnMenu') ? $('btnMenu').getBoundingClientRect().top : Fy; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }
+      let lh = r ? Math.min(r[3], r[2] / LA, Hd * .24) : 0;
+      if (r) { const rs = document.documentElement.style; rs.setProperty('--lx', px(r[0])); rs.setProperty('--ly', px(r[1])); rs.setProperty('--lw', px(r[2])); rs.setProperty('--lh', px(r[3])); }   // portrait: the bonus bar takes this spot
+      if (lg) { const on = !!lg.getAttribute('src') && lh >= 56; lg.hidden = !on; document.documentElement.classList.toggle('sidelogo', on);
+        if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(r[0] + (r[2] - lw) / 2)};top:${px(r[1] + (r[3] - lh) / 2)};width:${px(lw)};height:${px(lh)}`; } } }
+    box('hank', Rb.tx, Rb.top, Rb.tw, Rb.rh);
+    // the background covers the window; the forest's clearing sits behind the board
+    const bs = Math.max(Wd / IM.background[0], Hd / IM.background[1]), bw = IM.background[0] * bs, bh = IM.background[1] * bs;
+    const bx = (Wd - bw) * (mode === 'landscape' ? 0.5 : 0.42), by = (Hd - bh) / 2;
+    document.querySelectorAll('.bg').forEach(b => { b.style.backgroundSize = `${px(bw)} ${px(bh)}`; b.style.backgroundPosition = `${px(bx)} ${px(by)}`; });
+    const fx = $('bgfx'); if (fx) fx.style.cssText = `left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bh)}`;
+    const R = v => Math.round(v), cw = Fw * OPEN[2] / FRW / 5, ch = Fh * OPEN[3] / FRH / 4;
+    document.documentElement.dataset.layout = mode;
+    document.documentElement.style.setProperty('--cell', px(Math.min(cw, ch)));
+    last = { mode, viewport: [Wd, Hd], boardRect: [Fx, Fy, Fw, Fh], symbolPx: R(Math.min(cw, ch) * 0.93), cellPx: [R(cw), R(ch)], boardPx: [R(Fw), R(Fh)], rabbitPx: R(Rb.fig), rabbitFacePx: R(Rb.fig * FACE), spinPx: R(spinH),
+      smallBtnPx: R(($('btnMenu') || {}).offsetHeight || 0), platePx: R(($('betTicket') || {}).offsetHeight || 0) };
+    return last;
+  }
+  return { apply, get last() { return last; } };
+})();
+addEventListener('resize', () => requestAnimationFrame(() => Layout.apply()));
+
+// ---- 64-motes.js
+// Fairy-light dust motes over the background (Oz 2026-11-25: "white light fair spirits that are like little dust specs").
+// One canvas in #bgs: over the forest art, under the board frame, the Rabbit and the UI, so a mote never covers a symbol.
+// Tiny soft white points (#F2EDE4 core, faint cool #CFE3F0 glow; no warm colour), a few big soft near ones for depth. Each drifts
+// lazily upward with its own sideways sway, breathes (alpha on a 1.5 to 4 s period) and fades in and out at the ends of its life.
+// Denser on the forest sides and low near the toadstools, thinner over the board. One pre-drawn sprite, a fixed pool, no
+// allocation per frame. Every scene, base and the 3 bonuses, gets the same count and drift (Oz 2026-11-25). Reduced motion: drawn once,
+// still and dimmer. Motes.cost is the average ms a frame it takes.
+const Motes = (() => {
+  let cv = null, x = null, W = 0, H = 0, dpr = 1, raf = 0, last = 0, tier = 0, sprite = null, pool = [], want = 0, costAcc = 0, costN = 0;
+  const mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;   // one query, read every frame (Gate 5 perf)
+  const reduce = () => RM || !!(mq && mq.matches);
+  function makeSprite() {   // 64 px: a white core in a cool blue-white glow
+    const s = document.createElement('canvas'); s.width = s.height = 64; const g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, 'rgba(242,237,228,1)'); gr.addColorStop(.28, 'rgba(242,237,228,.95)'); gr.addColorStop(.5, 'rgba(207,227,240,.42)'); gr.addColorStop(1, 'rgba(207,227,240,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return s;
+  }
+  // where a new mote starts: the forest sides more than the board, low (toadstools) more than high
+  function place(p, fresh) {
+    const L = typeof Layout !== 'undefined' && Layout.last, b = L && L.boardRect;
+    let px = 0, py = 0;
+    for (let k = 0; k < 8; k++) {
+      px = Math.random() < .6 ? (Math.random() < .5 ? Math.random() * W * .3 : W * (.7 + Math.random() * .3)) : Math.random() * W;   // the forest sides get most of them
+      py = fresh ? Math.random() * H : H * (.55 + Math.random() * .5);
+      const overBoard = b && px > b[0] && px < b[0] + b[2] && py > b[1] && py < b[1] + b[3];
+      if (!overBoard || Math.random() < .22) break;
+    }
+    const k = H / 1080, near = Math.random() < .12;
+    p.x = px; p.y = py; p.near = near;
+    p.r = (near ? 5 + Math.random() * 3 : 1.5 + Math.random() * 1.5) * Math.max(.6, k);
+    p.vy = -(8 + Math.random() * 12) * Math.max(.6, k);
+    p.amp = (5 + Math.random() * 14) * Math.max(.6, k); p.w = (.25 + Math.random() * .45) * Math.PI * 2 / 3; p.ph = Math.random() * 6.283;
+    p.tw = 1.5 + Math.random() * 2.5; p.tph = Math.random() * 6.283;
+    p.life = 7 + Math.random() * 8; p.age = fresh ? Math.random() * p.life : 0; p.a = near ? .38 : 1;
+    return p;
+  }
+  function size() {
+    W = innerWidth; H = innerHeight; dpr = Math.min(1.5, devicePixelRatio || 1);
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    want = Math.min(W, H) < 500 || W < 520 ? 18 : 35;
+    while (pool.length < want) pool.push(place({}, true));
+    if (pool.length > want) pool.length = want;
+  }
+  function draw(dt) {
+    x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+    const still = reduce();
+    for (const p of pool) {
+      if (!still) { p.age += dt; if (p.age >= p.life || p.y < -20) place(p, false); p.y += p.vy * dt; }
+      const sx = p.x + Math.sin(p.ph + p.age * p.w) * p.amp;
+      const fade = Math.min(1, p.age / 1.2, (p.life - p.age) / 1.2), breathe = .7 + .3 * Math.sin(p.tph + p.age * 6.283 / p.tw);
+      const a = Math.max(0, p.a * (still ? .45 : fade * breathe)); if (a < .01) continue;
+      const d = p.r * (p.near ? 2.6 : 3.2);   // the sprite's core is a fifth of it: near ones are softer
+      x.globalAlpha = a; x.drawImage(sprite, sx - d, p.y - d, d * 2, d * 2);
+    }
+    x.globalAlpha = 1;
+  }
+  function frame(now) {
+    raf = 0; if (document.hidden || !cv) return;
+    const t0 = performance.now(), dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    draw(dt);
+    costAcc += performance.now() - t0; costN++;
+    if (!reduce()) raf = requestAnimationFrame(frame);
+  }
+  return {
+    start() {
+      if (cv) return; cv = el('canvas', ''); cv.id = 'motes'; const host = $('bgs'), before = $('sideLogo'); host.insertBefore(cv, before || null);
+      x = cv.getContext('2d'); sprite = makeSprite(); size(); last = performance.now();
+      addEventListener('resize', () => { if (cv) size(); if (reduce()) draw(0); });
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && !raf && cv) { last = performance.now(); raf = requestAnimationFrame(frame); } });
+      if (reduce()) { draw(0); trace('motes', { still: true }); } else raf = requestAnimationFrame(frame);
+    },
+    setTier(t) { tier = t | 0; if (cv) size(); },
+    get cost() { return costN ? +(costAcc / costN).toFixed(3) : 0; },
+    get count() { return pool.length; },
+  };
+})();
+
+// ---- 70-director.js
+// Turns a resolved round from the server into a show, step by step, in order. All pay figures come from round.state.
+let GAME = null;   // /game?game=fries5
+let Show = null;   // the round on screen: { bet, finalX, tier }
+
+// the server's x-bet figures, shown in dollars. Display only: the money that counts is always round.payout.
+const dollars = x => fmtMoney(Math.round(x * Show.bet));
+const showsCents = x => dollars(x) !== '$0.00';
+// on a tier win the final figure belongs to the count-up: nothing may show it first
+// a base-game tier win keeps its total for the tier card; a free spin always counts into the bar's Total and WIN, the last one too (Gate 5)
+const spoils = (spin, isFree) => !isFree && !!Show.tier && spin.total >= Show.finalX;
+
+// The WIN box and the bonus bar's Total are one figure, painted together, so they agree at every moment (Gate 5: the bar said
+// "Total 0x" while WIN already showed money).
+const Meter = {
+  shown: 0, tok: 0, text: '$0.00',
+  paint(text) { this.text = text; fitText($('win'), text, 11); const t = $('rbTotal'); if (t) t.textContent = text; },
+  set(text) { this.tok++; this.paint(text); },
+  // counts up to the server's running total. x is in multiples of the bet; the box shows dollars.
+  to(x, ms = 320, always) { if ((!always && Show.tier && x >= Show.finalX) || x === this.shown) return Promise.resolve();
+    const from = this.shown; this.shown = x; const tok = ++this.tok, t0 = performance.now(), dur = ms / rate();
+    return new Promise(done => { const step = () => { if (tok !== this.tok) return done(); const k = dur ? Math.min(1, (performance.now() - t0) / dur) : 1; this.paint(dollars(k === 1 ? x : from + (x - from) * k * (2 - k))); if (k < 1) requestAnimationFrame(step); else done(); }; step(); }); },
+  reset() { this.shown = 0; this.set('$0.00'); },
+};
+
+function setStage(tier) {
+  document.body.className = document.body.className.replace(/theme-\w+/g, '').trim() + ' ' + THEME_OF_TIER[tier];
+  const name = BG_OF_TIER[tier];
+  document.querySelectorAll('.bg').forEach(b => { if (!b.closest('#stampede')) b.classList.toggle('on', b.dataset.bg === name); });   // not the still copy of the old screen that the stampede is rolling away
+  $('heat').classList.toggle('on', tier > 0);
+  if (typeof Motes !== 'undefined') Motes.setTier(tier);
+  trace('bg', name);
+}
+function rushbar(html) { const b = $('rushbar'); if (html) { b.innerHTML = html; b.classList.add('on'); } else { b.classList.remove('on'); b.innerHTML = ''; } }
+// The big moments (a win tier, the Rush intro, the end-of-Rush total) fill the whole screen, not just the board (three-star review
+// 2026-11-23: "no total win screen", "no real bonus intro"). They draw in #moment, a layer over the whole diner with light rays
+// behind the card; everything else (lottery cards, the miss, the takeover) stays on the board.
+const FULL = /^(tierwin|intro|receipt|endcard)\b/;
+// the bonus's drawn title card (Stage 5 art, assets/stage5/title-<tier>.webp); missing = the typed name on slate (stand-in)
+function titleArt(tier) { const p = `assets/stage5/title-${tier}.webp`, e = MANIFEST.find(x => x.p === p); return e ? `${p}?v=${e.v}` : ''; }
+// the win-tier frames (Stage 5): big for tiers 0-1, huge for 2-3, max for Time's Up; the tier name is printed in the empty centre
+const TIER_ART = ['big', 'big', 'huge', 'huge', 'max'];
+function tierArt(lv) { const p = `assets/stage5/tier-${TIER_ART[lv] || 'big'}.webp`, e = MANIFEST.find(x => x.p === p); return e ? `${p}?v=${e.v}` : ''; }
+// the whole Rabbit on a card: his pose picture cropped to his figure (the clip canvas has wide empty margins, and placing the whole
+// canvas pushed him off the left edge), so the card can place him fully on screen (Gate 5)
+const RABBIT_BOX = { bigwin: [311, 91, 840, 737], max: [32, 360, 969, 944], idle: [330, 162, 728, 834] };   // his pixels in the 1168 x 960 pose
+function rabbitFig(k) {
+  if (!Assets.pose(k)) k = 'idle'; const u = Assets.pose(k); if (!u) return '';
+  const [x0, y0, x1, y1] = RABBIT_BOX[k] || RABBIT_BOX.idle, w = x1 - x0, h = y1 - y0;
+  return `<div class="ov-rabbit fig-${k}" style="aspect-ratio:${w}/${h}"><img src="${u}" alt="" style="width:${(1168 / w * 100).toFixed(2)}%;left:${(-x0 / w * 100).toFixed(2)}%;top:${(-y0 / h * 100).toFixed(2)}%"></div>`;
+}
+// fetched and decoded early, so the title is on the card the moment the crowd has passed
+setTimeout(() => { for (const t of [1, 2, 3]) { const u = titleArt(t); if (u) { const im = new Image(); im.src = u; if (im.decode) im.decode().catch(() => {}); } } }, 4000);
+function momentEl() { let m = $('moment'); if (!m) { m = el('div', ''); m.id = 'moment'; m.addEventListener('click', tapped); document.body.appendChild(m); } return m; }
+function overlay(cls, html) {
+  const full = FULL.test(cls), o = full ? momentEl() : $('boardOverlay'), other = full ? $('boardOverlay') : $('moment');
+  if (other) { other.className = ''; other.innerHTML = ''; }
+  Scenes.off();   // a card after a card: the old scene fades out under the new one
+  o.className = 'on ' + cls; o.innerHTML = full ? `${Scenes.html()}<div class="mo-card">${html}</div>` : html;
+  document.documentElement.classList.toggle('moment', full);
+  if (full) { const m = /\blv(\d)/.exec(cls), t = /\btier-(\d)/.exec(cls); Scenes.mount(o, m ? SCENE_LV[+m[1]] : /^intro/.test(cls) ? 'intro-' + (t ? t[1] : 1) : /^endcard/.test(cls) ? 'end' : null); CardRabbit.mount(o); Clips.hush(true); }
+  return o;
+}
+function overlayOff() { CardRabbit.stop(); Scenes.off(); Clips.hush(false); for (const o of [$('boardOverlay'), $('moment')]) if (o) { o.className = ''; o.innerHTML = ''; } document.documentElement.classList.remove('moment'); }
+// a held moment the player can tap through
+const BAG_WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
+const holesWord = n => `${BAG_WORD[n] || n} Rabbit Hole${n === 1 ? '' : 's'}`;
+let tapResolve = null;
+function holdOrTap(ms) { return Promise.race([wait(ms), new Promise(r => { tapResolve = r; })]).then(() => { tapResolve = null; }); }
+function tapped() { if (tapResolve) tapResolve(); }
+// A win screen stays up until the player taps it, presses Spin or hits Space (Oz 2026-11-19: "the win screen needs to be tap to continue").
+// Autoplay keeps the timed close so a run never stalls on a win, and so do automated test browsers (navigator.webdriver); ?taps=1 forces the wait there.
+function holdForTap(ms) {
+  const timed = (typeof Auto !== 'undefined' && Auto.left > 0) || TEST_SPEED !== 1 || (navigator.webdriver && !Q.has('taps'));
+  if (timed) return holdOrTap(ms);
+  trace('waitTap');
+  return new Promise(r => { tapResolve = r; }).then(() => { tapResolve = null; });
+}
+
+// Bag Or Nothing and Mystery Bag: Bags always land on reels 1 and 2, and reel 3 decides whether you are in (the math fills the reels
+// in order). So the suspense belongs on reel 3 only (Oz 2026-11-19: "the first two always land and the third one determines if you
+// get in"): after it, a miss has nothing left to hope for and a hit is already won. One exception: on Mystery Bag with four Bags
+// showing, reel 5 still decides between the Dinner and the Late Night Rush.
+let LottoMode = null, lottoIntroFor = null;
+// The bait on the reel that decides: a soft golden glow round it, nothing more (Oz 2026-11-20, after two drawn versions:
+// "just give it a little glow"). Plain CSS, no art to load.
+const Glow = {
+  el: null, reel: null,
+  on(reel) {
+    this.off(true); this.reel = reel;
+    let g = this.el; if (!g) { g = this.el = el('div', ''); g.id = 'reelGlow'; }
+    const host = reel.el.parentNode; if (g.parentNode !== host) host.appendChild(g);
+    g.style.left = reel.el.offsetLeft + 'px'; g.style.width = reel.el.offsetWidth + 'px';
+    g.classList.remove('out'); void g.offsetWidth; g.classList.add('on');
+    trace('glow', reel.el.offsetLeft);
+  },
+  off(now) { const g = this.el; if (g) g.classList.remove('big'); if (this.reel) this.reel.el.classList.remove('tease'); this.reel = null; if (!g || !g.classList.contains('on')) return; g.classList.remove('on'); if (!now) g.classList.add('out'); },
+};
+// Real anticipation on a near trigger in the base game (three-star review 2026-11-23: "there is no real anticipation effect").
+// Two Bags showing: the board leans in, what has landed dims, the Bags on the board call out, and diner marquee bulbs chase
+// round the reel that decides. A second tease on the same spin runs hotter. Lottery spins (Bag Or Nothing, Mystery Bag) keep
+// only the soft glow Oz asked for. Everything clears the moment the last reel is down.
+const Antic = {
+  on(level) { const f = $('boardFrame'); if (!f || LottoMode || Time.slam) return false; f.classList.add('antic'); f.classList.toggle('antic2', level > 0); trace('antic', level); return true; },
+  off() { const f = $('boardFrame'); if (f) f.classList.remove('antic', 'antic2'); },
+};
+const teaseOpen = (r, bags) => !LottoMode || r <= 2 || (LottoMode === 'MYSTERY' && r === 4 && bags === 4);
+async function playReels(spin, isFree) {
+  Time.slam = false;   // a skip lasts for the spin it was pressed in: the next spin of a Rush plays at its own pace again (Oz 2026-11-18)
+  trace('reels', { kind: spin.kind, i: spin.i, bags: spin.bags });
+  Board.resetFx();
+  if (!isFree) Board.clearBaskets();
+  Hank.idle(true);   // Time's Up rule (Oz 2026-11-25): the Rabbit stays on idle while the reels spin; his reactions start only after the event
+  Board.startAll();
+  spin.grid.forEach((g, r) => Board.reels[r].prep(g));
+  const stopBed = Sfx.spinBed();
+  await wait(Time.sup ? (isFree ? 150 : 240) : Time.turbo ? (isFree ? 200 : 330) : (isFree ? 320 : LottoMode ? 420 : 380));   // Gate 5 pacing: the board is down in about 1.8 s (was 3.0 s); a teased reel still crawls   // a lottery spin gets to its deciding reel quickly: the first two reels are never in doubt   // normal speed lets the reels run before the first stop; turbo keeps the old pace
+  // turbo: the same one-by-one stop, only quicker. Super Turbo: no gap at all, the whole board lands together (Oz 2026-11-19)
+  const stagger = () => (Time.sup ? 0 : Time.turbo ? 110 : isFree ? 160 : LottoMode ? 170 : 180) * turboRate();   // real milliseconds between stops, whatever the speed setting
+  const stops = []; let bagsSoFar = 0, landed = 0, teases = 0, takeover = null, crawling = null, rushOut = false;
+  for (let r = 0; r < R; r++) {
+    const reel = Board.reels[r];
+    // reels land left to right, always: a teased reel crawls in slowly, so the reels after it wait until it is down
+    // (on Bag Or Nothing only reel 3 is teased, and reel 4 was landing first: Oz 2026-11-19)
+    if (crawling) { await crawling; crawling = null;
+      // Bag Or Nothing and Mystery Bag: the glowing reel just landed without its Bag. Nothing is left to hope for, so the rest of the
+      // board comes down at once and the game moves on (Oz 2026-11-20: "if it does not get it right away just make it go fast")
+      if (LottoMode && !teaseOpen(r, bagsSoFar) && spin.kind === 'bait') { rushOut = true; Time.slam = true; Board.slam(); Hank.idle(); say(''); } }
+    const teasedBefore = teases;
+    if (r === R - 1 && isBigOrder(spin)) {
+      await Promise.all(stops);
+      takeover = await bigOrderTakeover();
+    } else if (!isFree && bagsSoFar >= 2 && spin.i !== -1 && teaseOpen(r, bagsSoFar)) {   // a bought Lunch or Dinner spin-in (i -1) already paid for its Rush: no tease
+      // two Bags showing and reels still to come: Hank holds his breath and the next reel crawls
+      await Promise.all(stops);   // the Bag that set this off has to be on the board first
+      if (!teases && !Time.slam && !Time.hold) Hank.play('bait');   // the near trigger has happened: two Rabbit Holes are down   // a skipped or held spin has no time for his nervous look: he stays as he is
+      trace('tease', { atReel: r, bags: bagsSoFar });
+      say(`${holesWord(bagsSoFar)}. Come on...`); Sfx.tease(teases++);
+      Glow.on(reel); if (Antic.on(teases - 1) && Glow.el) Glow.el.classList.add('big');
+      // a lottery spin shows this on every spin, so it is a short beat and the reel lands at full speed: no slow crawl each time
+      if (LottoMode) await wait(520); else { reel.crawl(); await wait(600); }   // the crawl-speed landing adds the rest of the suspense
+    } else if (r > 0 && stagger() > 0 && !rushOut) await wait(stagger());
+    const bagRows = []; for (let h = 0; h < H; h++) if (spin.grid[r][h] === 8) bagRows.push(h);
+    bagsSoFar += bagRows.length;
+    const heavy = r === R - 1 || teases > teasedBefore;
+    stops.push(reel.stop(spin.grid[r], () => {
+      if (!Time.sup || r === 0 || teases) Sfx.reelStop(heavy);   // one thud for a board that lands together; the last reel and a teased one land heavier
+      if (r === R - 1) stopBed();
+      if (Glow.reel === reel) Glow.off();
+      for (const h of bagRows) {
+        landed++; const c = Board.cellCenter(r, h);
+        Sfx.bag(landed); FX.burst(c.x, c.y, 'oil', 8); reel.img(h).classList.add('s-pop', 's-bag');
+        trace('bagLand', { r, h, n: landed });
+      }
+    }));
+    if (teases > teasedBefore) crawling = stops[stops.length - 1];
+  }
+  await Promise.all(stops);
+  stopBed();
+  Board.reels.forEach(x => x.items.slice(0, 4).forEach(i => i.classList.remove('s-bag')));
+  Glow.off(); Antic.off();
+  if (teases) { Hank.idle(); say(''); }
+  return takeover;
+}
+
+const isBigOrder = spin => spin.event === 'BIG_ORDER' || spin.kind === 'max';
+function tossClip(spin) { return (spin.toss && spin.toss.thrown >= 2) || isBigOrder(spin) ? 'multi' : 'throw'; }
+// the frame where the watch leaves his hand: throw 1.1 s (frame 27), multi 1.6 s (frame 39) of the 24 fps v2 clips (Oz rule 2026-11-25)
+const RELEASE = { throw: 1.1, multi: 1.6 };
+// how fast the wind-up runs, up to the release (Gate 5 pacing): throw about 0.55 s, multi about 0.64 s of waiting
+const LEAD = { throw: 2, multi: 2.5 };
+// art pass: a base throw whose watches pay nothing this spin (the book says so) runs its wind-up at this pace and flies short, about 0.5 s in all
+const DUD_LEAD = 4.5;
+// the left a watch shows when it lands: the server's figure for that cell this spin (undefined in the base game)
+const leftAt = (spin, r, h) => { const b = (spin.baskets || []).find(x => x.reel === r && x.row === h); return b ? b.left : undefined; };
+
+// Which steps fly together: the two halves of a bounce go at once, and a long throw goes in pairs.
+function tossBatches(steps) {
+  const batches = []; let air = 0;
+  for (let i = 0; i < steps.length;) {
+    const n = (air >= 2 || steps.length > 6 || !steps[i].bounce) && i + 1 < steps.length ? 2 : 1, b = steps.slice(i, i + n);   // Gate 5 pacing: watches fly in pairs (a bounce still waits for its own landing)
+    batches.push(b); i += n; air = Math.max(0, air - n) + 2 * b.filter(s => s.bounce).length;
+  }
+  return batches;
+}
+
+// takeover: the Big Order's running clip, when this toss belongs to one
+async function runToss(spin, takeover, dud) {
+  const toss = spin.toss; if (!toss) return;
+  const landing = toss.steps.filter(s => !s.bounce).length; if (!landing) return;
+  const clip = tossClip(spin), clipRate = takeover ? 1 : dud ? DUD_LEAD : LEAD[clip];
+  trace('toss', { thrown: toss.thrown, steps: toss.steps.length, landing, clip, openers: toss.steps.filter(s => s.opener).length, dud: !!dud });
+  say(landing >= 2 ? `The Rabbit throws ${landing} watches!` : 'The Rabbit throws a watch!');
+  // the clip starts only now, after every reel has landed (Oz rule 2026-11-25). Its wind-up runs fast (Gate 5 pacing: 1.1 to
+  // 1.6 s of waiting became about 0.55 to 0.65 s) and the clip drops back to its own pace at the release. The swing whoosh leads the release.
+  if (!takeover) Hank.play(clip, { rate: clipRate, cap: dud ? DUD_LEAD : 0 });
+  wait(Math.max(0, RELEASE[clip] / clipRate * 1000 - 300)).then(() => Sfx.whoosh());
+  // the watches leave when his hand does: the wait is read off the clip itself, so it holds at any speed and through a skip
+  if (Hank.vids[clip] && !STILLS) await Hank.reach(clip, RELEASE[clip], 2600); else await wait(Math.max(0, RELEASE[clip] / clipRate * 1000 - (takeover ? (performance.now() - takeover.t0) * rate() : 0)));
+  if (!takeover) Hank.setRate(clip, dud ? 2 : 1);   // a dud: he gets back to rest quickly too
+  trace('release', { clip });
+  const air = [];   // baskets bounced back into the air, thrown from their cell instead of from Hank
+  const gap = dud ? 30 : toss.steps.length > 6 ? 95 : 150;
+  const batches = tossBatches(toss.steps);
+  for (const batch of batches) {
+    if (takeover && batch === batches[batches.length - 1]) takeover.release();
+    if (batch !== batches[0]) Sfx.whoosh();
+    const tos = await Promise.all(batch.map((st, i) => {
+      const src = air.pop(), from = src ? Board.cellCenter(src.r, src.h) : handPoint();
+      const cur = st.bounce && Board.baskets.get(Board.key(st.reel, st.row));
+      return throwBasket(from, st.reel, st.row, st.bounce ? (cur ? cur.tier : 'S') : st.tier, batch.length === 2 ? (i ? -1 : 1) : 0, dud ? 200 : 380);
+    }));
+    const landed = [];
+    batch.forEach((st, i) => {
+      const to = tos[i];
+      if (st.bounce) {
+        trace('bounce', { r: st.reel, h: st.row });
+        const cur = Board.baskets.get(Board.key(st.reel, st.row));
+        Sfx.clang(); FX.burst(to.x, to.y, 'spark', 16); FX.shake(5);
+        if (cur) { cur.el.classList.remove('landed'); void cur.el.offsetWidth; cur.el.classList.add('landed'); }
+        say('Watch Split!');
+        air.push({ r: st.reel, h: st.row }, { r: st.reel, h: st.row });
+        return;
+      }
+      trace('land', { r: st.reel, h: st.row, tier: st.tier, v: st.value });
+      const left = leftAt(spin, st.reel, st.row), b = Board.makeBasket(st.reel, st.row, st.tier, st.value, left);
+      b.el.classList.add('landed', 'closed');
+      if (left === 1) { Sfx.lastTick(); trace('lastTick', 'land'); } else Sfx.splat();
+      FX.burst(to.x, to.y, st.tier === 'L' ? 'spark' : 'oil', st.tier === 'L' ? 14 : 8);
+      landed.push([st, b]);
+    });
+    await wait(gap);
+    for (const [st, b] of landed) {
+      b.el.classList.remove('closed'); b.el.classList.add('reveal'); Sfx.ping(st.value);
+      trace('reveal', { r: st.reel, h: st.row, v: st.value, text: b.token.textContent });
+    }
+  }
+  await wait(dud ? 0 : 120);
+  say('');
+}
+
+// Time's Up bonus: after the wins of a free spin every watch's timer drops by one. A watch that was on its last spin (left 1) has
+// its time's up moment (timesUp below; it pays nothing on the way out), every other one loses a lit segment. A watch that has just
+// come down to its last spin turns red: its spins digit pulses and it ticks softly as the next spin starts (the warning).
+async function tickDown(spin) {
+  const live = (spin.baskets || []).filter(b => b.left != null); if (!live.length) return;
+  const going = [], dropping = [];
+  for (const sb of live) { const b = Board.baskets.get(Board.key(sb.reel, sb.row)); if (!b) { trace('tickMiss', sb); continue; } (sb.left <= 1 ? going : dropping).push([b, sb.left - 1]); }
+  trace('tick', { vanish: going.length, left: dropping.map(([, l]) => l) });
+  if (dropping.length) Sfx.tick();
+  for (const [b, l] of dropping) { Board.setLeft(b, l); b.el.classList.remove('ticked'); void b.el.offsetWidth; b.el.classList.add('ticked'); }
+  if (dropping.some(([, l]) => l === 1)) { Sfx.lastTick(); trace('lastTick', dropping.filter(([, l]) => l === 1).length); }   // the dial and the digit turn red now
+  if (going.length) await timesUp(going.map(([b]) => b));
+  await wait(going.length || dropping.length ? 160 : 0);
+}
+
+// Art pass 2: the time's up moment. The game holds before the next spin while each expiring watch's hands sweep to 12, it shakes, a
+// drawn TIME'S UP stamp lands on its face with a thud, and it breaks (watchVanish). The Rabbit flinches once the moment has begun.
+// One watch: about 0.72 s written (0.8 s measured) from the timers dropping to the next spin's wait; two: 0.08 s more; three or
+// four: every beat shortened by a fifth and the watches spread over 0.15 s; five or more: beats at 60% over 0.1 s, so a big
+// board stays near 0.9 s. It only runs on a spin where a watch runs out; it is read off the book's spin.baskets (left 1 before
+// the drop), so replay and a resumed round play it the same way.
+const EXPIRY = { sweep: 210, stamp: 140, hold: 150, settle: 150, gap: 80, gapAll: 150 };
+async function timesUp(list) {
+  const n = list.length, k = n >= 5 ? .6 : n >= 3 ? .78 : 1, gap = n < 2 ? 0 : n === 2 ? EXPIRY.gap : EXPIRY.gapAll * (n >= 5 ? .7 : 1) / (n - 1);
+  const sweep = EXPIRY.sweep * k, stampMs = EXPIRY.stamp * k, hold = EXPIRY.hold * k;
+  trace('timesUp', { n, cells: list.map(b => b.r + ':' + b.h), values: list.map(b => b.value) });
+  if (!Time.slam && !Time.hold) Hank.play('flinch', { rate: 1.5 });   // the event has started: now he may react
+  Sfx.sweep();
+  let broke = false;
+  await Promise.all(list.map(async (b, i) => {
+    await wait(i * gap);
+    timesUpSweep(b, sweep);
+    await wait(sweep);
+    timesUpStamp(b, stampMs, (i % 2 ? 1 : -1) * (9 + (b.r * 3 + b.h * 5) % 7));   // tilt from the cell, so a replay looks the same
+    Strip.out([b]);
+    if (i < 3) wait(stampMs * .7).then(() => Sfx.stamp());   // the thud lands with the stamp; more than three at once is one noise
+    await wait(stampMs + hold);
+    if (i === 0) Sfx.vanish();
+    Board.vanish(b, { race: 70, onBreak: () => { if (!broke) { broke = true; trace('timesUpBreak', n); } } });
+    await wait(70);
+  }));
+  await wait(EXPIRY.settle * k);
+}
+async function rerollBaskets(spin) {
+  if (!spin.rerolled || !spin.rerolled.length) return;
+  trace('reroll', { n: spin.rerolled.length });
+  Sfx.sizzle();
+  const flipping = [];
+  for (const rb of spin.rerolled) { const b = Board.baskets.get(Board.key(rb.reel, rb.row)); if (!b) { trace('rerollMiss', rb); continue; }
+    b.el.classList.remove('reroll', 'reveal'); void b.el.offsetWidth; b.el.classList.add('reroll'); flipping.push([b, rb]); }
+  await wait(160);   // the new value appears at the halfway turn of the coin
+  for (const [b, rb] of flipping) { Board.setToken(b, rb.value); trace('rerollSet', { r: rb.reel, h: rb.row, v: rb.value }); }
+  await wait(170);
+}
+
+function lineSymbolName(w) { if (SYMBOL_NAME[w.symbol]) return SYMBOL_NAME[w.symbol]; const s = GAME.symbols.find(x => x.id === w.symbol); return s ? s.name : 'Symbol'; }
+const paysHtml = x => ` pays <em>${dollars(x)}</em>`;
+function lineLabelHtml(w, hidePay) { return `<b>Line ${(+w.line) + 1}:</b> ${+w.count} ${esc(lineSymbolName(w))}${hidePay || !showsCents(w.pay) ? '' : paysHtml(w.pay)}`; }
+function linesLabelHtml(spin, hidePay) { return `<b>${spin.lines.length} lines</b>${hidePay || !showsCents(spin.pay) ? '' : paysHtml(spin.pay)}`; }
+// a line's payout rises off one of its symbols and bursts: small figures for small lines, bigger for big ones (Oz 2026-11-13)
+// one number in the air at a time: the next line's number bursts the one still rising, so 25 lines never stack
+let floatLive = null;
+function burstFloat(f, early) {
+  if (!f || f.done) return; f.done = true; if (floatLive === f) floatLive = null;
+  const n = f.n, r = n.getBoundingClientRect(), tf = getComputedStyle(n).transform; f.a.cancel();
+  if (early) { n.style.transform = tf === 'none' ? 'translate(-50%,-50%)' : tf; n.animate([{ opacity: 1 }, { opacity: 0, transform: n.style.transform + ' scale(1.4)' }], { duration: 110, fill: 'forwards' }).finished.then(() => n.remove(), () => n.remove()); }
+  else n.remove();
+  FX.burst(r.left + r.width / 2, r.top + r.height / 2, 'spark', f.sparks);
+}
+// center: the spin's whole win rises from the middle of the board (all lines at once), not from one line's cell in the top row
+function floatPay(w, hidePay, center) {
+  burstFloat(floatLive, true);
+  if (hidePay || !showsCents(w.pay)) return;
+  const [r, h] = w.cells[Math.floor((w.cells.length - 1) / 2)], p = center ? (q => ({ ...q, y: q.y + q.h / 2 }))(Board.cellCenter(2, 1)) : Board.cellCenter(r, h);
+  const k = Math.max(0, Math.min(5, Math.log10(Math.max(0.1, w.pay)) + 1));   // 0.1x .. 10,000x+
+  const size = p.h * (0.30 + 0.075 * k), tier = w.pay >= 100 ? 'huge' : w.pay >= 20 ? 'big' : w.pay >= 2 ? 'mid' : 'small';
+  const n = el('div', 'lpay lpay-' + tier); n.textContent = dollars(w.pay); n.style.fontSize = size + 'px';
+  n.style.left = p.x + 'px'; n.style.top = p.y + 'px'; $('fly').appendChild(n);
+  const rise = p.h * 0.6, dur = 950 / Math.max(rate(), .5);   // up for about 0.75 s before it bursts (Oz 2026-11-13)
+  const f = { n, sparks: tier === 'huge' ? 18 : tier === 'big' ? 12 : 7 }; floatLive = f;
+  f.a = n.animate([
+    { transform: 'translate(-50%,-50%) scale(.55)', opacity: 0 },
+    { transform: `translate(-50%,calc(-50% - ${rise * .2}px)) scale(1.06)`, opacity: 1, offset: .14 },
+    { transform: `translate(-50%,calc(-50% - ${rise}px)) scale(1)`, opacity: 1, offset: .77 },
+    { transform: `translate(-50%,calc(-50% - ${rise * 1.1}px)) scale(1.55)`, opacity: 0 },
+  ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
+  wait(730).then(() => burstFloat(f, true));
+}
+// one line's symbols pop out a little while their clip plays; the clip canvas (over the board, not in the cell) pops with them
+function popCells(w, k = .2) {
+  const dur = 560 / Math.max(rate(), .5), kf = [{ transform: 'scale(1)' }, { transform: `scale(${1 + k})`, offset: .3 }, { transform: `scale(${1 + k / 2})`, offset: .7 }, { transform: 'scale(1)' }];
+  for (const [r, h] of w.cells) {
+    const b = Board.baskets.get(Board.key(r, h)), host = b ? b.el : Board.cell(r, h), cv = b ? b.cv : host._cv;
+    host.style.zIndex = 4;
+    const a = host.animate(kf, { duration: dur, easing: 'ease-out', composite: 'add' });
+    a.finished.then(() => { host.style.zIndex = ''; }, () => { host.style.zIndex = ''; });
+    if (cv && cv.parentNode === $('clipLayer')) cv.animate(kf, { duration: dur, easing: 'ease-out', composite: 'add' });
+    if (!b) { const img = Board.reels[r].img(h); img.classList.remove('s-pop'); void img.offsetWidth; img.classList.add('s-pop'); }
+  }
+}
+// Art pass 2 (win readability): every winning line is drawn as a gold ink stroke through its cells' centres, in #lines over the
+// clips. All lines draw on together; once the money shows, a single line keeps its win at its end, and several lines take turns:
+// one bright with its win, the rest faint, until the next spin clears the board (resetFx empties #lines, which ends the turns).
+const WinLines = {
+  NS: 'http://www.w3.org/2000/svg',
+  mk(tag, at, kids) { const n = document.createElementNS(this.NS, tag); for (const k in at) n.setAttribute(k, at[k]); (kids || []).forEach(c => n.appendChild(c)); return n; },
+  draw(order) {
+    const svg = $('lines'), bd = $('board'), W = bd ? bd.clientWidth : 0, Ht = bd ? bd.clientHeight : 0; if (!svg || !W || !Ht) return null;
+    const cw = W / R, ch = Ht / H, sw = Math.max(2.5, Math.min(cw, ch) * .065), fs = Math.max(12, Math.min(cw, ch) * .24);
+    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+    const root = this.mk('g', { class: 'wl' }); svg.appendChild(root);
+    const lines = order.map((w, i) => {
+      const pts = w.cells.slice().sort((a, b) => a[0] - b[0]).map(([r, h]) => [(r + .5) * cw, (h + .5) * ch]), a = pts[0], z = pts[pts.length - 1];
+      pts.unshift([Math.max(sw, a[0] - cw * .42), a[1]]); pts.push([Math.min(W - sw, z[0] + cw * .36), z[1]]);
+      const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), del = Math.min(i, 12) * 12;
+      const strokes = [['wl-glow', 3.4], ['wl-ink', 1.9], ['wl-gold', 1], ['wl-core', .34]].map(([c, k]) => this.mk('path', { d, class: c, 'stroke-width': (sw * k).toFixed(1), pathLength: 1, style: `animation-delay:${del}ms` }));
+      const tx = Math.max(cw * .5, Math.min(W - cw * .5, z[0] + cw * .2)), ty = Math.max(fs * .9, z[1] - ch * .3);
+      const t = this.mk('text', { x: tx.toFixed(1), y: ty.toFixed(1), class: 'wl-amt', 'font-size': fs.toFixed(1), 'stroke-width': (fs * .2).toFixed(1) });
+      const g = this.mk('g', { class: 'wl-line' }, [...strokes, t]); root.appendChild(g);
+      return { w, g, t };
+    });
+    trace('winLines', { n: lines.length });
+    return { root, lines, t: 0 };
+  },
+  // the money is out: label the lines (unless a win card owns the figure) and start the turns
+  money(st, hidePay) {
+    if (!st) return;
+    for (const L of st.lines) if (!hidePay && showsCents(L.w.pay)) L.t.textContent = dollars(L.w.pay);
+    if (st.lines.length === 1) { st.lines[0].g.classList.add('cur'); return; }
+    st.root.classList.add('cyc'); let k = -1;
+    const step = () => {
+      if (!st.root.isConnected) return;
+      if (document.documentElement.classList.contains('moment')) { st.t = setTimeout(step, 400); return; }   // a full-screen card is up: the turns wait under it (card frame budget)
+      const prev = st.lines[k]; if (prev) prev.g.classList.remove('cur');
+      k = (k + 1) % st.lines.length; const L = st.lines[k]; L.g.classList.add('cur'); st.root.appendChild(L.g);   // the bright line on top
+      if (!RM && st.lines.length <= 8) popCells(L.w, .08);   // a big board of lines takes turns without the pop: it keeps the max-win frame budget
+      st.t = setTimeout(step, (st.lines.length > 8 ? 520 : 680) / Math.max(rate(), .5));
+    };
+    st.t = setTimeout(step, 260 / Math.max(rate(), .5));   // all lines together a moment more, then one at a time
+  },
+};
+
+async function showWins(spin, isFree) {
+  if (!spin.lines.length) return;
+  trace('lines', { n: spin.lines.length, pay: spin.pay, total: spin.total });
+  const hitCells = new Set();
+  for (const w of spin.lines) for (const [r, h] of w.cells) hitCells.add(Board.key(r, h));
+  for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) { const im = Board.reels[r].img(h), lose = !hitCells.has(Board.key(r, h));
+    // a losing symbol stops its idle sway here: it eases back to rest from wherever the sway had it, it does not snap
+    const tf = lose && !RM && im.animate ? getComputedStyle(im).transform : '';
+    im.classList.toggle('s-shade', lose);
+    if (tf && tf !== 'none' && tf !== 'matrix(1, 0, 0, 1, 0, 0)') im.animate([{ transform: tf }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }); }   // dim the losing symbols only: shading whole cells left each winner on a brighter square (Oz)
+  Board.baskets.forEach(b => b.el.classList.toggle('dimmed', !hitCells.has(Board.key(b.r, b.h))));
+  for (const key of hitCells) { const [r, h] = key.split(':').map(Number), b = Board.baskets.get(key); Board.cell(r, h).classList.add('hit'); if (b) b.el.classList.add('winning'); }
+  // Gate 5 pacing: every winning line shows at once (one highlight over all of them), the watches on a line add up into one
+  // multiplier, then the money counts. Was one line at a time, about 0.5 s each.
+  const order = spin.lines.slice().sort((x, y) => y.pay - x.pay || y.base - x.base || x.line - y.line);
+  const hidePay = spoils(spin, isFree), base = spin.total - spin.pay;
+  const big = spin.pay >= 2;
+  if (spin.pay < 1) Sfx.winTiny(); else Sfx.winSmall();
+  if (spin.pay >= 5 && !Show.tier) Hank.play('bigwin');   // the win is known: he cheers anything worth 5x the bet or more (a tier win gets its own moment)
+  const clips = [], groups = new Map(), add = (k, t) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }, cells = [];
+  for (const key of hitCells) { const [r, h] = key.split(':').map(Number), c = Board.cell(r, h), b = Board.baskets.get(key); cells.push([r, h]);
+    if (b) add('watch', { host: b.el, canvas: b.cv, hide: b.img });
+    else { Board.reels[r].img(h).classList.add('s-hit'); add(SYM[spin.grid[r][h]], { host: c, canvas: c._cv, hide: Board.reels[r].img(h) }); } }
+  groups.forEach((targets, k) => clips.push(Clips.play(k, targets, 1.5, true)));
+  popCells({ cells }); const wl = WinLines.draw(order);
+  for (const w of order) trace('line', { line: w.line, pay: w.pay, mult: w.mult });
+  lineLabel(order.length > 1 ? linesLabelHtml(spin, true) : lineLabelHtml(order[0], true));
+  await wait(300);
+  await comboMulti(spin);
+  const peak = isFree && spin.pay >= PEAK_X && !Time.hold;   // the bonus peak: one free spin worth 20x or more gets its tier banner (art pass)
+  Sfx.line(); if (!peak) floatPay({ cells: order[0].cells, pay: spin.pay }, hidePay, true); WinLines.money(wl, hidePay);
+  lineLabel(order.length > 1 ? linesLabelHtml(spin, hidePay) : lineLabelHtml(order[0], hidePay));
+  if (peak) await Promise.all([peakBanner(spin), Meter.to(base + spin.pay, 900, true)]);
+  else await Meter.to(base + spin.pay, big ? 560 : 360, isFree);
+  trace('winCounted', { total: spin.total, text: Meter.text });
+  if (isFree) { await wait(500); return; }   // the timers tick about 0.5 s after the win has landed (was about 3 s)
+  if (!big) { await wait(200); return; }   // pocket change in the base game: the last clips finish under the next press
+  await Promise.race([Promise.all(clips), wait(Time.turbo ? 400 : 900)]);
+}
+
+// Several watches on one winning line add up to one multiplier (the math adds them: x2 + x25 pays x27). Their numbers fly together
+// over the line and land as one big plaque before the money counts (Gate 5: the x27 moment was never shown).
+async function comboMulti(spin) {
+  const combos = [];
+  for (const w of spin.lines.slice().sort((a, b) => b.mult - a.mult || b.pay - a.pay)) {
+    const ws = w.cells.map(([r, h]) => Board.baskets.get(Board.key(r, h))).filter(Boolean);
+    if (ws.length < 2 || !(w.mult > 1)) continue;
+    if (combos.some(c => c.ws.length === ws.length && c.ws.every(b => ws.includes(b)))) continue;   // the same watches on another line
+    const ps = ws.map(b => Board.cellCenter(b.r, b.h)), at = { x: ps.reduce((s, p) => s + p.x, 0) / ps.length, y: ps.reduce((s, p) => s + p.y, 0) / ps.length, w: ps[0].w, h: ps[0].h };
+    if (combos.some(c => Math.abs(c.at.x - at.x) < at.w * 1.6 && Math.abs(c.at.y - at.y) < at.h * 1.3)) continue;   // one plaque per spot
+    combos.push({ w, ws, at });
+    if (combos.length >= 3) break;
+  }
+  if (!combos.length) return;
+  const fly = $('fly'), d = 420 / Math.max(rate(), .5), made = [], lent = [];
+  for (const { w, ws, at } of combos) {
+    trace('combo', { line: w.line, mult: w.mult, parts: ws.map(b => b.value) });
+    for (const b of ws) {
+      const r = b.token.getBoundingClientRect(), from = r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : Board.cellCenter(b.r, b.h);
+      if (lent.includes(b)) continue;   // a watch on two combos sends its number to one only
+      b.token.classList.add('lent'); lent.push(b);   // its plaque leaves with its chip: one number per watch at any moment (round 3: "x1 x15")
+      const c = el('div', 'combo-chip'); c.dataset.from = b.r + ':' + b.h; c.textContent = 'x' + b.value; c.style.fontSize = at.h * .26 + 'px'; c.style.left = from.x + 'px'; c.style.top = from.y + 'px'; fly.appendChild(c); made.push(c);
+      c.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${at.x - from.x}px),calc(-50% + ${at.y - from.y}px)) scale(1.25)`, opacity: 1, offset: .85 }, { transform: `translate(calc(-50% + ${at.x - from.x}px),calc(-50% + ${at.y - from.y}px)) scale(.6)`, opacity: 0 }], { duration: d, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
+    }
+  }
+  await wait(360);
+  for (const { w, ws, at } of combos) {
+    const k = Math.max(0, Math.min(3, Math.log10(w.mult)));
+    const p = el('div', 'combo', `<small>${ws.map(b => 'x' + b.value).join(' + ')}</small><b>x${w.mult}</b>`);
+    p.style.fontSize = at.h * (.4 + .12 * k) + 'px'; p.style.left = at.x + 'px'; p.style.top = at.y + 'px'; fly.appendChild(p); made.push(p); Numerals.paint(p.querySelector('b'));
+    p.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.18)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 300 / Math.max(rate(), .5), easing: 'ease-out', fill: 'forwards' });
+    FX.burst(at.x, at.y, 'spark', 14);
+  }
+  Sfx.ping(Math.max(...combos.map(c => c.w.mult)));   // no board shake here: it would carry the fixed bonus bar with it
+  await wait(760);
+  // the chips have already faded out on landing: they go now (fading them "from 1" flashed every number back up for a frame, a
+  // second copy of each watch's multiplier), the big plaque fades, and the watches' own plaques come back once it has gone
+  const fades = [];
+  for (const p of made) if (p.isConnected) { if (p.classList.contains('combo-chip')) { p.remove(); continue; }
+    fades.push(p.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260 / Math.max(rate(), .5), fill: 'forwards' }).finished.then(() => p.remove(), () => p.remove())); }
+  Promise.all(fades).then(() => lent.forEach(b => b.token.classList.remove('lent')));
+}
+
+async function bagCelebration(spin) {
+  const cells = []; for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) if (spin.grid[r][h] === 8) cells.push({ r, h });
+  trace('bags', { n: cells.length, tier: spin.tier });
+  say(`${holesWord(cells.length)}!`);
+  Hank.play('bigwin');
+  const targets = cells.map(c => ({ host: Board.cell(c.r, c.h), canvas: Board.cell(c.r, c.h)._cv, hide: Board.reels[c.r].img(c.h) }));
+  Sfx.bagTrigger(cells.length); FX.shake(8);
+  cells.forEach(c => { const p = Board.cellCenter(c.r, c.h); FX.burst(p.x, p.y, 'spark', 18); });
+  await Clips.play('hole', targets, 1.5);
+  say('');
+}
+
+// A Rush never starts by itself (Oz 2026-11-20: "hard stop every time"): the card waits for a fresh tap, a press of Spin or Space,
+// autoplay and a held Spin included. Automated test browsers keep a timed start so their runs do not stall (?taps=1 makes them wait too).
+function holdForStart(ms) {
+  if (TEST_SPEED !== 1 || (navigator.webdriver && !Q.has('taps'))) return holdOrTap(ms);
+  trace('waitStart'); const armed = performance.now() + 450;   // the tap that slammed the reels, or a key still held down, must not start it
+  return new Promise(r => { tapResolve = () => { if (performance.now() >= armed) r(); }; }).then(() => { tapResolve = null; });
+}
+async function rushIntro(rush) {
+  trace('rushIntro', { tier: rush.tier, name: rush.name, spins: rush.spins });
+  Auto.stop(); if (typeof Hold !== 'undefined') Hold.end();
+  UI.setRushing(true);
+  // the Rush's backdrop must be a ready picture before it rolls in: a skipped trigger spin can get here before it has decoded
+  // (on a cold first load the picture may still be downloading: it is near the front of the queue, give it a moment)
+  { const bgName = BG_OF_TIER[rush.tier]; for (let i = 0; i < 25 && !Assets.bg(bgName); i++) await sleep(100);
+    const u = Assets.bg(bgName); if (u) { if (typeof applyArt === 'function') applyArt(); const im = new Image(); im.src = u; animateRound.keep = im; await Promise.race([im.decode().catch(() => {}), sleep(700)]); } else trace('rushBgMissing', bgName); }
+  // a clock hand sweeps the screen; under it the base game is cleared away and the bonus's forest comes in
+  await Stampede.run(rush.tier, () => {
+    // Hank goes to rest here, under the copy of the old screen, not before it: the copy is a picture of him as he was, and on Engine
+    // a clip that has just been rewound has no frame to photograph for a moment (he was missing from the outgoing screen, v45)
+    Hank.idle(true);   // whatever he was doing in the spin that got here stops now: a skipped spin left him finishing old moves into the bonus (Oz 2026-11-23)
+    Board.resetFx(); Board.clearBaskets();
+    setStage(rush.tier);
+    const art = titleArt(rush.tier);   // the Rush's drawn title (three-star review: "the LUNCH RUSH thing looks rather low quality"); typed name if it is missing
+    const name = bonusName(rush), holes = (BONUS[rush.tier] || {}).holes || '';
+    overlay('intro tier-' + rush.tier, `${cardRabbit('intro')}<div class="ov-kick">${holes} Rabbit Holes</div>${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}<div class="ov-num">${+rush.spins} free spins</div><div class="ov-sub">Every watch keeps its multiplier and counts down. When its time is up, it vanishes.</div><span class="ov-tap">Tap to start</span>`);
+  });
+  Sfx.rush(rush.tier); Hank.play('multi');   // the bonus has started: he swings his watches, here we go (art pass: a pose per event)
+  await holdForStart(1900);
+  overlayOff();
+}
+
+async function freeSpin(spin, rush, runningX) {
+  // the bar's Total is the WIN box's own figure (Meter paints both), so the two never disagree
+  rushbar(`<span class="rn">${esc(bonusName(rush))}</span><span class="rs">Spin <b>${+spin.spin}</b> of ${+spin.of}</span><span>Total <b id="rbTotal">${esc(Meter.text)}</b></span><span class="wstrip empty" id="wstrip" aria-hidden="true"></span>`);
+  trace('free', { spin: spin.spin, of: spin.of, tier: spin.tier, carried: (spin.carried || []).length });
+  if (spin.carried) Board.reconcile(spin.carried);   // the watches still ticking from the last spin (already ticked down on screen)
+  Strip.newSpin(); Strip.draw();
+  // the last-spin warning: a watch on its last spin ticks softly as this spin starts (its digit already pulses red). The Rabbit
+  // keeps still: he reacts when its time is up, not before (art pass 2)
+  if ([...Board.baskets.values()].some(b => b.left === 1)) Sfx.softTick();
+  await playReels(spin, true);
+  await rerollBaskets(spin);
+  await runToss(spin);
+  Board.reconcile(spin.baskets);
+  await showWins(spin, true);
+  await Meter.to(spin.total, 320, true);
+  await tickDown(spin);
+  if (spin.lines.length) Board.resetFx();
+  await wait(spin.lines.length ? 80 : 230);
+}
+
+// Hank starts winding up here and keeps throwing until runToss releases him on the last basket
+async function bigOrderTakeover() {
+  trace('bigOrder');
+  let release; const lastThrow = new Promise(r => { release = r; });
+  const t0 = performance.now();
+  Hank.playUntil('bigorder', lastThrow);
+  overlay('takeover', `<div class="ov-big">${Letters.html("Time's Up!")}</div><div class="ov-sub">Every watch he owns, all at once</div>`);
+  Sfx.bigOrder(); FX.shake(16);
+  await wait(1400);
+  overlayOff();
+  return { t0, release };
+}
+
+async function paidSpin(spin) {
+  const takeover = await playReels(spin, false);
+  if (spin.kind === 'bait') trace('bait');
+  if (spin.kind === 'order') { say('Running Late!'); await wait(350); }
+  try { await runToss(spin, takeover, !takeover && spin.i !== -1 && isDudThrow(spin)); } finally { if (takeover) takeover.release(); }
+  Board.reconcile(spin.baskets);
+  await showWins(spin, false);
+  if (spin.kind === 'bait') await baitMiss(spin);
+  if (spin.kind === 'trigger') await bagCelebration(spin);
+  if (!spin.lines.length && spin.kind !== 'trigger' && spin.kind !== 'bait') await wait(180);
+}
+
+async function baitMiss(spin) {
+  for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) if (spin.grid[r][h] === 8) { Board.reels[r].img(h).classList.remove('s-pop'); Board.reels[r].img(h).classList.add('s-dead'); }
+  // A miss gets NO reaction (Oz 2026-11-20, after player feedback: "there shouldn't be any disappointing moments in the game, sad trombones
+  // will only make the player rage"): no losing sound, no slumping Hank, no card. The Bags grey out and the game moves on.
+  await holdOrTap(LottoMode ? 160 : 450);
+}
+
+async function lotteryIntro(mode) {
+  const label = GAME.modes.find(m => m.name === mode).label;
+  trace('lottery', mode);
+  Board.resetFx(); Board.clearBaskets();
+  say('Now or never.');
+  overlay('lotto', `<img class="ov-bag" src="${Assets.sym(8)}" alt=""><div class="ov-big">${Letters.html(label)}</div><div class="ov-sub">Five Rabbit Holes, or nothing</div>`);
+  Sfx.tease();
+  await holdOrTap(1200);
+  overlayOff(); say('');
+}
+
+// Lunch and Dinner buys come with no trigger spin from the server (the Rush is the whole round), so the game shows one:
+// k Bags on k different reels and a board with no line win on it. It pays nothing and changes nothing; the Rush that follows is the server's.
+const BUY_BAGS = { LUNCH: 3, DINNER: 4 };
+function buyTriggerSpin(k) {
+  const lines = GAME.lines || [];
+  for (let t = 0; ; t++) {
+    const grid = [...Array(R)].map(() => [...Array(H)].map(() => (Math.random() * 8) | 0));
+    const reels = [0, 1, 2, 3, 4].sort(() => Math.random() - .5).slice(0, k);
+    for (const r of reels) grid[r][(Math.random() * H) | 0] = 8;
+    const pays = lines.some(L => { const s = grid[0][L[0]]; if (s === 8) return false; let n = 1; while (n < R && grid[n][L[n]] === s) n++; return n >= 3; });
+    if (!pays || t > 500) return { kind: 'trigger', i: -1, grid, bags: k, tier: k - 2, lines: [], baskets: [], toss: null, pay: 0, total: 0, rawPay: 0 };
+  }
+}
+
+async function animateRound(round) {
+  const st = round.state, modeDef = GAME.modes.find(m => m.name === round.mode);
+  trace('round', { betID: round.betID, mode: round.mode, branch: st.branch, spins: st.spins.length, total: st.total, capped: st.capped, active: round.active });
+  Show = { bet: round.amount, finalX: st.total, tier: round.payout > 0 ? tierOf(st.total, st.capped) : null, paidX: modeDef && modeDef.cost >= 100 ? modeDef.cost : 0 };   // a bought Rush shows its ticket next to the running total (Degen Dave: 62% of bought Late Nights pay back less than the ticket)
+  { const lv = Show.tier ? Show.tier.lv : -1; for (let i = 0; i <= lv; i++) Scenes.load(SCENE_LV[i]); if (st.rush) { Scenes.load('intro-' + st.rush.tier); Scenes.load('end'); } }   // this round's card scenes jump the queue
+  if (st.rush) { const u = Assets.bg(BG_OF_TIER[st.rush.tier]); if (u) { const im = new Image(); im.src = u; (animateRound.keep = im).decode().catch(() => {}); } }   // the Rush backdrop decodes while the trigger spin plays, not on the frame it fades in (Olly fix 7)
+  // sprites: a rare Hank clip this round will play is decoded now, before anything moves; decoded mid-takeover it froze the screen for 267 ms (Olly fix 4)
+  if (SPRITES) { const need = []; if (st.spins.some(isBigOrder)) need.push('bigorder'); if (st.capped) need.push('max');
+    const vs = need.map(n => Hank.vids[n]).filter(Boolean); vs.forEach(v => { v.used = performance.now(); });   // marked as just used, or the budget trim releases one while the other decodes
+    if (vs.length) await Promise.race([Promise.all(vs.map(v => v.load())), sleep(600)]); }
+  for (const [c, need] of [['bigwin', !!Show.tier || !!st.rush || st.total >= 5], ['max', !!st.capped], ['flinch', !!st.rush], ['bait', st.spins.some(s => s.bags >= 2)]]) if (need) Hank.lazy(c);
+  setStage(0); rushbar(null); overlayOff(); Meter.reset();
+  LottoMode = LOTTERY.has(round.mode) ? round.mode : null;
+  // the "What's in the bag?" card comes up when the mode is first played and again after a Rush, not on every spin of a run
+  // (Oz 2026-11-20: "that shows every bag or nothing spin, kinda annoying")
+  if (!LottoMode) lottoIntroFor = null;
+  // Bag Or Nothing has no card at all (Oz 2026-11-21: "we dont need it at all"); Mystery Bag keeps its one card per run
+  else if (round.mode !== 'BON' && lottoIntroFor !== round.mode) { lottoIntroFor = round.mode; await lotteryIntro(round.mode); }
+  if (st.rush) lottoIntroFor = null;
+  // a bought Rush still lands its Bags first, like one won in play. Math v9: a Lunch or Order Up buy can be the max win instead
+  // (state.branch 'max', one 'max' spin, no Rush); it skips the Bags and plays Hank's Big Order takeover like Bag Or Nothing's max
+  if (BUY_BAGS[round.mode] && st.branch !== 'max') await paidSpin(buyTriggerSpin(BUY_BAGS[round.mode]));
+  let needIntro = !!st.rush, runningX = 0;
+  for (const spin of st.spins) {
+    if (spin.kind === 'free') { if (needIntro) { needIntro = false; await rushIntro(st.rush); } await freeSpin(spin, st.rush, runningX); }
+    else await paidSpin(spin);
+    runningX = spin.total;
+  }
+  if (st.rush && !needIntro) {
+    // the bonus is over: every watch still ticking is out of time, and goes in one puff before the total
+    const left = [...Board.baskets.values()];
+    if (left.length && !st.capped) { await wait(200); Sfx.vanish(); left.forEach(b => Board.vanish(b)); trace('bonusEndVanish', left.length); await wait(560); }
+    Sfx.rushEnd();
+  }
+  return modeDef;
+}
+
+function tierOf(x, capped) { if (capped || x >= GAME.maxWin) return { lv: 4, name: MAX_TIER_NAME }; let t = null; WIN_TIERS.forEach(([min, name], i) => { if (x >= min) t = { lv: i, name }; }); return t; }
+
+// Big win count-up: it starts at the first tier and climbs, upgrading the title each time the count passes the next tier (Oz 2026-11-13).
+// Each tier gets its own stretch of counting, so a Family Meal takes longer to land than a Nice Bag. A tap or a slam jumps to the end.
+async function showTier(round, tier, chain) {   // chain: a bonus end card follows, so this card hands over without its own tap (one tap for the whole ending)
+  trace('tier', { name: tier.name, total: round.state.total, payout: round.payout });
+  const total = round.state.total, lv = tier.lv;
+  const steps = WIN_TIERS.map(([min, name], i) => ({ lv: i, name, min })).filter(t => t.min <= total && t.lv <= lv);
+  if (lv === 4) steps.push({ lv: 4, name: tier.name, min: Math.min(total, GAME.maxWin) });
+  if (!steps.length) steps.push({ lv, name: tier.name, min: 0 });
+  const segMs = [1300, 1500, 1900, 2300, 3000];   // counting time spent inside each tier
+  overlay('tierwin lv' + steps[0].lv, `${cardRabbit(lv === 4 ? 'max' : 'std')}<div class="ov-tierart" id="tierArt">${tierArt(steps[0].lv) ? `<img id="tierFrame" src="${tierArt(steps[0].lv)}" alt="">` : ''}<div class="ov-big" id="tierName">${Letters.html(steps[0].name)}</div></div><div class="ov-num" id="tierNum">$0.00</div><div class="ov-sub" id="tierSub"></div>`);
+  Sfx.fanfare(steps[0].lv); FX.shake(6 + steps[0].lv * 3);
+  const stopBed = () => {};   // Time's Up: the big win sting carries the moment, no bed under it
+  let closed; const whenClosed = new Promise(r => { closed = r; });
+  // a clip starts only once its event has happened: on a max win he cheers while the count climbs and faints only when it reaches Time's Up
+  let fainted = false; const faint = () => { if (fainted) return; fainted = true; Hank.playUntil('max', whenClosed, { tail: 2 }); };
+  Hank.playUntil('bigwin', whenClosed);
+  const num = $('tierNum'), ov = momentEl();
+  // the count runs in x-bet: from 0 to the first tier, then tier to tier, then to the round total
+  const marks = steps.map(t => t.min).concat([total]).filter((x, i, a) => i === 0 || x > a[i - 1]);
+  const legs = []; let from = 0;
+  marks.forEach((to, i) => { if (to > from) legs.push({ from, to, ms: segMs[i === 0 ? 0 : Math.min(4, steps[Math.min(i, steps.length) - 1].lv)] }); from = to; });   // leg i counts inside the tier reached at its start
+  let shown = 0, jumped = false;
+  const upgrade = i => { const t = steps[i]; shown = i; ov.className = 'on tierwin lv' + t.lv; { const f = $('tierFrame'), u = tierArt(t.lv); if (f && u && f.getAttribute('src') !== u) f.src = u; } const n = $('tierName'); Letters.set(n, t.name); Scenes.show(SCENE_LV[t.lv]); n.classList.remove('up'); void n.offsetWidth; n.classList.add('up'); Sfx.countHit(t.lv); FX.shake(6 + t.lv * 3); if (t.lv === 4) faint(); trace('tierUp', { name: t.name }); };
+  const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
+  const countTo = x => { num.textContent = fmtMoney(Math.round(round.payout * Math.min(1, x / total))); Numerals.paint(num); while (shown + 1 < steps.length && x >= steps[shown + 1].min) upgrade(shown + 1); };
+  await Promise.race([tap, (async () => {
+    for (const L of legs) {
+      if (jumped || !num.isConnected) return;
+      await new Promise(res => { const t0 = performance.now(), d = L.ms / rate(); let nextTick = t0;
+        const step = () => { if (jumped || !num.isConnected) return res(); const now = performance.now(), k = Math.min(1, (now - t0) / d);
+          countTo(L.from + (L.to - L.from) * (k * (2 - k)));
+          if (now >= nextTick && k < 1) { nextTick = now + 80; Sfx.tick(); }
+          if (k < 1) requestAnimationFrame(step); else res(); }; step(); });
+    }
+  })()]);
+  tapResolve = null;
+  while (shown + 1 < steps.length) { shown++; }
+  const last = steps[steps.length - 1]; ov.className = 'on tierwin lv' + last.lv; Letters.set($('tierName'), last.name); Scenes.show(SCENE_LV[last.lv]); { const f = $('tierFrame'), u = tierArt(last.lv); if (f && u && f.getAttribute('src') !== u) f.src = u; }
+  num.textContent = fmtMoney(round.payout); Numerals.paint(num); $('tierSub').innerHTML = `${fmtX(total)} your bet${round.state.capped ? ' &middot; Max win reached' : ''}`;
+  trace('tierLanded', { text: num.textContent, name: last.name, jumped });
+  Sfx.countHit(last.lv); FX.shake(8 + last.lv * 3); if (last.lv === 4) faint();
+  if (chain) await holdOrTap(jumped ? 300 : 900);
+  else { $('tierSub').insertAdjacentHTML('beforeend', '<span class="ov-tap">Tap to continue</span>'); await holdForTap(jumped ? 1200 : 1600 + last.lv * 500); }
+  stopBed(); overlayOff(); closed(); Hank.idle();
+}
+
+// The bonus end card (Gate 5, in place of the FRIES receipt): full screen over the bonus's own backdrop, the bonus title plaque,
+// a big count-up of the total, spins played, the best multiplier and the whole Rabbit. No round number, no ticket price.
+// count: the total counts up from zero; after a tier card (which already counted it) the count is a short one.
+// The first tap lands the number, the next one closes the card.
+async function showReceipt(round, modeDef, ms, count) {
+  const st = round.state, free = st.spins.filter(s => s.kind === 'free'), tier = st.rush ? st.rush.tier : 0;
+  trace('receipt', { betID: round.betID, payout: round.payout, total: st.total, spins: st.spins.length });
+  const thrown = free.reduce((n, s) => n + (s.toss ? s.toss.steps.filter(x => !x.bounce).length : 0), 0);
+  // the best multiplier a win was paid at (watches on a line add up); a bonus with no multiplied win shows its best watch
+  let best = 0; for (const s of free) for (const w of s.lines || []) best = Math.max(best, +w.mult || 0);
+  if (best <= 1) for (const s of free) for (const b of s.baskets || []) best = Math.max(best, +b.value || 0);
+  const art = titleArt(tier), name = st.rush ? bonusName(st.rush) : modeDef.label, bg = Assets.bg(BG_OF_TIER[tier] || 'base');
+  const cheer = round.payout >= round.amount * modeDef.cost;
+  const o = overlay('endcard tier-' + tier, `${cardRabbit('std')}<div class="ec-body">
+    <div class="ec-head">${Letters.html("Time's Up!")}</div>
+    ${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}
+    <div class="ec-lbl">Total win</div>
+    <div class="ec-num" id="rcpWin">${round.payout > 0 ? '$0.00' : fmtMoney(0)}</div>
+    ${st.capped ? '<div class="ec-max">Max win reached</div>' : ''}
+    <div class="ec-stats"><div><b>${free.length || st.spins.length}</b><span>Spins played</span></div><div><b>${best > 0 ? 'x' + fmtPlain(best) : '-'}</b><span>Best multi</span></div><div><b>${thrown}</b><span>Watches thrown</span></div></div>
+    <span class="ov-tap">Tap to continue</span></div>`);
+  if (bg) o.style.setProperty('--ecbg', `url("${bg}")`);
+  if (cheer) Hank.play('bigwin'); else Hank.idle(true);   // the total is in: he cheers once, then rests (idle) on the card
+  const num = $('rcpWin'); Numerals.paint(num); let jumped = false;
+  if (round.payout > 0 && count) {
+    const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
+    await Promise.race([tap, new Promise(res => { const t0 = performance.now(), d = (count ? 1800 : 900) / rate(); let nextTick = t0;
+      const step = () => { if (jumped || !num.isConnected) return res(); const now = performance.now(), k = Math.min(1, (now - t0) / d);
+        num.textContent = fmtMoney(Math.round(round.payout * k * (2 - k))); Numerals.paint(num);
+        if (now >= nextTick && k < 1) { nextTick = now + 80; Sfx.tick(); }
+        if (k < 1) requestAnimationFrame(step); else res(); }; step(); })]);
+    tapResolve = null;
+  }
+  if (num.isConnected) { num.textContent = fmtMoney(round.payout); Numerals.paint(num); num.classList.add('landed'); if (round.payout > 0) { Sfx.countHit(0); FX.shake(6); } }
+  trace('receiptCounted', { text: fmtMoney(round.payout), jumped });
+  await holdForTap(ms);
+  overlayOff();
+}
+
+// Round end: settle first, then celebrate, so a reload after this point has nothing left to replay.
+// What the server just said stays off the screen until the reveal is over.
+async function settleRound(round, modeDef) {
+  let settled = null;
+  if (round.active) { settled = await endRoundSafely(); trace('endRound', { betID: round.betID }); }
+  const st = round.state, tier = Show.tier, isBuy = modeDef.cost >= 100, sawRush = !!st.rush;
+  if (!round.preview) UI.noteRound(modeDef, round);
+  rushbar(null);
+  try { if (tier) await showTier(round, tier, sawRush); }
+  finally {
+    Meter.set(round.payout > 0 ? fmtMoney(round.payout) : '$0.00');
+    if (settled) UI.setBalance(settled.balance);
+  }
+  const dead = !tier && isBuy && st.branch !== 'bait' && st.total < modeDef.cost * 0.25;
+  if (dead) trace('deadBuy', { total: st.total });   // a buy that paid next to nothing: nothing is said or played about it (Oz 2026-11-20)
+  if (sawRush) await showReceipt(round, modeDef, tier ? 1500 : 3400, !tier);
+  if (!(dead && !sawRush)) {   // an Order Up dud keeps its line instead of being replaced at once
+    const paid = round.payout > 0 && !tier && fmtMoney(round.payout) !== '$0.00', under = paid && round.payout < round.amount * modeDef.cost;
+    say(paid ? (under ? `Back ${fmtMoney(round.payout)}` : `Paid ${fmtMoney(round.payout)}`) : '');   // less than the stake is not sold as a win
+  }
+  setStage(0);
+}
+
+// ---- 72-stampede.js
+// The way into a bonus (Time's Up, replaces the FRIES stampede): a clock wipe. A gold clock hand sweeps once round the whole
+// screen and night follows it in; with the screen covered, the base game is swapped for the bonus forest; then the hand goes round
+// again and the night follows it out. Drawn on one canvas, so there is no seam between the two scenes to see (polish bar s7 line 12):
+// only the night and the hand cross the screen. Ticks follow the hand. Name kept (Stampede) so the director's calls stay.
+const Stampede = {
+  busy: false,
+  ready() { return true; },
+  async run(tier, swap) {
+    tier = Math.max(1, Math.min(3, tier | 0));
+    if (RM || this.busy) { trace('wipeSkipped', { rm: RM }); swap(); return; }
+    const hole = Letters.holeImg();   // the painted rabbit hole is in (letters art): fall down it instead of the clock wipe
+    if (hole) { this.busy = true; trace('stampede', { tier, kind: 'holeWipe' }); try { await holeWipe(tier, swap, hole); } finally { this.busy = false; } return; }
+    this.busy = true; trace('stampede', { tier, kind: 'clockWipe' });
+    const k = Time.sup ? 2 : Time.turbo ? 1.5 : 1, D = (1500 + tier * 150) / k / TEST_SPEED;   // turbo is 1.5 times as fast and Super Turbo twice
+    const host = el('div', 'lv' + tier); host.id = 'stampede'; const cv = el('canvas', 'stm-wipe'); host.appendChild(cv); document.body.appendChild(host);
+    const W = innerWidth, H = innerHeight, dpr = Math.min(2, devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr;
+    const x = cv.getContext('2d'); x.scale(dpr, dpr);
+    const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) * .6, T0 = -Math.PI / 2;
+    const ease = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+    let swapped = false, ticks = 0;
+    await new Promise(done => {
+      const t0 = performance.now();
+      const frame = now => {
+        const q = Math.min(1, (now - t0) / D);
+        // 0 to .46: the night sweeps in behind the hand; .46 to .54: covered (the swap happens here); .54 to 1: the hand sweeps it out
+        const inP = ease(Math.min(1, q / .46)), outP = q < .54 ? 0 : ease(Math.min(1, (q - .54) / .46));
+        const a0 = T0 + outP * Math.PI * 2, a1 = T0 + inP * Math.PI * 2, hand = q < .5 ? a1 : a0;
+        x.clearRect(0, 0, W, H);
+        if (a1 > a0 + .0005) { x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, R, a0, a1); x.closePath();
+          const g = x.createRadialGradient(cx, cy, 0, cx, cy, R); g.addColorStop(0, '#1E2A33'); g.addColorStop(.55, '#121B24'); g.addColorStop(1, '#0D1218'); x.fillStyle = g; x.fill();
+          // a faint ring of 12 marks on the dial (no numbers: the art carries none), only where the night is
+          x.save(); x.clip(); x.strokeStyle = 'rgba(111,135,148,.35)'; x.lineWidth = Math.max(2, Math.min(W, H) * .006);
+          const rr = Math.min(W, H) * .36; for (let i = 0; i < 12; i++) { const a = T0 + i / 12 * Math.PI * 2; x.beginPath(); x.moveTo(cx + Math.cos(a) * rr * .9, cy + Math.sin(a) * rr * .9); x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); x.stroke(); }
+          x.restore(); }
+        if (q < .46 || q > .54) {   // the gold hand, with a soft glow
+          const hx = cx + Math.cos(hand) * R, hy = cy + Math.sin(hand) * R, w = Math.max(4, Math.min(W, H) * .012);
+          x.save(); x.lineCap = 'round'; x.shadowColor = '#F0B429'; x.shadowBlur = w * 3; x.strokeStyle = '#0D1218'; x.lineWidth = w * 1.9; x.beginPath(); x.moveTo(cx, cy); x.lineTo(hx, hy); x.stroke();
+          x.shadowBlur = 0; x.strokeStyle = '#F0B429'; x.lineWidth = w; x.beginPath(); x.moveTo(cx, cy); x.lineTo(hx, hy); x.stroke();
+          x.fillStyle = '#B8841A'; x.beginPath(); x.arc(cx, cy, w * 2.2, 0, Math.PI * 2); x.fill(); x.fillStyle = '#F0B429'; x.beginPath(); x.arc(cx, cy, w * 1.3, 0, Math.PI * 2); x.fill(); x.restore(); }
+        const tickN = Math.floor((q < .5 ? inP : 1 + outP) * 8); if (tickN > ticks) { ticks = tickN; Sfx.tick(); }
+        if (!swapped && q >= .46) { swapped = true; try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+        if (q < 1) requestAnimationFrame(frame); else done();
+      };
+      requestAnimationFrame(frame);
+    });
+    host.remove(); this.busy = false;
+  },
+};
+
+// ---- 74-moments.js
+// Art pass, code moments: drawn lettering and numerals when the art is in, the Rabbit's real clip on every card, the clockwork
+// behind the cards, the bonus peak banner and the rabbit-hole wipe.
+
+// ---- Lettering hooks (contract for the letters art):
+//   assets/letters/<slug>.webp         one image per word; slug = lowercase, apostrophes and ! dropped, every other run of
+//                                      non-letters a hyphen: drink-me, running-late, down-the-rabbit-hole, mad-tea-party,
+//                                      now-or-never, off-with-their-heads, times-up, curious, curiouser, mad-as-a-hatter, off-the-clock
+//   assets/letters/digits.webp         the numeral sheet
+//   assets/letters/digits.json         {"height": <cell height px>, "glyphs": {"0": [x, y, w, h], ..., "9", ".", ",", "$", "x", "+"}}
+//                                      optional "tracking": px added after each glyph (negative pulls them together)
+//   assets/letters/hole-wipe.webp      a square painted spiral looking down the hole, edges fading to black (the bonus wipe)
+// Any word or glyph without art falls back to the TimesUp font; the text always stays in the element (tests, screen readers).
+const Letters = {
+  imgs: {}, hole: null,
+  slug: t => String(t).toLowerCase().replace(/['’!]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+  src(file) { const p = `assets/letters/${file}`, e = MANIFEST.find(x => x.p === p); return e ? (Assets.urls[p] || `${p}?v=${e.v}`) : ''; },
+  word(text) { const s = this.slug(text); return s ? this.src(s + '.webp') : ''; },
+  html(text) { const u = this.word(text); return u ? `<img class="lw" src="${u}" alt="" draggable="false"><span class="lw-t">${esc(text)}</span>` : esc(text); },
+  set(e, text) { if (!e) return; const u = this.word(text); e.classList.toggle('has-lw', !!u); if (u) e.innerHTML = this.html(text); else e.textContent = text; },
+  init() {
+    for (const e of MANIFEST) if (/^assets\/letters\/[\w-]+\.webp$/.test(e.p) && e.p !== 'assets/letters/digits.webp') {
+      const im = new Image(); im.src = `${e.p}?v=${e.v}`; this.imgs[e.p] = im; if (im.decode) im.decode().catch(() => {});
+    }
+    this.hole = this.imgs['assets/letters/hole-wipe.webp'] || null;
+    Numerals.init();
+  },
+  holeImg() { const h = this.hole; return h && h.complete && h.naturalWidth ? h : null; },
+};
+
+// Big win numbers from the numeral sheet: each character becomes a span showing its glyph as a background, with the character
+// itself kept inside (transparent), so textContent still reads "$1,234.56". Missing sheet or glyph: the font stays.
+const Numerals = {
+  ok: false, g: null, h: 0,
+  async init() {
+    const j = this._addr('digits.json'), s = this._addr('digits.webp'); if (!j || !s) return;
+    try {
+      const meta = await (await fetch(j)).json(), im = new Image(); im.src = s; await im.decode();
+      if (!meta || !(meta.height > 0) || !meta.glyphs) return;
+      this.g = meta.glyphs; this.h = +meta.height;
+      const r = document.documentElement.style; r.setProperty('--nimg', `url("${s}")`); r.setProperty('--nsz', `${(im.naturalWidth / this.h).toFixed(4)}em ${(im.naturalHeight / this.h).toFixed(4)}em`); r.setProperty('--ntrack', `${((+meta.tracking || 0) / this.h).toFixed(4)}em`);
+      this.ok = true; trace('numerals', { glyphs: Object.keys(this.g).length });
+    } catch (e) { trace('numeralsMissing', String(e && e.message)); }
+  },
+  _addr(f) { const p = `assets/letters/${f}`, e = MANIFEST.find(x => x.p === p); return e ? `${p}?v=${e.v}` : ''; },
+  paint(e) {
+    if (!e) return; const s = e.textContent;
+    if (!this.ok || !s) { e.classList.remove('nums'); return; }
+    let out = '';
+    for (const ch of s) { const b = this.g[ch]; if (!b) { e.classList.remove('nums'); return; }
+      const [x, y, w] = b, h = this.h;
+      out += `<i style="width:${(w / h).toFixed(4)}em;background-position:${(-x / h).toFixed(4)}em ${(-y / h).toFixed(4)}em">${esc(ch)}</i>`; }
+    e.innerHTML = out; e.classList.add('nums');
+  },
+  set(e, text) { if (!e) return; e.textContent = text; this.paint(e); },
+};
+setTimeout(() => Letters.init(), 0);
+
+// ---- The Rabbit on a card: his real clip for the event the card is about (the board Rabbit is hidden while a card is up). It
+// follows the board Rabbit's own calls (Hank.play / Hank.idle), so a clip still starts only once its event has happened.
+// Chrome and other VP9-alpha browsers: the card plays the clip in its own <video>, cropped by CSS, so the compositor shows it and the
+// page does no per-frame drawing. iPhone and Safari (WebP sprites) and the packed test path: the board Rabbit's small canvas is copied.
+// Each card has a fixed box in the 1168 x 960 clip frame, the union of what its clips cover, so he never jumps or leaves the screen.
+// box: what the layout fits on screen; draw: what the sprite canvas covers (the intro's swing goes past his body, over the card).
+const CARD_FIG = {
+  intro: { box: [256, 32, 843, 835], draw: [256, 32, 1168, 835], still: 'multi' },
+  std: { box: [256, 32, 843, 835], still: 'bigwin' },
+  max: { box: [13, 32, 976, 944], still: 'max' },   // he cheers (big win) while the count climbs, faints (max) once it reaches the max win: both fit
+};
+const pct = (a, w) => (a / w * 100).toFixed(3) + '%';
+function cardRabbit(kind) {
+  const f = CARD_FIG[kind] || CARD_FIG.std;
+  if (STILLS) return rabbitFig(f.still);
+  const [x0, y0, x1, y1] = f.box, w = x1 - x0, h = y1 - y0, [d0, e0, d1, e1] = SPRITES || PACKED ? f.draw || f.box : [0, 0, 1168, 960];
+  return `<div class="ov-rabbit cr fig-${kind}" style="aspect-ratio:${w}/${h}"><div class="cr-stage" data-kind="${kind}" style="left:${pct(d0 - x0, w)};top:${pct(e0 - y0, h)};width:${pct(d1 - d0, w)};height:${pct(e1 - e0, h)}"></div></div>`;
+}
+const CardRabbit = {
+  stage: null, vs: {}, cur: null, z: 0, cv: null, x: null, raf: 0, key: '', stills: {},
+  mount(o) {
+    this.stop(); const st = o.querySelector('.cr-stage'); if (!st) return;
+    const f = CARD_FIG[st.dataset.kind] || CARD_FIG.std; this.stage = st; this.d = f.draw || f.box;
+    trace('cardRabbit', { kind: st.dataset.kind, path: SPRITES ? 'sprites' : PACKED ? 'packed' : 'video' });
+    if (SPRITES || PACKED) {
+      const cv = this.cv = el('canvas', 'cr-cv on'); st.appendChild(cv); this.x = cv.getContext('2d'); this.key = ''; this._size();
+      const tick = () => { this.raf = requestAnimationFrame(tick); this._paint(); }; tick(); return;
+    }
+    this.follow(Hank.name || 'idle');
+  },
+  // video path: the board Rabbit has started a clip (or gone to rest); the card plays the same one from its first frame
+  follow(name) {
+    const st = this.stage; if (!st || SPRITES || PACKED) return; if (!st.isConnected) { this.stop(); return; }
+    const url = Assets.hank(name), now = this.cur;
+    if (!url) { this._show(this._img(name)); return; }   // not loaded yet: its still stands in (E9)
+    if (name === 'idle' && now && now.tagName === 'VIDEO' && now.dataset.clip === 'idle' && !now.paused) return;
+    let v = this.vs[name];
+    if (!v) {
+      v = this.vs[name] = document.createElement('video'); Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: name === 'idle', disablePictureInPicture: true });
+      v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.className = 'cr-v'; v.dataset.clip = name; v.src = url; st.appendChild(v);
+      v.addEventListener('ended', () => {
+        if (this.cur !== v) return; const hv = Hank.vids[name];
+        if (hv && hv._loop && Hank.name === name) { try { v.currentTime = hv._loop.tail ? Math.max(0, v.duration - hv._loop.tail) : 0; } catch (e) { /* not ready */ } const p = v.play(); if (p) p.catch(() => {}); }
+        else if (name !== 'idle') this.follow('idle');   // played once: back to rest, as the board Rabbit does
+      });
+    }
+    try { if (v.currentTime > 0) v.currentTime = 0; } catch (e) { /* not ready yet */ }
+    const p = v.play(); if (p) p.catch(() => {});
+    const go = () => { if (this.stage !== st || this.cur === v) return; this._show(v); };
+    if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('playing', go, { once: true });
+    setTimeout(go, 400);   // never wait for ever: a clip that will not draw still takes over
+  },
+  // the new picture goes on top first; the old one leaves a frame later, so the card is never empty
+  _show(e) {
+    if (!e || !this.stage) return; const old = this.cur; this.cur = e;
+    if (!e.isConnected) this.stage.appendChild(e);
+    e.classList.add('on'); e.style.zIndex = ++this.z;
+    if (old && old !== e) requestAnimationFrame(() => { if (this.cur === old) return; old.classList.remove('on'); if (old.tagName === 'VIDEO') old.pause(); });
+  },
+  _img(name) { const u = Assets.pose(name) || Assets.pose('idle'); if (!u) return null; const im = el('img', 'cr-im'); im.alt = ''; im.src = u; im.dataset.clip = name; return im; },
+  _size() {
+    const cv = this.cv, r = cv.getBoundingClientRect(), d = this.d, k = Math.min(1.5, devicePixelRatio || 1);
+    const w = Math.max(2, Math.min(d[2] - d[0], Math.round(r.width * k))), h = Math.max(2, Math.round(w * (d[3] - d[1]) / (d[2] - d[0])));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; this.key = ''; }
+  },
+  stop() {
+    cancelAnimationFrame(this.raf); this.raf = 0; this.cv = null; this.x = null; this.stage = null; this.cur = null;
+    for (const v of Object.values(this.vs)) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) { /* gone */ } v.remove(); }
+    this.vs = {};
+  },
+  _still(name) { const u = Assets.pose(name); if (!u) return null; let im = this.stills[name]; if (!im) { im = this.stills[name] = new Image(); im.src = u; } return im.complete && im.naturalWidth ? im : null; },
+  // sprites and packed: what is on the board Rabbit's canvas right now, and a key that changes when its picture does
+  _source() {
+    if ($('hank').classList.contains('pose-show')) { const im = this._still(Hank.name); if (im) return { img: im, W: 1168, H: 960, key: 'still:' + Hank.name }; }
+    const c = Hank.cv; return c && Hank.live ? { img: c, W: c.width, H: c.height, key: 'p' + (Hank.paints || 0) } : null;
+  },
+  _paint() {
+    if (!this.cv || !this.cv.isConnected) { this.stop(); return; }
+    const s = this._source(); if (!s || s.key === this.key) return; this.key = s.key;
+    const d = this.d, fx = s.W / 1168, fy = s.H / 960, cv = this.cv;
+    this.x.clearRect(0, 0, cv.width, cv.height);
+    this.x.drawImage(s.img, d[0] * fx, d[1] * fy, (d[2] - d[0]) * fx, (d[3] - d[1]) * fy, 0, 0, cv.width, cv.height);
+  },
+};
+addEventListener('resize', () => { if (CardRabbit.cv) CardRabbit._size(); });
+
+// ---- Behind the cards: a painted scene (art pass 2, review round 3: "one template for every event screen", the code gears and the
+// board showing through). Each full-screen card stands in its own painted Moonlit Storybook scene that covers the whole screen and hides
+// the board: the bonus intro (one per bonus), a scene per win tier that climbs with the count (calm clearing, strange clearing, the tea
+// party, the tea party blowing apart), the max win (the giant cracked watch) and the bonus total. No text in the art; the middle band is
+// left calm for the title and the number.
+//   assets/scenes/<name>.webp     1920 x 1080, landscape screens
+//   assets/scenes/<name>-p.webp   a portrait cut of the same painting at full resolution, for screens taller than wide
+// Not part of the first load, and never fetched by the late loader either: after the late assets the scenes for this screen shape come in
+// one at a time, and a card that needs one first asks for it straight away. A scene that is not in yet: the card shows over the dimmed
+// board as before and the scene fades in when it arrives.
+// Motion: a slow drift (scale and pan) per scene, a light sweep, a few gold sparks rising, the board's own fairy motes above it; scenes
+// cross-fade into each other (tier climbs, tier card to end card) and out to the board.
+const SCENE_LV = ['curious', 'curiouser', 'hatter', 'offclock', 'max'];
+const SCENE_ORDER = ['curious', 'curiouser', 'end', 'intro-1', 'intro-2', 'intro-3', 'hatter', 'offclock', 'max'];   // most likely first
+const Scenes = {
+  ready: {}, wait: {}, host: null, name: null,
+  portrait: () => innerWidth < innerHeight * .9,
+  addr(n, por = this.portrait()) { const f = `assets/scenes/${n}${por ? '-p' : ''}.webp`, e = MANIFEST.find(x => x.p === f); return e ? `${f}?v=${e.v}` : ''; },
+  load(n, por) {
+    const u = this.addr(n, por); if (!u) return Promise.resolve(null); if (this.wait[u]) return this.wait[u];
+    const im = new Image(); im.decoding = 'async';
+    // loaded is what counts; decode() is only a head start (Chrome can reject it on a busy page for a picture that loaded fine)
+    const p = new Promise((ok, no) => { im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(ok); im.onerror = no; });
+    im.src = u;
+    return (this.wait[u] = p.then(() => { this.ready[u] = im; return im; }).catch(() => { delete this.wait[u]; trace('sceneMissing', n); return null; }));
+  },
+  async prefetch() { for (const n of SCENE_ORDER) await this.load(n); trace('scenes', { portrait: this.portrait() }); },
+  html() { return '<div class="mo-scene" aria-hidden="true"><b class="sc-gold"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div>'; },
+  mount(o, n) { this.host = o.querySelector('.mo-scene'); this.name = null; this.show(n); },
+  // the scene for this card (or the tier it has climbed to); the new one fades in over the old one
+  show(n) {
+    const host = this.host; if (!host || !n || n === this.name) return; this.name = n;
+    const u = this.addr(n); if (!u) return;
+    const put = () => {
+      if (this.host !== host || this.name !== n || !host.isConnected) return;
+      const i = el('i', 'sc sc-' + n); i.style.backgroundImage = `url("${u}")`; host.insertBefore(i, host.querySelector('.sc-gold'));
+      requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on')));
+      Promise.resolve(this.wait[u]).then(() => setTimeout(() => { if (!i.isConnected) return; for (const o of host.querySelectorAll('.sc')) { if (o === i) break; o.remove(); } }, 900));   // the older ones under it go once it has painted (never a newer one: a fast climb stacks them)
+      document.documentElement.classList.add('scened'); trace('scene', { n });
+    };
+    // the first scene on a card waits until it is in (until then the card shows over the dimmed board); a climb to the next tier's
+    // scene goes up at once, so the scene never trails the title: the old one stays under it until the new picture paints
+    if (this.ready[u] || host.querySelector('.sc')) { this.load(n); put(); } else this.load(n).then(im => { if (im) put(); });
+  },
+  // the card is closing: its scene is lifted out and fades away over whatever comes next (the board, or the next card's scene)
+  off() {
+    const h = this.host; this.host = null; this.name = null;
+    const on = document.documentElement.classList.contains('scened'); document.documentElement.classList.remove('scened');
+    if (!h || !on || !h.querySelector('.sc')) return;
+    const out = el('div', 'sc-out'); out.setAttribute('aria-hidden', 'true'); out.appendChild(h); document.body.appendChild(out);
+    const a = out.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 420 / Math.max(rate(), .5), easing: 'ease-in', fill: 'forwards' });
+    a.finished.catch(() => {}).then(() => out.remove()); setTimeout(() => out.remove(), 1500);
+  },
+};
+
+// ---- The bonus peak: one free spin that pays 20x the bet or more gets a short tier banner over the board (about 1.5 s, a tap
+// skips it), not the full card.
+const PEAK_X = 20;
+async function peakBanner(spin) {
+  let lv = 0; WIN_TIERS.forEach(([min], i) => { if (spin.pay >= min) lv = i; });
+  const name = WIN_TIERS[lv][1], to = Math.round(spin.pay * Show.bet), money = fmtMoney(to);
+  trace('peak', { pay: spin.pay, name });
+  const fr = $('boardFrame').getBoundingClientRect(), b = el('div', 'peak lv' + lv, `<div class="pk-gear"></div><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div>`);
+  b.style.left = fr.left + fr.width / 2 + 'px'; b.style.top = fr.top + fr.height / 2 + 'px'; b.style.fontSize = Math.min(fr.width * .11, fr.height * .16) + 'px';
+  document.body.appendChild(b);
+  const num = b.querySelector('.pk-num'); Numerals.set(num, fmtMoney(0));
+  let skip = false, done; const skipped = new Promise(r => { done = r; });
+  const prev = tapResolve; tapResolve = () => { skip = true; done(); }; b.addEventListener('click', () => { skip = true; done(); });
+  b.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.12)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 260 / Math.max(rate(), .5), easing: 'ease-out', fill: 'forwards' });
+  Hank.play('bigwin'); Sfx.fanfare(Math.min(lv, 1));
+  FX.burst(fr.left + fr.width / 2, fr.top + fr.height / 2, 'spark', 22);
+  const D = 900 / rate();
+  await Promise.race([skipped, new Promise(res => { const t0 = performance.now(); let nt = t0;
+    const step = () => { if (skip || !num.isConnected) return res(); const now = performance.now(), k = Math.min(1, (now - t0) / D);
+      Numerals.set(num, k < 1 ? (typeof stakeMoney === 'function' ? stakeMoney(Math.round(to * k * (2 - k)), true) : fmtMoney(Math.round(to * k * (2 - k))))   /* the Stake format is exact; its rounded form while counting, as the other count-ups */ : money);
+      if (now >= nt && k < 1) { nt = now + 80; Sfx.tick(); }
+      if (k < 1) requestAnimationFrame(step); else res(); }; step(); })]);
+  Numerals.set(num, money); b.classList.add('landed'); Sfx.countHit(lv);
+  trace('peakLanded', { text: num.textContent, skipped: skip });
+  if (!skip) await Promise.race([skipped, wait(380)]);
+  tapResolve = prev;
+  await b.animate([{ opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.85)' }], { duration: 180 / Math.max(rate(), .5), fill: 'forwards' }).finished.catch(() => {});
+  b.remove();
+}
+
+// ---- Base dud throw: every watch thrown this spin lands off every winning line, so the throw pays nothing. It plays fast.
+function isDudThrow(spin) {
+  const t = spin.toss; if (!t || !t.steps.length || t.steps.some(s => s.bounce)) return false;
+  const hit = new Set(); for (const w of spin.lines || []) for (const [r, h] of w.cells) hit.add(r + ':' + h);
+  return t.steps.every(s => !hit.has(s.reel + ':' + s.row));
+}
+
+// ---- The way into a bonus when the painted hole is in: zoom and turn down the rabbit hole (about 0.9 s), the scene swaps in the
+// dark at the bottom, then the forest opens out from the middle. Without the art, the clock wipe in 72-stampede.js runs.
+async function holeWipe(tier, swap, img) {
+  const k = Time.sup ? 2 : Time.turbo ? 1.5 : 1, D = 950 / k / TEST_SPEED;
+  const host = el('div', 'lv' + tier + ' hole'); host.id = 'stampede'; const cv = el('canvas', 'stm-wipe'); host.appendChild(cv); document.body.appendChild(host);
+  const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  const cx = W / 2, cy = H / 2, diag = Math.hypot(W, H);
+  const io = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2, ein = u => u * u * u;
+  let swapped = false, ticks = 0; Sfx.whoosh();
+  await new Promise(done => {
+    const t0 = performance.now();
+    const frame = now => {
+      const q = Math.min(1, (now - t0) / D);
+      x.clearRect(0, 0, W, H);
+      if (q < .55) {
+        const u = q / .55, rIris = diag * .55 * io(Math.min(1, u / .7)), side = diag * (1.1 + 5 * ein(u)), ang = u * Math.PI * 1.6;
+        x.save(); x.beginPath(); x.arc(cx, cy, Math.max(1, rIris), 0, Math.PI * 2); x.clip();
+        x.fillStyle = '#05080B'; x.fillRect(0, 0, W, H);
+        x.translate(cx, cy); x.rotate(ang); x.drawImage(img, -side / 2, -side / 2, side, side); x.restore();
+        if (rIris < diag * .5) { x.strokeStyle = '#0D1218'; x.lineWidth = Math.max(6, diag * .012); x.beginPath(); x.arc(cx, cy, rIris, 0, Math.PI * 2); x.stroke(); }
+        const dark = Math.max(0, (u - .7) / .3); if (dark > 0) { x.fillStyle = `rgba(5,8,11,${dark.toFixed(3)})`; x.fillRect(0, 0, W, H); }
+      } else {
+        const u = (q - .55) / .45, r = diag * .62 * io(u);
+        x.fillStyle = '#05080B'; x.fillRect(0, 0, W, H);
+        if (r > 1) { x.globalCompositeOperation = 'destination-out'; const g = x.createRadialGradient(cx, cy, r * .55, cx, cy, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+          x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = 'source-over'; }
+      }
+      const tn = Math.floor(q * 6); if (tn > ticks) { ticks = tn; Sfx.tick(); }
+      if (!swapped && q >= .55) { swapped = true; try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+      if (q < 1) requestAnimationFrame(frame); else done();
+    };
+    requestAnimationFrame(frame);
+  });
+  host.remove();
+}
+
+// ---- 80-ui.js
+// Menus, bet control, rules page, the control bar's panels.
+// Autoplay: counts the spins still to run. startRound asks it for the next one when a round ends.
+const Auto = {
+  left: 0,
+  start(n) { this.left = n - 1; UI.setBusy(busy); startRound(); },
+  stop() { if (!this.left) return; this.left = 0; UI.setBusy(busy); },
+  next() {
+    setTimeout(() => {
+      if (!this.left || busy) return;
+      if (UI.stakeOf(UI.armed || 'BASE') > UI.balance) { this.stop(); return; }
+      this.left--; startRound();
+    }, Time.turbo ? 150 : 350);
+  },
+};
+const UI = {
+  balance: 0, config: null, betI: 0, armed: null, rushing: false,
+  setBalance(b) { this.balance = b.amount; const e = $('balance'); fitText(e, fmtMoney(b.amount), 9); e.dataset.amount = b.amount; this.refresh(); },
+  bet() { return this.config.betLevels[this.betI]; },
+  costOf(mode) { return GAME.modes.find(m => m.name === mode).cost; },
+  stakeOf(mode) { return this.bet() * this.costOf(mode); },
+  setRushing(on) { this.rushing = on; this.refresh(); },
+  setBusy(b) { if (!b) this.rushing = false; const lock = b || Auto.left > 0; document.body.classList.toggle('busy', lock); if (typeof Board !== 'undefined' && Board.reels.length) Board.idleFx(!lock); ['betDown', 'betUp', 'btnBuy', 'btnAdd'].forEach(id => { $(id).disabled = lock; }); $('spin').classList.toggle('active', b); this.refresh(); },
+  refresh() {
+    if (!this.config || !GAME) return;
+    const mode = this.armed || 'BASE', def = GAME.modes.find(m => m.name === mode);
+    // a stay-on buy lights the bet box in its own colour and shows what each spin costs while it is on (Oz 2026-11-18)
+    const bb = $('bet').closest('.betbox'); bb.dataset.mode = this.armed || ''; bb.querySelector('.lbl').textContent = this.armed ? 'Per Spin' : 'BET';
+    $('bet').textContent = fmtMoney(this.armed ? this.stakeOf(mode) : this.bet());
+    const running = Auto.left > 0, word = this.rushing ? 'Skip' : running ? 'Stop' : 'Spin';   // always Spin, a stay-on buy shows its name on the Drive-Thru sign and its price under Spin (Oz 2026-11-18)
+    $('spinT').textContent = word;
+    $('spinS').textContent = this.rushing ? '' : running ? String(Auto.left) : fmtMoney(this.stakeOf(mode));
+    $('spin').classList.toggle('plain', word === 'Spin');
+    $('spin').setAttribute('aria-label', this.rushing ? 'Skip this spin' : running ? 'Stop autoplay' : 'Spin');
+    const ab = $('btnAuto'); ab.classList.toggle('on', running); ab.classList.toggle('count', running); ab.setAttribute('aria-pressed', running); $('autoN').textContent = running ? Auto.left : ''; ab.disabled = busy && !running;
+    $('btnBuy').classList.toggle('armed', !!this.armed);
+    $('btnBuy').querySelector('span').textContent = this.armed ? def.label : 'Bonus Buy';   // the sign names the buy that is on; no running bill (Oz 2026-11-18)
+    $('btnTurbo').classList.toggle('on', Time._turbo); $('btnTurbo').classList.toggle('sup', Time._sup); $('btnTurbo').setAttribute('aria-pressed', Time._turbo); $('btnTurbo').setAttribute('aria-label', Time.sup ? 'Super Turbo' : 'Turbo');
+    if ($('modalBuy').classList.contains('on')) this.renderCards();
+  },
+  stepBet(d) { const n = this.betI + d; if (n < 0 || n >= this.config.betLevels.length) return; this.betI = n; store.set(BET_KEY, this.bet()); this.refresh(); },   // silent: a bet change needs no sound (Oz 2026-11-18)
+  open(id) { $(id).classList.add('on'); },
+  closeAll() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('on')); $('confirm').innerHTML = ''; },
+
+  // a mode's title plaque: the bonus it leads to (Drink Me holes and Down The Rabbit Hole on the hole plaque, Running Late and Mad Tea Party
+  // on the tea party one, Now Or Never on Off With Their Heads), the name printed on its slate centre. Until the art is in, a CSS stone plaque.
+  plaque(mode, label, cls = '') {
+    const n = { SALT: 1, ORDER: 2, LUNCH: 1, DINNER: 2, BON: 3 }[mode] || 1, src = Assets.art('title-' + n);
+    return `<span class="cplq pl${n}${src ? '' : ' standin'}">${src ? `<img src="${src}" alt="">` : ''}<span class="ct${cls}">${Letters.html(label)}</span></span>`;
+  },
+  renderCards() {
+    const art = { SALT: 'hole', ORDER: 'watch', LUNCH: 'hole', DINNER: 'hat', BON: 'watch-red' };
+    const r1 = GAME.rush[0], r2 = GAME.rush[1];
+    // the odds below are measured from the Time's Up v1 lookup tables (math/stake/out-v1, report.json)
+    const copy = {
+      SALT: 'Stays on until you switch it off. Rabbit Holes land more often: a bonus about 1 in 35 spins (Spin: 1 in 166).',
+      ORDER: 'Stays on until you switch it off. Every spin the Rabbit throws 7 to 9 watches. They can still miss the lines.',
+      LUNCH: `Straight into ${+r1.spins} free spins of ${BONUS[1].name}. It opens with one watch on the board.`,
+      DINNER: `Straight into ${+r2.spins} free spins of ${BONUS[2].name}. It opens with two watches, one of them on a long timer.`,
+      BON: `Stays on until you switch it off. Every spin: 85% two Rabbit Holes and nothing, 15% five Rabbit Holes and ${BONUS[3].name}, 1 in 2,500 a straight max win spin, and in all 1 in 1,546 buys hit the max win. One real spin decides.`,
+    };
+    this._copy = copy; this._art = art;
+    // the bet can be changed right here on the menu board (Oz 2026-11-23), not only inside a mode's confirm: every price follows
+    if (!$('dtBet')) { $('buyNote').innerHTML = '<span>Prices at your</span><span class="betrow dtbet"><button class="rnd" id="dtDown" aria-label="Lower bet">-</button><b id="dtBet"></b><button class="rnd" id="dtUp" aria-label="Raise bet">+</button></span><span>bet</span>';
+      $('dtDown').onclick = () => { this.stepBet(-1); this.renderCards(); }; $('dtUp').onclick = () => { this.stepBet(1); this.renderCards(); }; }
+    $('dtBet').textContent = fmtMoney(this.bet()); $('dtDown').disabled = this.betI <= 0; $('dtUp').disabled = this.betI >= this.config.betLevels.length - 1;
+    // the drive-thru menu board (Oz 2026-11-13): three sections like a real fast-food sign, one row per buy with its picture, a one-line pitch and a big price.
+    // Sides and the Secret Menu stay on spin after spin (a switch); Combos go straight into a Rush and sit last (Oz 2026-11-18). The full copy shows in the confirm popup and on hover.
+    const pitch = { SALT: 'More Rabbit Holes. A bonus about 1 in 35', ORDER: '7 to 9 watches every spin', LUNCH: `${+r1.spins} free spins, opens with 1 watch`, DINNER: `${+r2.spins} free spins, opens with 2 watches`,
+      BON: '85% nothing, 15% Off With Their Heads, max win 1 in 1,546' };   // the max-win odds on the card too (Engine WARN, Gate 5): every book at 33,333x in the out-v1 table, 0.0647%
+    const SECTIONS = [['sides', 'Every Spin', 'Stays on until you switch it off', ['SALT', 'ORDER', 'BON']], ['combos', 'Bonus Buys', 'Straight into the free spins', ['LUNCH', 'DINNER']]];
+    // Gate 5 (Carved Slab): each buy is a stone plate wearing its bonus's title plaque (Stage 5 art) with the name printed on it, the pitch, the price and a gold Buy slab
+    const row = m => { const def = GAME.modes.find(x => x.name === m); if (!def) return ''; const stake = this.stakeOf(m), broke = stake > this.balance, on = this.armed === m;
+      const act = on ? 'Switch Off' : ARMABLE.has(m) ? 'Switch On' : 'Buy';
+      return `<button class="card${on ? ' armed' : ''}${m === 'BON' ? ' hot' : ''}" data-mode="${m}"${broke && !on ? ' data-broke="1"' : ''} title="${esc(copy[m])}">
+        ${this.plaque(m, def.label)}<span class="cm"><span class="cd">${esc(pitch[m])}</span>
+        ${on ? '<span class="cf">On every spin. Tap to switch off</span>' : broke ? '<span class="cf broke">Not enough balance</span>' : ''}</span>
+        <span class="cp"><span class="cs">${fmtMoney(stake)}</span><b>${fmtPrice(def.cost)}</b><span class="cbuy${on ? ' on' : ''}" aria-hidden="true">${act}</span></span>
+      </button>`; };
+    $('cards').innerHTML = SECTIONS.map(([k, name, sub, ms]) => `<section class="dts dts-${k}"><h3><span>${name}</span><small>${sub}</small></h3>${ms.filter(m => BUY_ORDER.includes(m)).map(row).join('')}</section>`).join('');
+    document.querySelectorAll('.card').forEach(c => { c.onclick = () => this.pickCard(c.dataset.mode, c.dataset.broke); });
+  },
+  pickCard(mode, broke) {
+    if (broke) { Sfx.broke(); this.closeAll(); this.showDeposit(); return; }
+    // Salt and Crispy switch on with one tap; Order Up, Mystery Bag and Bag Or Nothing confirm first, then stay on too. Tapping an armed card switches it off.
+    if (ARMABLE.has(mode) && (!ARM_CONFIRM.has(mode) || this.armed === mode)) { this.armed = this.armed === mode ? null : mode; this.streak = 0; if (this.armed) Sfx.buyConfirm(); else Sfx.buyCancel(); this.closeAll(); this.refresh(); return; }
+    Sfx.click();
+    document.querySelectorAll('.card').forEach(x => x.classList.toggle('picked', x.dataset.mode === mode));   // the card the confirm popup is about
+    // a popup over the menu, like Mango Surf's: the buy, what it does, a bet changer and the price, one big button
+    const def = GAME.modes.find(x => x.name === mode), c = $('confirm');
+    c.innerHTML = `<div class="cfwin cf-${mode.toLowerCase()}" role="dialog" aria-modal="true" aria-label="Confirm ${esc(def.label)}">
+      ${this.plaque(mode, def.label, ' cft')}<div class="cfd">${esc(this._copy[mode])}</div>
+      <div class="cfrow"><span class="k">Bet</span><span class="betrow"><button class="rnd" id="cfDown" aria-label="Lower bet">-</button><b id="cfBet"></b><button class="rnd" id="cfUp" aria-label="Raise bet">+</button></span></div>
+      <div class="cfrow"><span class="k">Price</span><b class="cfp" id="cfPrice"></b></div>
+      <button class="chunk go" id="confYes">Buy</button><button class="chunk" id="confNo">Never Mind</button></div>`;
+    const paint = () => { const stake = this.stakeOf(mode), broke = stake > this.balance; $('cfBet').textContent = fmtMoney(this.bet()); $('cfPrice').textContent = fmtMoney(stake);
+      $('cfDown').disabled = this.betI <= 0; $('cfUp').disabled = this.betI >= this.config.betLevels.length - 1; $('confYes').disabled = broke; $('confYes').textContent = broke ? 'Not enough balance' : ARMABLE.has(mode) ? 'Switch On' : 'Buy'; };
+    paint();
+    $('cfDown').onclick = () => { this.stepBet(-1); this.renderCards(); paint(); };
+    $('cfUp').onclick = () => { this.stepBet(1); this.renderCards(); paint(); };
+    const close = () => { Sfx.buyCancel(); c.innerHTML = ''; document.querySelectorAll('.card.picked').forEach(x => x.classList.remove('picked')); };
+    $('confNo').onclick = close; c.onclick = e => { if (e.target === c) close(); };
+    // a stay-on buy only switches on here: nothing is charged and nothing spins until the player presses Spin (Oz 2026-11-18)
+    $('confYes').onclick = () => { if (this.stakeOf(mode) > this.balance) return; Sfx.buyConfirm(); if (ARMABLE.has(mode)) { this.armed = mode; this.streak = 0; this.closeAll(); this.refresh(); trace('armed', { mode }); return; } this.closeAll(); this.refresh(); startRound(mode); };
+  },
+  showDeposit() {
+    const suggest = this.balance <= 0 ? 1000 * API : null;   // an empty wallet gets a pointer to the amount that plays best
+    $('deposits').innerHTML = this.config.deposits.map(a => `<button class="chunk go dep${+a === suggest ? ' sug' : ''}" data-a="${+a}">${fmtMoney(+a)}${+a === suggest ? '<small>Suggested</small>' : ''}</button>`).join('');
+    this.bindDeposits('#deposits .dep');
+    this.showAddBalance();
+    this.open('modalAdd');
+  },
+  showAddBalance() { $('addBal').textContent = 'Balance: ' + fmtMoney(this.balance); },
+  bindDeposits(sel) {
+    // Every tap is taken at once (a press flash, never a locked button) and queued; the queue sends one deposit at a time across
+    // both panels, so a late reply can never put an old balance on screen. Oz: a slow reply used to freeze the box for seconds.
+    document.querySelectorAll(sel).forEach(b => { b.onclick = () => {
+      Sfx.click(); b.classList.remove('tapped'); void b.offsetWidth; b.classList.add('tapped');
+      (this.depQ = this.depQ || []).push(+b.dataset.a);
+      if (!this.depBusy) this.drainDeposits();
+    }; });
+  },
+  async drainDeposits() {
+    this.depBusy = true;
+    while (this.depQ && this.depQ.length) {
+      const a = this.depQ.shift();
+      try { const r = await Server.deposit(a); this.setBalance(r.balance); Sfx.deposit(); this.showAddBalance(); trace('deposit', a); document.querySelectorAll('#deposits .dep.sug').forEach(x => { x.classList.remove('sug'); const s = x.querySelector('small'); if (s) s.remove(); }); }   // the panel stays open so money can be added again and again
+      catch (e) { Sfx.broke(); toast(errText(e)); this.depQ.length = 0; }   // a refusal (limit reached, network) drops the taps still waiting
+    }
+    this.depBusy = false;
+  },
+  noteRound(modeDef, round) { this.last = `${modeDef.label}: ${fmtMoney(round.amount * modeDef.cost)} in, ${fmtMoney(round.payout)} back.`; },
+  openMenu() {
+    if (this.config) {
+      const locked = document.body.classList.contains('busy');
+      $('menuDeps').innerHTML = this.config.deposits.map(a => `<button class="chunk mdep" data-a="${+a}"${locked ? ' disabled' : ''}>+${fmtMoney(+a)}</button>`).join('');
+      this.bindDeposits('#menuDeps .mdep');
+    }
+    $('menuSid').textContent = 'Session ' + Server.sid;
+    $('menuLast').textContent = this.last || 'Pick a bet and spin.';
+    this.open('modalMenu');
+  },
+  syncSettings() {
+    if (!$('setAll')) {   // the Sound switch on top: off silences effects and music together
+      const row = el('div', 'st-row st-all', '<span class="st-l ic-sfx">Sound</span><button id="setAll" class="st-tog" aria-label="Sound" aria-pressed="false"><span id="setAllW">OFF</span></button>');
+      $('setSfx').closest('.st-row').before(row);
+      $('setAll').onclick = () => { Sfx.init(); Sfx.setSound(!Sfx.soundOn); UI.syncSettings(); Sfx.click(); };
+    }
+    const all = Sfx.soundOn, at = $('setAll'); at.classList.toggle('on', all); at.setAttribute('aria-pressed', all); $('setAllW').textContent = all ? 'ON' : 'OFF';
+    $('modalSet').classList.toggle('sound-off', !all);
+    const on = !Sfx.muted, t = $('setSfx');
+    t.classList.toggle('on', on); t.setAttribute('aria-pressed', on); $('setSfxW').textContent = on ? 'ON' : 'OFF';
+    $('setVol').value = Math.round(Sfx.vol * 100);
+    if (!$('setMus')) {   // the Music switch sits right under Sound effects; made here so the page markup stays as it is
+      const row = el('div', 'st-row st-mus', '<span class="st-l ic-music">Music</span><button id="setMus" class="st-tog" aria-label="Music" aria-pressed="false"><span id="setMusW">OFF</span></button><input id="setMusVol" class="st-vol" type="range" min="0" max="100" aria-label="Music volume">');
+      $('setSfx').closest('.st-row').after(row);
+      $('setMus').onclick = () => { Sfx.init(); Sfx.setMusic(!Sfx.musicOn); UI.syncSettings(); Sfx.click(); };
+      $('setMusVol').oninput = e => { Sfx.init(); Sfx.setMusicVolume(+e.target.value); };
+    }
+    const mu = Sfx.musicOn, mt = $('setMus'); $('setMusVol').value = Math.round(Sfx.musicVol * 100);
+    mt.classList.toggle('on', mu); mt.setAttribute('aria-pressed', mu); $('setMusW').textContent = mu ? 'ON' : 'OFF';
+    document.querySelectorAll('.st-seg button').forEach(b => b.classList.toggle('on', +b.dataset.turbo === speedLevel()));
+  },
+  async openHistory() {
+    const box = $('hist'); box.innerHTML = '<p>Loading...</p>'; this.closeAll(); this.open('modalHist');
+    let d; try { d = await Server.history(); } catch (e) { box.innerHTML = `<p>${esc(errText(e))}</p>`; return; }
+    const t = d.totals || {}, rows = d.history || [], usd = v => { const n = +v || 0; return (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const rtp = t.wagered ? (t.won / t.wagered * 100).toFixed(2) + '%' : '-', count = v => (+v || 0).toLocaleString('en-US');
+    const label = r => { if (r.type === 'deposit') return 'Loaded money'; const m = GAME.modes.find(x => x.name === r.mode); return esc(m ? m.label : r.mode); };
+    const when = v => { const x = new Date(typeof v === 'number' && v < 1e11 ? v * 1000 : v); return isNaN(x) ? '' : x.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); };
+    const kv = [['Loaded', usd(t.deposited)], ['Wagered', usd(t.wagered)], ['Won', usd(t.won)], ['Net', usd(t.net)], ['Your RTP', rtp], ['Rounds', count(t.rounds)], ['Best win', count(t.best) + 'x']];
+    box.innerHTML = `<p>Every round is decided on the game server and logged under this browser's session. Your own RTP swings a lot over a few hundred spins.</p>
+      <table><tbody>${kv.map(([k, v]) => `<tr><td>${k}</td><td></td><td>${v}</td></tr>`).join('')}</tbody></table>
+      <h3>Latest ${rows.length}</h3>
+      ${rows.length ? `<div class="tw"><table><thead><tr><th>When</th><th>What</th><th>Price</th><th>Win</th><th>x bet</th><th>Balance</th></tr></thead><tbody>${rows.map(r => { const dep = r.type === 'deposit'; return `<tr><td>${esc(when(r.t))}</td><td>${label(r)}</td><td>${dep ? '+' + usd(r.amount) : usd(r.cost)}</td><td>${dep ? '' : usd(r.win)}</td><td>${dep ? '' : count(r.mult) + 'x'}</td><td>${usd(r.bal)}</td></tr>`; }).join('')}</tbody></table></div>` : '<p>No rounds yet.</p>'}`;
+  },
+
+  renderRules() {
+    const G = GAME, cal = TU_RULES;
+    const sym = (id, n) => `<img src="${n}" alt="" loading="lazy">`;
+    const payRows = G.pays.map((p, i) => `<tr><td class="s">${sym(i, Assets.sym(i))}<span>${esc(SYMBOL_NAME[i] || G.symbols[i].name)}</span></td><td>${fmtPlain(p[0])}x</td><td>${fmtPlain(p[1])}x</td><td>${fmtPlain(p[2])}x</td></tr>`).join('');
+    const tierWord = { S: 'Small', M: 'Medium', L: 'Large' };
+    const tierRows = Object.entries(cal.values).map(([t, vals]) => `<tr><td class="s"><span>${tierWord[t]}</span></td><td class="vals">${vals.map(v => `<i class="mt t${esc(t)}">${+v === 1 ? 'Plain' : 'x' + (+v)}</i>`).join('')}</td></tr>`).join('');
+    const timerRows = [1, 2, 3].map(k => { const T = cal.timers[k], r = G.rush[k - 1]; return `<tr><td class="s"><span>${esc(BONUS[k].name)}</span></td><td>${BONUS[k].holes}</td><td>${+r.spins}</td><td>${T.S}</td><td>${T.M}</td><td>${T.L}</td><td>${esc(cal.openers[k])}</td></tr>`; }).join('');
+    const modeRows = G.modes.map(m => `<tr><td class="s"><span>${esc(m.label)}</span></td><td>${fmtPrice(m.cost)}</td><td>${m.rtp == null ? 'not listed' : (m.rtp * 100).toFixed(2) + '%'}</td><td>${fmtPlain(m.maxWin)}x</td></tr>`).join('');
+    const lineMaps = G.lines.map((l, i) => `<div class="lm"><b>${i + 1}</b><div class="lg">${Array.from({ length: G.reels * G.rows }, (_, n) => { const r = n % G.reels, h = (n / G.reels) | 0; return `<u${l[r] === h ? ' class="x"' : ''}></u>`; }).join('')}</div></div>`).join('');
+    $('rules').innerHTML = `
+      <h3>The short version</h3>
+      <p>Line up 3 or more of the same symbol from the left reel on any of the ${G.lines.length} lines. All wins below are multiples of your bet. Biggest possible win: <b>${fmtPlain(G.maxWin)}x</b>, and the round stops the moment it hits.</p>
+      <h3>Pay table</h3>
+      <div class="tw"><table><thead><tr><th>Symbol</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${payRows}
+      <tr><td class="s"><img src="${Assets.sym(9)}" alt=""><span>5 Stopwatches on a line</span></td><td></td><td></td><td>${fmtPlain(G.wild5)}x</td></tr></tbody></table></div>
+      <h3>The Rabbit's Stopwatches</h3>
+      <p>The White Rabbit throws watches at the board on about 1 spin in 3, one or two at a time. A Stopwatch is wild: it stands in for any symbol except the Rabbit Hole. Each watch shows its multiplier when it lands; a plain watch has none and counts as 1. A line win is multiplied by the <b>sum of the watches inside that win</b>: the cells from the left reel up to the last one that matches. A watch after the line has stopped matching does not count, and a win with no watch is multiplied by 1. In the base game a watch pays on the spin it lands and is then gone.</p>
+      <p>Watches at the start of a line count as the symbol they lead into. 3 or 4 watches that start a line and run into a Rabbit Hole count as Hatter's Hats, and 5 watches give the 5 Stopwatches win. A Rabbit Hole ends a line. Each line gives one win, and the wins of all lines add up.</p>
+      <div class="tw"><table><thead><tr><th>Watch</th><th>What it can show</th></tr></thead><tbody>${tierRows}</tbody></table></div>
+      <p><b>Watch Split:</b> if a watch lands on a cell that already holds a watch, it splits in two and both land again, until every watch has its own cell.</p>
+      <h3>Rabbit Holes and the bonuses</h3>
+      <p>Land 3, 4 or 5 Rabbit Holes in one spin, at most one per reel, and the free spins start. No Rabbit Holes land during the free spins, so a bonus is never retriggered: its number of spins is fixed when it starts.</p>
+      <p><b>Every watch keeps time.</b> In a bonus each watch keeps <b>one multiplier for its whole life</b> (it never changes) and a <b>timer</b>: the lit segments round its rim are the spins it still pays, counting this one. Each free spin new watches may land, then every line pays with every watch on the board, then every timer drops by one. A watch on its last spin glows red, and when its time is up it vanishes. It pays nothing on the way out.</p>
+      <div class="tw"><table><thead><tr><th>Bonus</th><th>Rabbit Holes</th><th>Free spins</th><th>Timer Small</th><th>Timer Medium</th><th>Timer Large</th><th>Opens with</th></tr></thead><tbody>${timerRows}</tbody></table></div>
+      <h3>Time's Up</h3>
+      <p>Very rarely, on a Spin or Drink Me spin (about 1 in 7,900,000), the whole board turns to Hatter's Hats, the Rabbit throws every Large watch he has and the round is the max win. Now Or Never's max win spin is this same moment.</p>
+      <h3>Bet modes</h3>
+      <p>Prices are multiples of your bet. Drink Me, Running Late and Now Or Never stay on, and charge their price on every spin, until you switch them off. Every Now Or Never spin is one real spin: its Rabbit Holes land in order from reel 1, and a spin without the bonus stops at 2 Rabbit Holes, on reels 1 and 2, and pays nothing.</p>
+      <div class="tw"><table><thead><tr><th>Mode</th><th>Price</th><th>RTP</th><th>Max win</th></tr></thead><tbody>${modeRows}</tbody></table></div>
+      <p class="small">RTP is the long-run share of bets the game returns, as stated by the server. Any single session can be far above or below it.</p>
+      <h3>Win names</h3>
+      <div class="tw"><table><tbody>${WIN_TIERS.map(([m, n]) => `<tr><td class="s"><span>${n}</span></td><td>${fmtPlain(m)}x or more</td></tr>`).join('')}<tr><td class="s"><span>${esc(MAX_TIER_NAME)}</span></td><td>${fmtPlain(G.maxWin)}x, the max win</td></tr></tbody></table></div>
+      <h3>The ${G.lines.length} lines</h3>
+      <div class="lines">${lineMaps}</div>
+      <h3>Good to know</h3>
+      <p>Press Spin while a round is playing to speed it up. If you reload in the middle of a round, it picks up where it left off. Every result comes from the game server: this page only shows it.</p>
+      <div class="credits"><div>A Hooligans Studios game.<br>Math version ${esc(G.mathVersion)}. Display type is TimesUp, a modified version of Erica One (renamed under its Reserved Font Name), and text type is Montserrat, both under the SIL Open Font License (see assets/fonts).</div></div>`;
+  },
+};
+
+$('betDown').onclick = () => UI.stepBet(-1);
+$('betUp').onclick = () => UI.stepBet(1);
+$('btnBuy').onclick = () => { if (document.body.classList.contains('busy')) return; Sfx.click(); UI.renderCards(); UI.open('modalBuy'); };
+// the sound stone on the bar: every sound on or off (the same switch as Sound in the settings)
+$('btnSound').onclick = () => { Sfx.init(); Sfx.setSound(!Sfx.soundOn); UI.syncSettings(); Sfx.click(); $('btnSound').classList.toggle('off', !Sfx.soundOn); $('btnSound').setAttribute('aria-pressed', String(!Sfx.soundOn)); };
+$('btnAutoSet').onclick = () => { UI.closeAll(); $('btnAuto').onclick(); };
+$('btnAdd').onclick = () => { Sfx.click(); UI.showDeposit(); };
+$('btnRules').onclick = () => { Sfx.click(); UI.renderRules(); UI.open('modalRules'); };
+// spin speed: 0 normal, 1 turbo (reels stop one by one, quicker), 2 super turbo (all reels land at once). The bolt button steps through them.
+const speedLevel = () => (Time._sup ? 2 : Time._turbo ? 1 : 0);   // the player's own setting, not the temporary speed of a held Spin
+function setSpeed(n) { Time.turbo = n > 0; Time.sup = n === 2; store.set(TURBO_KEY, String(n)); }
+$('btnTurbo').onclick = () => { Sfx.click(); setSpeed((speedLevel() + 1) % 3); UI.syncSettings(); UI.refresh(); };
+$('btnMenu').onclick = () => { Sfx.init(); Sfx.click(); UI.openMenu(); };
+$('btnHistory').onclick = () => { Sfx.click(); UI.openHistory(); };
+$('btnSettings').onclick = () => { Sfx.init(); Sfx.click(); UI.syncSettings(); UI.open('modalSet'); };
+$('setSfx').onclick = () => { Sfx.init(); Sfx.setMuted(!Sfx.muted); UI.syncSettings(); Sfx.click(); };
+$('setVol').oninput = e => { Sfx.init(); Sfx.setVolume(+e.target.value); };
+$('setVol').onchange = () => Sfx.click();
+document.querySelectorAll('.st-seg button').forEach(b => { b.onclick = () => { Sfx.click(); setSpeed(+b.dataset.turbo); UI.syncSettings(); UI.refresh(); }; });
+$('btnAuto').onclick = () => {
+  Sfx.init(); Sfx.click();
+  if (Auto.left > 0) { Auto.stop(); return; }
+  if (!UI.config || busy) return;
+  $('autoCost').textContent = fmtMoney(UI.stakeOf(UI.armed || 'BASE')); UI.open('modalAuto');
+};
+document.querySelectorAll('#autoPick button').forEach(b => { b.onclick = () => { Sfx.buyConfirm(); UI.closeAll(); Auto.start(+b.dataset.n); }; });
+document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => { Sfx.click(); UI.closeAll(); }; });
+document.querySelectorAll('.modal').forEach(m => { m.addEventListener('click', e => { if (e.target === m) UI.closeAll(); }); });
+$('boardOverlay').addEventListener('click', tapped);
+
+// ---- 85-preview.js
+// A real Bag Or Nothing max-win round, drawn by the game engine and stored here. Playing it asks the server for nothing and moves no money.
+const PREVIEW_MAX = {"betID":"PREVIEW","mode":"BON","active":false,"preview":true,"state":{"game":"fries5","mode":"BON","branch":"max","rush":null,"event":null,"total":33333,"capped":true,"spins":[{"kind":"max","grid":[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]],"bags":0,"toss":{"thrown":10,"steps":[{"reel":2,"row":1,"tier":"L","value":50},{"reel":1,"row":1,"tier":"L","value":100},{"reel":3,"row":2,"tier":"L","value":50},{"reel":1,"row":2,"tier":"L","value":75},{"reel":1,"row":2,"bounce":true},{"reel":2,"row":2,"tier":"L","value":75},{"reel":3,"row":1,"tier":"L","value":100},{"reel":4,"row":1,"tier":"L","value":25},{"reel":0,"row":2,"tier":"L","value":75},{"reel":1,"row":3,"tier":"L","value":25},{"reel":3,"row":2,"bounce":true},{"reel":2,"row":3,"tier":"L","value":75}]},"baskets":[{"reel":0,"row":2,"tier":"L","value":75},{"reel":1,"row":1,"tier":"L","value":100},{"reel":1,"row":2,"tier":"L","value":75},{"reel":1,"row":3,"tier":"L","value":25},{"reel":2,"row":1,"tier":"L","value":50},{"reel":2,"row":2,"tier":"L","value":75},{"reel":2,"row":3,"tier":"L","value":75},{"reel":3,"row":1,"tier":"L","value":100},{"reel":3,"row":2,"tier":"L","value":50},{"reel":4,"row":1,"tier":"L","value":25}],"lines":[{"line":0,"symbol":0,"count":5,"pay":1925,"base":7,"mult":275,"cells":[[0,1],[1,1],[2,1],[3,1],[4,1]]},{"line":1,"symbol":0,"count":5,"pay":1925,"base":7,"mult":275,"cells":[[0,2],[1,2],[2,2],[3,2],[4,2]]},{"line":2,"symbol":0,"count":5,"pay":7,"base":7,"mult":1,"cells":[[0,0],[1,0],[2,0],[3,0],[4,0]]},{"line":3,"symbol":0,"count":5,"pay":700,"base":7,"mult":100,"cells":[[0,3],[1,3],[2,3],[3,3],[4,3]]},{"line":4,"symbol":0,"count":5,"pay":1925,"base":7,"mult":275,"cells":[[0,0],[1,1],[2,2],[3,1],[4,0]]},{"line":5,"symbol":0,"count":5,"pay":1225,"base":7,"mult":175,"cells":[[0,3],[1,2],[2,1],[3,2],[4,3]]},{"line":6,"symbol":0,"count":5,"pay":175,"base":7,"mult":25,"cells":[[0,1],[1,0],[2,0],[3,0],[4,1]]},{"line":7,"symbol":0,"count":5,"pay":1225,"base":7,"mult":175,"cells":[[0,2],[1,3],[2,3],[3,3],[4,2]]},{"line":8,"symbol":0,"count":5,"pay":1575,"base":7,"mult":225,"cells":[[0,1],[1,2],[2,3],[3,2],[4,1]]},{"line":9,"symbol":0,"count":5,"pay":1925,"base":7,"mult":275,"cells":[[0,2],[1,1],[2,0],[3,1],[4,2]]},{"line":10,"symbol":0,"count":5,"pay":1750,"base":7,"mult":250,"cells":[[0,0],[1,1],[2,1],[3,1],[4,0]]},{"line":11,"symbol":0,"count":5,"pay":1400,"base":7,"mult":200,"cells":[[0,3],[1,2],[2,2],[3,2],[4,3]]},{"line":12,"symbol":0,"count":5,"pay":1575,"base":7,"mult":225,"cells":[[0,1],[1,1],[2,0],[3,1],[4,1]]},{"line":13,"symbol":0,"count":5,"pay":1925,"base":7,"mult":275,"cells":[[0,2],[1,2],[2,3],[3,2],[4,2]]},{"line":14,"symbol":0,"count":5,"pay":350,"base":7,"mult":50,"cells":[[0,0],[1,0],[2,1],[3,0],[4,0]]},{"line":15,"symbol":0,"count":5,"pay":700,"base":7,"mult":100,"cells":[[0,3],[1,3],[2,2],[3,3],[4,3]]},{"line":16,"symbol":0,"count":5,"pay":2100,"base":7,"mult":300,"cells":[[0,1],[1,1],[2,2],[3,1],[4,1]]},{"line":17,"symbol":0,"count":5,"pay":1750,"base":7,"mult":250,"cells":[[0,2],[1,2],[2,1],[3,2],[4,2]]},{"line":18,"symbol":0,"count":5,"pay":1400,"base":7,"mult":200,"cells":[[0,0],[1,1],[2,0],[3,1],[4,0]]},{"line":19,"symbol":0,"count":5,"pay":1400,"base":7,"mult":200,"cells":[[0,3],[1,2],[2,3],[3,2],[4,3]]},{"line":20,"symbol":0,"count":5,"pay":525,"base":7,"mult":75,"cells":[[0,1],[1,0],[2,1],[3,0],[4,1]]},{"line":21,"symbol":0,"count":5,"pay":1225,"base":7,"mult":175,"cells":[[0,2],[1,3],[2,2],[3,3],[4,2]]},{"line":22,"symbol":0,"count":5,"pay":1400,"base":7,"mult":200,"cells":[[0,1],[1,2],[2,1],[3,2],[4,1]]},{"line":23,"symbol":0,"count":5,"pay":2450,"base":7,"mult":350,"cells":[[0,2],[1,1],[2,2],[3,1],[4,2]]},{"line":24,"symbol":0,"count":5,"pay":1575,"base":7,"mult":225,"cells":[[0,1],[1,2],[2,2],[3,2],[4,1]]}],"rawPay":34132,"pay":33333,"total":33333,"i":0}]}};
+
+// ---- 86-diag.js
+// ?diag=1 prints what this device is actually doing, so a phone problem can be read off a screenshot. Reads only; shows no session or wallet data.
+if (Q.has('diag')) window.addEventListener('load', () => {
+  const box = document.createElement('pre');
+  box.style.cssText = 'position:fixed;left:0;top:0;right:0;max-height:52vh;overflow:hidden;margin:0;padding:6px;z-index:99999;background:#000c;color:#7f7;font:10px/1.25 monospace;white-space:pre-wrap;pointer-events:none';
+  document.body.appendChild(box);
+  const W = ['noPacked', 'noAlpha', 'packDirect', 'unpackError', 'stills', 'lateClipFailed'];
+  const vid = (n, v) => `${n}: rs${v.readyState} ${v.paused ? 'paused' : 'playing'} t${(+v.currentTime).toFixed(1)}${v.error ? ' ERR' + v.error.code : ''}${v._primed ? ' primed' : ''}${v._direct ? ' direct' : ''}`;
+  let lastP = 0, lastT = performance.now(), fps = 0;
+  const draw = () => {
+    const nowT = performance.now(), p = Hank.paints || 0; if (nowT - lastT >= 1000) { fps = Math.round((p - lastP) * 1000 / (nowT - lastT)); lastP = p; lastT = nowT; }
+    const urls = Object.keys(Assets.urls), packs = urls.filter(p => p.endsWith('.pack.mp4')).length, webms = urls.filter(p => p.endsWith('.webm')).length;
+    box.textContent = [
+      `reduceMotion ${RM}  apple ${APPLE_MOBILE}  safari ${SAFARI}`,
+      `sprites ${SPRITES} (${Math.round(Sprites.bytes / 1048576)} MB decoded)  packed ${PACKED}  stills ${STILLS}  hankLive ${Hank.live}  webgl ${Unpack.gl ? 'ok' : Unpack.dead ? 'DEAD' : 'none'}`,
+      `hank frames/sec ${fps}  loaded packs ${packs} webms ${webms}  hank now ${Hank.name}  animations ${document.getAnimations ? document.getAnimations().length : '?'}`,
+      `reel: ${Board.reels.slice(0, 2).map(r => r.anim ? r.anim.playState : 'none').join(' ')}`,
+      'warnings: ' + (TRACE.filter(e => W.includes(e.ev)).slice(-5).map(e => e.ev + ' ' + JSON.stringify(e.data || '')).join(' | ') || 'none'),
+      'HANK ' + Object.entries(Hank.vids).map(([k, v]) => vid(k, v)).join('\n     '),
+      'WIN  ' + Object.entries(Clips.vids).slice(0, 3).map(([k, v]) => vid(k.slice(0, 8), v)).join('\n     '),
+      UA.slice(0, 110),
+    ].join('\n');
+  };
+  setInterval(draw, 400); draw();
+});
+
+// ---- 88-intro.js
+// After the loading screen (the Hooligans Studios ident in index.html, TuLoader), the feature splash: three rules with the
+// game's own art, the max win, and one big Click Any Button To Continue. The splash is drawn once the assets and the server are both ready,
+// under the loading screen, and plays in as that fades; the tap that leaves it is the one that unlocks audio.
+const INTRO_KEY = 'timesup.nointro';
+const Intro = {
+  shown: false,
+  skipped: () => store.get(INTRO_KEY) === '1',
+  // the baskets in the picture show two real token values from the math, so the art never promises a number the game cannot pay
+  tokens() {
+    const vals = [].concat(...Object.values((GAME && GAME.tiers) || {})).map(Number).filter(v => v > 1).sort((a, b) => a - b);
+    const u = [...new Set(vals)];
+    return u.length >= 2 ? [u[0], u[1]] : [2, 3];
+  },
+  render() {
+    const G = GAME || {}, lines = (G.lines && G.lines.length) || 25;
+    const img = (src, cls) => src ? `<img class="${cls || ''}" src="${src}" alt="">` : '';
+    const rush = [1, 2, 3].map(k => ({ name: BONUS[k].name, bags: BONUS[k].holes }));
+    const bagsMin = Math.min(...rush.map(r => +r.bags)), bagWords = rush.map(r => +r.bags).join(', ').replace(/, (\d+)$/, ' or $1');
+    const rushWords = rush.map(r => esc(r.name)).join(', ').replace(/, ([^,]+)$/, ' or $1');
+    const [a, b] = this.tokens(), food = Assets.sym(0), bag = Assets.sym(8), watch = Assets.sym(9);
+    const panels = [
+      { art: `<div class="ia ia-food">${img(food)}${img(food)}${img(food)}</div>`,
+        h: `Line up ${bagsMin}+`, s: `Same symbol from the left reel on any of ${lines} lines.`, c: `${bagsMin}+ same from the left` },
+      { art: `<div class="ia ia-hank">${img(Assets.pose('idle'), 'hk')}<span class="ib ib1">${img(watch)}<i>x${a}</i></span><span class="ib ib2">${img(watch)}<i>x${b}</i></span></div>`,
+        h: 'Watches multiply', s: 'The Rabbit throws Stopwatch wilds. A line win is multiplied by the sum of its watches.', c: 'Watches multiply wins' },
+      { art: `<div class="ia ia-bag">${img(bag)}${img(bag)}${img(bag)}</div>`,
+        h: `${bagsMin}+ Holes = Bonus`, s: `${bagWords} Rabbit Holes start ${rushWords}. Watches stick and count down.`, c: `${bagsMin}+ Holes start a bonus` },
+    ];
+    $('introRules').innerHTML = panels.map((p, i) => `<div class="ir" style="--i:${i}">${p.art}<div class="it"><b>${p.h}</b><span class="full">${p.s}</span><span class="cmp">${p.c}</span></div></div>`).join('');
+    $('introMax').textContent = fmtPlain(G.maxWin || 33333) + 'x';
+  },
+  // ready: open the splash under the loading screen (its pop-ins wait for the fade), or, if the player turned it off, hand the
+  // button to the loading screen, where it waits under the bar
+  async open(go) {
+    go.textContent = 'Click Any Button To Continue';
+    if (this.skipped()) return this.hold(go);
+    try { this.render(); } catch (e) { trace('introError', String(e && e.message)); return this.hold(go); }
+    $('introGoSlot').appendChild(go); go.hidden = false;
+    const box = $('introSkipBox'); box.checked = false;
+    box.onchange = () => { store.set(INTRO_KEY, box.checked ? '1' : '0'); Sfx.init(); Sfx.click(); };
+    const ld = $('loader'), LD = window.TuLoader;
+    if (LD && LD.up()) { ld.classList.add('wait'); addEventListener('tu:shown', () => ld.classList.remove('wait'), { once: true }); }
+    $('intro').hidden = false; ld.classList.add('intro'); this.shown = true;
+    if (LD) LD.done();
+    trace('intro');
+  },
+  // a button the player has to press before the game opens (Click Any Button To Continue, Try Again), with an optional line above it
+  hold(go, text) {
+    go.hidden = false;
+    const LD = window.TuLoader;
+    if (LD && LD.up()) { LD.hold(go, text); return; }
+    const ld = $('loader'); if (ld) ld.appendChild(go);   // the loading screen has already gone: the button stands on its own
+  },
+};
+// any key, click or tap anywhere on the splash continues, like the button (Oz 2026-11-18); Tab, Escape and the modifier keys are
+// left alone, and the checkbox keeps its own Space and its own taps
+const goUp = () => { const go = $('loaderGo'), ld = $('loader'); return ld && go && !go.hidden && !go.disabled && !ld.classList.contains('gone') ? go : null; };
+document.addEventListener('click', e => {
+  const go = goUp(); if (!go || e.target === go || go.contains(e.target) || (e.target.closest && e.target.closest('#introSkip, a, button, input'))) return;
+  go.click();
+});
+document.addEventListener('keydown', e => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || /^(Tab|Escape|Shift|Control|Alt|Meta|CapsLock|F\d+)$/.test(e.key)) return;
+  const go = goUp(); if (!go) return;
+  const a = document.activeElement; if (a === go || (a && /^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName))) return;
+  e.preventDefault(); go.click();
+});
+
+// ---- 90-main.js
+// Game loop: authenticate, play, animate, settle. The balance on screen only ever comes from a server response.
+let busy = false;
+
+// Returns the settled { balance } for the caller to show when it is ready, or null if the server had nothing to give.
+async function endRoundSafely() {
+  for (let i = 0; ; i++) {
+    try { const r = await Server.endRound(); if (i) toast('Back online. Your win is in.'); else toastClear(); return r; }
+    catch (e) {
+      if (e.code === 'ERR_VAL' || e.code === 'ERR_IS') {   // already settled, from another tab or an earlier try
+        trace('endRoundGone', e.code); let b = null; try { b = await Server.balance(); } catch (e2) { /* the next call will say */ } toastClear(); return b;
+      }
+      trace('endRoundRetry', { code: e.code, i });
+      toast('Lost the server for a moment. Your win is safe. Retrying...', 0, true);
+      await sleep(Math.min(5000, 600 + i * 800));
+    }
+  }
+}
+
+async function runRound(round) {
+  const modeDef = await animateRound(round);
+  await settleRound(round, modeDef);
+}
+
+async function resumeFromServer(reason) {
+  const a = await Server.auth();
+  UI.setBalance(a.balance);
+  if (a.round && a.round.active && a.round.state) { trace('resume', { reason, betID: a.round.betID }); toast('Picking up your open round...'); await runRound(a.round); return true; }
+  return false;
+}
+
+async function startRound(mode) {
+  if (busy) return;
+  const m = mode || UI.armed || 'BASE', amount = UI.bet();
+  if (UI.stakeOf(m) > UI.balance) { Auto.stop(); Sfx.init(); Sfx.broke(); toast(ERR_TEXT.ERR_IPB); UI.showDeposit(); return; }
+  busy = true; Time.slam = false; UI.setBusy(true); Sfx.init(); say(''); Hank.woke();
+  try {
+    const res = await Server.play(m, amount, UI.costOf(m));
+    UI.setBalance(res.balance);
+    if (UI.armed && UI.armed === m) { UI.streak = (UI.streak || 0) + UI.stakeOf(m); UI.refresh(); }   // what the stay-on buy has cost since it was switched on
+    trace('play', { mode: m, amount, balance: res.balance.amount });
+    await runRound(res.round);
+  } catch (e) {
+    trace('playError', { code: e.code, msg: String(e.message) });
+    Auto.stop(); Hold.end();
+    if (!(e instanceof ApiError)) { console.warn('round view error', e); toast('Something went wrong drawing that round. Your balance is safe.'); await refreshAfterFault(); }
+    else if (e.code === 'ERR_IPB') { Sfx.broke(); toast(errText(e)); UI.showDeposit(); }
+    else if (e.code === 'ERR_STALE') {   // the admin changed the math after this page loaded: nothing was debited
+      try { GAME = await Server.game(); toast(errText(e)); } catch (e2) { toast(errText(e2)); }
+    }
+    else if (e.code === 'ERR_VAL' || e.code === 'ERR_NET' || e.code === 'ERR_HTTP' || e.code === 'ERR_IS') {
+      // the server may be holding a round we never saw: ask it, and replay if so
+      toast(errText(e));
+      try { const had = await resumeFromServer(e.code); if (!had && e.code === 'ERR_VAL') toast('That spin was refused. Check your bet.'); }
+      catch (e2) { toast(errText(e2)); }
+    } else toast(errText(e));
+  } finally {
+    Sfx.stopBeds(); busy = false; Time.slam = false; UI.setBusy(false);
+    trace('roundDone', { balance: UI.balance });
+    if (Auto.left > 0) Auto.next();
+    else if (Hold.on && !document.querySelector('.modal.on')) setTimeout(() => { if (Hold.on && !busy) { trace('holdSpin'); startRound(); } }, 0);   // Spin or Space is still held down: the next round starts by itself
+  }
+}
+async function refreshAfterFault() {
+  try { const a = await Server.auth(); UI.setBalance(a.balance); if (a.round && a.round.active) { const r = await endRoundSafely(); if (r) UI.setBalance(r.balance); } } catch (e) { toast(errText(e)); }
+  Board.resetFx(); overlayOff(); setStage(0); rushbar(null);
+}
+
+async function previewMaxWin() {
+  if (busy || Auto.left > 0 || !UI.config) return;
+  const amount = UI.bet();
+  busy = true; Time.slam = false; UI.setBusy(true); UI.closeAll(); Sfx.init(); say('');
+  toast('Preview only. Nothing is taken and nothing is won.', 3000);
+  try { await runRound(Object.assign({}, PREVIEW_MAX, { amount, payout: amount * PREVIEW_MAX.state.total })); }
+  catch (e) { console.warn('preview error', e); }
+  finally { Sfx.stopBeds(); busy = false; Time.slam = false; UI.setBusy(false); Meter.set('$0.00'); say(''); setStage(0); toast('That was a preview. Your balance did not change.', 2600); }
+}
+$('btnPreview').onclick = () => { Sfx.click(); previewMaxWin(); };
+
+function pressSpin() {
+  if (!UI.config || $('loader')) return;
+  Sfx.init();
+  if (document.querySelector('.modal.on')) return;
+  if (Auto.left > 0) { Auto.stop(); trace('autoStop'); return; }
+  if (busy) { Time.slam = true; Board.slam(); Hank.resync(); Sfx.slam(); tapped(); trace('slam'); return; }
+  startRound();
+}
+// Hold to spin (Oz 2026-11-19): keep Spin or Space held down and the rounds follow one another until it is let go.
+// A short tap works as before. A hold never skips the round that is playing, and it stops for anything that needs the player:
+// an open panel, an error, not enough balance.
+const HOLD_MS = 400;
+const Hold = {
+  on: false, timer: 0, skipClick: false,
+  begin(pointer) { clearTimeout(this.timer); this.timer = setTimeout(() => {
+    if (!UI.config || $('loader') || document.querySelector('.modal.on') || Auto.left > 0) return;
+    this.on = true; Time.hold = true; Hank.resync(); this.skipClick = !!pointer; $('spin').classList.add('held'); trace('holdOn');
+    if (!busy) { Sfx.init(); startRound(); }
+  }, HOLD_MS); },
+  end() { clearTimeout(this.timer); if (this.on) trace('holdOff'); this.on = false; Time.hold = false; $('spin').classList.remove('held'); },
+};
+{ const sp = $('spin');
+  sp.addEventListener('pointerdown', e => { if (e.button) return; Hold.skipClick = false; Hold.begin(true); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) sp.addEventListener(ev, () => Hold.end());
+  sp.addEventListener('contextmenu', e => e.preventDefault());   // a long press on a phone must not open the browser's menu
+  sp.onclick = () => { if (Hold.skipClick) { Hold.skipClick = false; return; } pressSpin(); };   // letting go after a hold is not another press
+  addEventListener('blur', () => Hold.end()); document.addEventListener('visibilitychange', () => { if (document.hidden) Hold.end(); });
+  document.addEventListener('keyup', e => { if (e.code === 'Space') Hold.end(); }); }
+// Space is Spin, always (Oz 2026-11-21: "it just hits whatever you selected last, space needs to be directly spin"). A button that
+// was clicked keeps the keyboard focus, and the browser would press it again on Space; so Space is taken before the button sees
+// it, on the way down and on the way up. Only a text field, an open panel and the loader keep their own Space.
+let spaceHeld = false;
+document.addEventListener('keydown', e => {
+  if (e.code !== 'Space') return;
+  if (typeof STAKE !== 'undefined' && STAKE.flags && STAKE.flags.disabledSpacebar) return;   // the Engine build can be told to leave the space bar alone
+  const a = document.activeElement;
+  if ((a && (/^(INPUT|SELECT|TEXTAREA)$/.test(a.tagName) || a.isContentEditable)) || document.querySelector('.modal.on') || $('loader')) return;
+  e.preventDefault(); e.stopPropagation(); spaceHeld = true;
+  if (a && a.tagName === 'BUTTON') a.blur();
+  if (!e.repeat) { pressSpin(); Hold.begin(); }
+}, true);
+document.addEventListener('keyup', e => { if (e.code === 'Space' && spaceHeld) { spaceHeld = false; e.preventDefault(); } }, true);
+document.addEventListener('pointerdown', () => Sfx.init(), { once: true });
+document.addEventListener('pointerdown', () => { if (PACKED) Unpack.primeAll(); }, true);   // Low Power Mode: a clip that arrived late still needs a tap to start decoding
+document.addEventListener('visibilitychange', () => { if (document.hidden) { Sfx.suspend(); return; } if (Sfx.ctx) Sfx.init(); const c = Hank.cur; if (c && c.paused && !STILLS && !Hank.resting) c.play().catch(() => {}); });
+
+// Time's Up: every piece is placed by Layout (63-layout.js, the approved one-screen layout). The art is put in once it is in memory.
+function groundBg() { Layout.apply(); }
+function placeLogo() {}
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => requestAnimationFrame(() => Layout.apply())); ro.observe(document.documentElement); }
+function applyArt() {
+  const bgOf = { base: 'base', hole: 'hole', tea: 'tea', heads: 'heads' };
+  // a bonus backdrop that is not made yet (Stage 5 art) stands in as the base forest, darker, in that bonus's own tint (.bg.standin)
+  document.querySelectorAll('.bg').forEach(b => { const n = bgOf[b.dataset.bg], u = Assets.bg(n) || Assets.bg('base'); if (u) b.style.backgroundImage = `url("${u}")`; b.classList.toggle('standin', n !== 'base' && !Assets.bg(n)); });
+  if (!$('frameImg').getAttribute('src') && Assets.ui('frame')) $('frameImg').src = Assets.ui('frame');
+  const root = document.documentElement.style;
+  for (const n of ['btn-menu', 'btn-sound', 'btn-info', 'btn-settings', 'btn-turbo', 'btn-minus', 'btn-plus', 'btn-spin', 'plate-1', 'plate-2', 'plate-3', 'slab', 'btn-auto']) { const u = Assets.ui(n); if (u) root.setProperty('--' + n, `url("${u}")`); }
+  $('buyArt').src = Assets.sym(8);
+  { const lg = Assets.art('logo'), sl = $('sideLogo'); if (lg && sl && !sl.getAttribute('src')) { sl.onload = () => Layout.apply(); sl.src = lg; } }
+  Layout.apply();
+}
+
+async function boot() {
+  { const lv = +store.get(TURBO_KEY) || 0; Time.turbo = lv > 0; Time.sup = lv === 2; }
+  // the game's logo (Oz 2026-11-23 picked logo A, after the three-star review: "add a real game logo instead of just FRIES"): on the
+  // loading screen in place of the old plate, and in the top bar. The typed FRIES stays underneath until the picture has loaded.
+  // the game logo is Stage 5 art (assets/stage5/logo.webp); until it is in, the name stands in on slate (#title .standin)
+  const logoEntry = MANIFEST.find(e => e.p === 'assets/stage5/logo.webp');
+  if (logoEntry) { const li = $('logoImg'), url = `${logoEntry.p}?v=${logoEntry.v}`; li.onload = () => { li.hidden = false; $('title').classList.add('logo'); placeLogo(); }; li.src = url; }
+  else trace('standin', 'logo');
+  const plateEntry = logoEntry;
+  if (plateEntry) {   // the title sits on the plate's ribbon, so it waits for the plate
+    const lp = $('loaderPlate'), url = `${plateEntry.p}?v=${plateEntry.v}`, im = new Image();
+    lp.style.backgroundImage = `url("${url}")`; lp.classList.add('plated'); if (plateEntry === logoEntry) lp.classList.add('logo');
+    im.onload = () => lp.classList.add('ready'); im.onerror = () => lp.classList.remove('plated'); im.src = url;
+  }
+  const LD = window.TuLoader;   // the loading screen (index.html): its paint bar follows the kit below
+  // the server calls run beside the art, not after it
+  const connect = () => { Server.sid = loadSid(); const p = Promise.all([Server.game(), Server.auth()]); p.catch(() => {}); return p; };
+  let connecting = connect();
+  // the kit counts in the loading screen's bar (TuLoader.track): its bytes, then Hank (the last 10 percent)
+  let tries = 0;
+  const fail = (text, retry) => { const b = $('loaderGo'); b.textContent = 'Try Again'; b.onclick = () => { b.hidden = true; if (LD) LD.release(); retry(); }; Intro.hold(b, text); };
+
+  const stepAssets = async () => {
+    let bar = () => {}, fin = () => {};
+    const kit = new Promise(r => { fin = r; });
+    if (LD) LD.track('kit' + tries++, 1, set => { bar = set; return kit; });
+    try { await loadAssets(p => bar(p * .9)); }
+    catch (e) { fin(false); return fail('Could not load the game. Check your connection.', stepAssets); }
+    applyArt(); Board.init(); Layout.apply(); Motes.start(); await Hank.init(); fin(true); stepServer();
+  };
+  const stepServer = async () => {
+    try {
+      const [game, a] = await connecting;
+      GAME = game;
+      UI.config = a.config;
+      const saved = +store.get(BET_KEY), levels = a.config.betLevels;
+      UI.betI = Math.max(0, levels.indexOf(levels.includes(saved) ? saved : a.config.defaultBetLevel));
+      UI.setBalance(a.balance);
+      trace('ready', { stills: STILLS, packed: PACKED, sprites: SPRITES, sid: Server.sid });
+      const go = $('loaderGo');
+      go.onclick = () => { if ($('loader').classList.contains('gone')) return; Sfx.init(); Sfx.click(); if (LD) LD.hide(); $('loader').classList.add('gone'); setTimeout(() => $('loader').remove(), 400); begin(a); };
+      loadLateAssets().catch(e => trace('lateClipsError', String(e)));
+      await Intro.open(go);   // the splash, drawn under the loading screen (or, if turned off, the button under its bar)
+      window.__fries.ready = true;
+    } catch (e) { fail(errText(e), () => { connecting = connect(); stepServer(); }); }
+  };
+  stepAssets();
+}
+
+async function begin(a) {
+  setTimeout(() => { if (!document.body.classList.contains('busy')) Board.idleFx(true); }, 600);   // premiums get their idle extras as soon as the board is in view
+  if (a.round && a.round.active && a.round.state) {   // a reload mid-round: the server kept it
+    busy = true; UI.setBusy(true); toast('Picking up your open round...'); trace('resume', { reason: 'reload', betID: a.round.betID });
+    if (a.round.amount && UI.config.betLevels.includes(a.round.amount)) UI.betI = UI.config.betLevels.indexOf(a.round.amount);
+    try { await runRound(a.round); } catch (e) { console.warn(e); toast(errText(e)); }
+    Sfx.stopBeds(); busy = false; UI.setBusy(false);
+  } else if (a.balance.amount <= 0) UI.showDeposit();
+}
+
+// local pages only: put one of each symbol on the top rows and play its win clip, so a clip can be looked at in a real browser
+const demoWins = () => { if (!LOCAL_PAGE) return; for (let r = 0; r < R; r++) for (let h = 0; h < 2; h++) { const sy = r + h * 5; if (sy > 7) continue; Board.reels[r].set(h, sy); const c = Board.cell(r, h); Clips.play(SYM[sy], [{ host: c, canvas: c._cv, hide: Board.reels[r].img(h) }], 1.5, true); } };
+// local pages only: keys 1, 2 and 3 play the stampede for that Rush size, so the transition can be judged without winning a bonus
+if (LOCAL_PAGE) addEventListener('keydown', e => { if ('123'.includes(e.key) && e.key && !busy && !Stampede.busy && !document.querySelector('.modal.on')) window.__fries.demoStampede(+e.key); });
+// local pages only: the whole way into a Rush (stampede, the card, the wait for a tap) without a server round, for previews
+const demoRush = async t => { if (!LOCAL_PAGE || busy) return; t = Math.max(1, Math.min(3, t | 0)); busy = true;
+  try { await rushIntro({ tier: t, name: BONUS[t].name, spins: [10, 12, 14][t - 1] }); await sleep(900); } finally { UI.setRushing(false); setStage(0); rushbar(null); Sfx.rushEnd(); Hank.idle(); busy = false; } };
+// local pages only: play a made-up round (no server, no money), so a board such as a near trigger can be shown on demand
+const demoRound = async round => { if (!LOCAL_PAGE || busy) return; busy = true; UI.setBusy(true);
+  try { await runRound(round); } finally { Sfx.stopBeds(); busy = false; Time.slam = false; UI.setBusy(false); say(''); setStage(0); } };
+window.__fries = { demoRush, demoRound, demoStampede: t => LOCAL_PAGE && Stampede.run(t, () => setStage(t)).then(() => setStage(0)), demoWins, demoStop: () => { if (LOCAL_PAGE) Board.resetFx(); }, showReceipt,   /* for tests/receipt-count.js */ trace: TRACE, get balance() { return UI.balance; }, get busy() { return busy; }, get stills() { return STILLS; }, get packed() { return PACKED; }, get sprites() { return SPRITES; }, get hankPaints() { return Hank.paints || 0; }, get hankResting() { return Hank.resting; }, get spriteMB() { return Math.round(Sprites.bytes / 1048576); }, get hankLive() { return Hank.live; }, get sid() { return Server.sid; }, get armed() { return UI.armed; }, get hank() { return Hank.name; }, get _hank() { return LOCAL_PAGE ? Hank : null; }, get _time() { return LOCAL_PAGE ? Time : null; }, get motes() { return { cost: Motes.cost, count: Motes.count }; }, get baskets() { return Array.from(Board.baskets.values()).map(b => ({ r: b.r, h: b.h, tier: b.tier, value: b.value })); } };
+boot();
+
+if (LOCAL_PAGE || Q.has('admin')) $('btnBackend').hidden = false;   // the casino admin link is for Oz only: ?admin=1
+
+})();
