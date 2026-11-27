@@ -20,8 +20,8 @@
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("assets/fonts/Montserrat-800-latin.woff2") format("woff2");
   unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:TUL;src:url("assets/fonts/TimesUp.woff2") format("woff2");font-display:block}
-@font-face{font-family:TUD;font-weight:100 900;src:url("assets/fonts/TimesUp-Display.woff2") format("woff2");font-display:swap}
+@font-face{font-family:TUL;src:url("assets/fonts/TimesUpDisplay.woff2") format("woff2");font-display:block}
+@font-face{font-family:TUD;font-weight:100 900;src:url("assets/fonts/TimesUpDisplay.woff2") format("woff2");font-display:swap}
 #hld{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;overflow:hidden;
   --W:min(680px, 76vw, calc((100vh - 120px) * 1.3));--H:calc(var(--W) * .3542);--E:cubic-bezier(.42,0,.58,1);
   /* the can's path, clamped so the whole can stays on screen on narrow phones (wide screens get the full sweep): --S is the
@@ -327,7 +327,7 @@
 })();
 </script>
 <!-- game.css comes after the loading screen, so it does not hold up the screen's first paint (an in-body stylesheet only holds what follows it) -->
-<link rel="stylesheet" href="game.css?v=d031fd87">
+<link rel="stylesheet" href="game.css?v=7e668227">
 <div id="bgs" aria-hidden="true"><div class="bg on" data-bg="base"></div><div class="bg" data-bg="hole"></div><div class="bg" data-bg="tea"></div><div class="bg" data-bg="heads"></div><img id="sideLogo" alt="" hidden><div id="bgfx"><i class="fx-fog fx-fog1"></i><i class="fx-fog fx-fog2"></i><i class="fx-moon"></i><b class="fx-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div><div id="heat"></div></div>
 
 <div id="app">
@@ -360,7 +360,7 @@
     </section>
 
     <aside id="side">
-      <button id="btnBuy" class="buysign" aria-label="Bonus Buy"><img id="buyArt" alt=""><span></span></button>
+      <button id="btnBuy" class="buysign" aria-label="Features"><img id="buyArt" alt=""><span></span></button>
     </aside>
   </div></div>
 
@@ -385,8 +385,8 @@
 <div id="toast" role="status" aria-live="assertive"></div>
 <div id="clipHost" aria-hidden="true"></div>
 
-<div id="modalBuy" class="modal" role="dialog" aria-modal="true" aria-label="Bonus buy menu"><div class="sheet wide dtboard">
-  <div class="sheethd"><h2>Bonus Buy</h2><button class="close" data-close>Close</button></div>
+<div id="modalBuy" class="modal" role="dialog" aria-modal="true" aria-label="Features menu"><div class="sheet wide dtboard">
+  <div class="sheethd"><h2>Features</h2><button class="close" data-close>Close</button></div>
   <div class="betnote" id="buyNote"></div>
   <div id="cards"></div>
   <div id="confirm"></div>
@@ -454,6 +454,6 @@
     </div>
   </div>
 </div>
-<script src="game.js?v=dc86e756"></script>
+<script src="game.js?v=3106d4cc"></script>
 </body>
 </html>

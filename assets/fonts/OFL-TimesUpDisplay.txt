@@ -1,7 +1,6 @@
-TimesUp is a modified version of Erica One (subset to '0123456789.,x BALNCEWIT', digits made tabular, renamed). It is not Erica One and is not endorsed by its authors.
+TimesUp Display is an original typeface drawn for the game Time's Up by Hooligans Studios.
 
-Copyright (c) 2011 by LatinoType Limitada (luciano@latinotype.com), 
-with Reserved Font Names "Erica One"
+Copyright (c) 2026 Hooligans Studios
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

@@ -1,6 +1,6 @@
-@font-face{font-family:TUD;font-weight:100 900;src:url(assets/fonts/TimesUp-Display.woff2) format("woff2");font-display:swap}
-@font-face{font-family:Hank;src:url(assets/fonts/TimesUp.woff2) format("woff2");unicode-range:U+0030-0039,U+002C,U+002E,U+0078;font-display:block}
-@font-face{font-family:TUL;src:url(assets/fonts/TimesUp.woff2) format("woff2");font-display:block}
+@font-face{font-family:TUD;font-weight:100 900;src:url(assets/fonts/TimesUpDisplay.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Hank;src:url(assets/fonts/TimesUpDisplay.woff2) format("woff2");unicode-range:U+0030-0039,U+002C,U+002E,U+0078;font-display:block}
+@font-face{font-family:TUL;src:url(assets/fonts/TimesUpDisplay.woff2) format("woff2");font-display:block}
 :root{--ink:#0D1218;--mustard:#F0B429;--ketchup:#F0B429;--cream:#FFE6A0;--pickle:#6F8794;--plate:#121B24;--plate2:#121B24;--steel:#DCD6C8;--edge:clamp(3px,.45vmin,5px);--gut:clamp(6px,1vmin,14px)}
 .theme-lunch{--plate:#1E2A33;--plate2:#121B24;--mustard:#F0B429}
 .theme-dinner{--plate:#121B24;--plate2:#121B24;--mustard:#F0B429}
@@ -1882,3 +1882,451 @@ html body #introSkip input:focus-visible{outline:2px solid #F0B429;outline-offse
 @media (prefers-reduced-motion:reduce){html body #intro .ir,html body #intro #loaderPlate.logo,html body #introWin,html body #introFoot{animation-name:spFade!important}
   html body #intro .ia *,html body #introMax>i,html body #intro #loaderGo{animation:none!important}html body #introIn{transition:opacity .3s}html body #loader.gone #introIn{transform:none}}
 @keyframes spFade{0%{opacity:0}}
+/* ==== A5-BOARD (Oz 2026-11-27, approved notes 1, 3 and 4) ====
+   1. Premiums: the bronze rim round the picture is gone and the premium is back at its normal size; the carved bronze-gold frame
+      is now part of the premium's own tile (tools/tu-tiers.py bakes it into the still, the idle tile and the win clip), so nothing
+      here draws it. Lows keep their plain tile in the dark well (A4). */
+html body .reel .strip .sym.prem{padding:3.5%;background:none;border-radius:4%}
+html body .cell[data-t=prem].hit::after{inset:3%;border-radius:6%}
+html body .cell[data-t=prem] .shine.on-sym{inset:4%}
+#rules td.s img.pt-prem{padding:0;background:none}
+/* 3. The bonus well: the bonus's painted scene behind the reels (60-board.js Well), dimmed so the symbols stay on top, with faint
+      reel joints like the base well. It comes in and goes out on a clock wipe: --bw is the angle of the hand, a gold hand rides it. */
+#boardWell{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#boardWell .bw{position:absolute;inset:0;--bw:360deg;
+  background:linear-gradient(90deg,#0D121800 0 19.8%,#0D1218b3 19.8% 20.2%,#0D121800 20.2% 39.8%,#0D1218b3 39.8% 40.2%,#0D121800 40.2% 59.8%,#0D1218b3 59.8% 60.2%,#0D121800 60.2% 79.8%,#0D1218b3 79.8% 80.2%,#0D121800 80.2%),
+    radial-gradient(ellipse 75% 70% at 50% 50%,#0D121833,#0D121899 100%),var(--bwi) 50% 58%/cover no-repeat,#121B24;
+  -webkit-mask:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--bw) - 6deg),#0000 var(--bw));mask:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--bw) - 6deg),#0000 var(--bw))}
+html body #board.bw-on .reel .strip .sym.low{background:none}
+#boardWell .bw-hand{position:absolute;left:50%;top:50%;width:clamp(3px,.5vmin,6px);height:72%;margin-left:calc(clamp(3px,.5vmin,6px) / -2);transform-origin:50% 0;
+  translate:0 0;opacity:0;z-index:1;border-radius:3px;background:linear-gradient(0deg,#FFE6A0,#F0B429 70%,#F0B42900);box-shadow:0 0 12px 3px #F0B42999;rotate:180deg}
+.rm #boardWell .bw-hand{display:none}
+/* 4. The bait: gold light pours down the held reel from a gold crown at its top (no clock). The column fills top to bottom with its
+      gold edges, then a bright band keeps sweeping down and gold sparks fall through it. A second tease runs faster and hotter. */
+html body #reelGlow,html body #reelGlow.big{border-radius:10px;overflow:hidden;background:none;box-shadow:0 0 18px 3px #F0B42966;animation:none;opacity:0;filter:none}
+html body #reelGlow.on{opacity:1;transition:opacity .12s;animation:none}
+html body #reelGlow.out{opacity:0;transition:opacity .25s}
+html body #reelGlow.big{box-shadow:0 0 26px 7px #F0B42988}
+html body #reelGlow::before,html body #reelGlow::after,html body #reelGlow.big::before,html body #reelGlow.big::after{content:none!important}
+#reelGlow>i{position:absolute;left:0;right:0;pointer-events:none;display:block}
+#reelGlow .tg-pour{top:0;bottom:0;mix-blend-mode:screen;
+  background:linear-gradient(180deg,#FFE6A0b8 0,#F0B42952 13%,#F0B4291f 45%,#F0B42912 100%);
+  box-shadow:inset clamp(2px,.35vmin,4px) 0 0 #F0B429,inset calc(clamp(2px,.35vmin,4px) * -1) 0 0 #F0B429,inset 0 0 18px 2px #F0B42959;
+  clip-path:inset(0 0 100% 0);animation:tgPour .55s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes tgPour{to{clip-path:inset(0 0 0 0)}}
+#reelGlow .tg-sweep{top:0;height:36%;mix-blend-mode:screen;background:linear-gradient(180deg,#FFF2C800,#FFF2C8b3 55%,#FFE6A0e6 70%,#FFF2C800);
+  transform:translateY(-110%);animation:tgSweep 1s cubic-bezier(.55,0,.45,1) .45s infinite}
+@keyframes tgSweep{from{transform:translateY(-110%)}to{transform:translateY(285%)}}
+#reelGlow .tg-spark{top:0;bottom:0;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle,#FFF2C8 0 1.6px,#FFE6A000 3.4px) 18% 0/44% 19%,radial-gradient(circle,#FFE6A0 0 2px,#F0B42900 3.8px) 74% 40%/36% 23%,radial-gradient(circle,#FFF6D6 0 1.3px,#FFF6D600 3px) 46% 70%/28% 15%;
+  animation:tgFall 1.6s linear .3s infinite,tgShow .4s ease-out .3s forwards}
+@keyframes tgFall{from{background-position:18% 0,74% 40%,46% 70%}to{background-position:22% 100%,70% 140%,49% 170%}}
+@keyframes tgShow{to{opacity:.95}}
+#reelGlow .tg-cap{top:0;height:16%;background:radial-gradient(ellipse 70% 100% at 50% 0,#FFF2C8 0,#FFE6A0d9 18%,#F0B42966 48%,#F0B42900 75%);mix-blend-mode:screen;
+  animation:tgCap .7s ease-in-out .5s infinite alternate}
+@keyframes tgCap{to{filter:brightness(1.35)}}
+#boardFrame.antic2 #reelGlow .tg-sweep{animation-duration:.62s}
+#boardFrame.antic2 #reelGlow .tg-pour{background:linear-gradient(180deg,#FFF2C8d9 0,#F0B42970 13%,#F0B4292e 45%,#F0B4291c 100%)}
+.rm #reelGlow>i{animation:none!important;clip-path:none;opacity:1}
+.rm #reelGlow .tg-sweep{display:none}
+@media (prefers-reduced-motion:reduce){#reelGlow>i{animation:none!important;clip-path:none!important;opacity:1}#reelGlow .tg-sweep{display:none}}
+
+/* ==== A5-UI (2026-11-27, branch tu-a5-ui; Oz: "I hate this huge yellow bold text", "the bonus buy screen feels dead", "make the
+   splash cards bounce or jitter", "our own custom font"). Display type is TimesUp Display (drawn for the game from the logo's
+   lettering, assets/fonts/TimesUpDisplay.woff2; TUD, Hank and TUL all point at it). Words are ivory, smaller and calm; gold is
+   an accent only (the drawn numerals, icons, a thin edge). The buy stone wears the Hooligans Studios H in gold and the words
+   Bonus Buy are gone (the menu is Features). Each buy card has its own accent, charm, light sweep and hover. Reduce Motion keeps
+   every card and panel still. ==== */
+:root{--ivory:#F2E8D2;--ivory2:#C9C1AE;--a5e:cubic-bezier(.3,1.5,.5,1)}
+/* -- HUD text: a quiet ivory label over an ivory number, a thin ink edge -- */
+html body #hud #balTicket .lbl,html body #hud #betTicket .lbl,html body #app #winTicket .lbl{color:var(--ivory2)!important;font-weight:700!important;letter-spacing:.16em;font-size:max(12px,calc(var(--hl,12px) * .92))!important}
+html body #hud #balTicket .val,html body #hud #betTicket .val,html body #app #winTicket .val{font-family:TUD,sans-serif!important;color:var(--ivory)!important;font-size:calc(var(--hn,24px) * .9 * var(--fk,1))!important;
+  -webkit-text-stroke:.09em #0D1218!important;letter-spacing:.015em}
+html body #app #winTicket .val{color:#FFE6A0!important}
+html body #hud #betTicket .betbox[data-mode]:not([data-mode=""]) .lbl{color:var(--glint)!important;letter-spacing:.08em}
+/* -- the Features stone: the gold Hooligans H carved in it (from the chosen spray-stencil logo, tools/a5/gold-h.py) -- */
+html body #btnBuy{background:url(assets/ui/btn-h.webp) 50% 47%/66% 66% no-repeat,var(--btn-bonus,var(--btn-spin)) center/100% 100% no-repeat!important;
+  filter:drop-shadow(0 2px 0 #0D1218)!important;transition:transform .12s var(--a5e),filter .15s;animation:a5HGlint 6s ease-in-out 3s infinite}
+html body #btnBuy img{display:none!important}
+html body #btnBuy:not(:disabled):hover{transform:translateY(-3%) rotate(-2deg);filter:drop-shadow(0 2px 0 #0D1218) drop-shadow(0 0 .9vmin #F0B42988) brightness(1.08)!important}
+html body #btnBuy:not(:disabled):active{transform:scale(.94)}
+@keyframes a5HGlint{0%,88%,100%{filter:drop-shadow(0 2px 0 #0D1218)}93%{filter:drop-shadow(0 2px 0 #0D1218) drop-shadow(0 0 .8vmin #F0B429aa) brightness(1.12)}}
+html body #btnBuy.armed{background:var(--btn-bonus,var(--btn-spin)) center/100% 100% no-repeat!important;animation:none}
+html body #btnBuy:disabled{animation:none}
+/* -- panel heads: ivory title on the dark plaque, a thin dim gold edge only -- */
+html body .sheet .sheethd h2,html body #modalBuy .dtboard .sheethd h2{font:400 clamp(15px,2.5vmin,24px)/1 TUD,sans-serif!important;color:var(--ivory)!important;border-color:#B8841A99!important;
+  -webkit-text-stroke:0!important;text-shadow:0 .06em 0 var(--ink)!important;letter-spacing:.03em;padding:.3em .8em .26em!important}
+html body .sheet h3{color:var(--ivory)!important;-webkit-text-stroke:0!important;text-shadow:0 .06em 0 var(--ink)!important}
+html body .sheet .close,html body .cfwin #confNo{-webkit-text-stroke:0!important;font-size:clamp(12px,1.8vmin,16px)!important}
+html body .sheet b{color:var(--ivory)}
+html body #modalBuy #dtBet,html body .cfwin #cfBet,html body .cfwin .cfp{color:var(--ivory)!important;-webkit-text-stroke:0!important;text-shadow:0 .06em 0 var(--ink)!important}
+html body .cfwin .cplq .ct,html body .cplq .ct{color:var(--ivory)!important}
+html body .cfwin #confYes{font-size:clamp(15px,2.4vmin,19px)!important}
+/* -- splash: ivory titles, smaller; the panels bob on their own beat, jitter once a loop and hop under the mouse -- */
+html body #intro .it b{color:var(--ivory)!important;font-size:clamp(14px,7.2cqw,27px)!important;-webkit-text-stroke:.05em var(--ink)!important;letter-spacing:.01em}
+html body #introWin span{color:var(--ivory2)!important;-webkit-text-stroke:0!important}
+html body #intro #loaderGo{color:var(--ivory)!important;-webkit-text-stroke:0!important;font-size:clamp(16px,2.4vmin,25px)!important}
+html body #intro .ia-pk .iw b{color:var(--glint)}
+html body #intro .ir{transform-origin:50% 90%;cursor:pointer;
+  animation:spPanel .5s calc(.16s + var(--i) * .11s) cubic-bezier(.25,1.3,.4,1) both,a5Bob calc(3.6s + var(--i) * .45s) ease-in-out calc(1.1s + var(--i) * .8s) infinite;transition:scale .25s var(--a5e),filter .2s}
+html body #intro .ir:hover{scale:1.04;filter:drop-shadow(0 1.4vmin 1.6vmin #0D1218f0) brightness(1.07);
+  animation:spPanel .5s calc(.16s + var(--i) * .11s) cubic-bezier(.25,1.3,.4,1) both,a5Hop .6s var(--a5e) both}
+html body #intro .ir:hover .ia img{filter:drop-shadow(0 .5vmin .5vmin #0D1218cc) brightness(1.12)}
+@keyframes a5Bob{0%,100%{translate:0 0;rotate:0deg}22%{translate:0 -4px;rotate:-.5deg}44%{translate:0 0;rotate:.35deg}
+  80%{translate:0 0;rotate:0deg}83%{rotate:-1.3deg}86%{rotate:1.1deg}89%{rotate:-.7deg}92%{rotate:.3deg}95%{rotate:0deg}}
+@keyframes a5Hop{0%{translate:0 0;rotate:0deg}35%{translate:0 -16px;rotate:-1.4deg}62%{translate:0 -4px;rotate:.8deg}100%{translate:0 -9px;rotate:0deg}}
+/* -- the Features menu: every card its own colour, charm and beat -- */
+html body #modalBuy #cards .card.vc-salt{--ac:#5CC8D0}
+html body #modalBuy #cards .card.vc-lunch{--ac:#8FA8FF}
+html body #modalBuy #cards .card.vc-order{--ac:#F0B429}
+html body #modalBuy #cards .card.vc-dinner{--ac:#E58FB0}
+html body #modalBuy #cards .card.vc-bon{--ac:#E2574C}
+html body #modalBuy #cards .card{position:relative;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#F0B429) 16%,#22313B),#16212A 62%)!important;
+  box-shadow:inset 0 0 0 2px #0D1218,inset 0 0 0 3px color-mix(in srgb,var(--ac,#F0B429) 38%,transparent),0 5px 0 #0D1218!important;
+  transition:transform .22s var(--a5e),box-shadow .2s,filter .2s}
+html body #modalBuy.a5in #cards .card{animation:a5CardIn .45s calc(.05s + var(--k,0) * .07s) var(--a5e) both}
+@keyframes a5CardIn{0%{opacity:0;transform:translateY(18px) scale(.96)}}
+html body #modalBuy #cards .card:not([data-broke]):hover{transform:translateY(-7px) rotate(-.6deg);filter:brightness(1.06)!important;
+  box-shadow:inset 0 0 0 2px #0D1218,inset 0 0 0 3px color-mix(in srgb,var(--ac,#F0B429) 75%,transparent),0 0 22px color-mix(in srgb,var(--ac,#F0B429) 45%,transparent),0 12px 0 #0D1218!important}
+html body #modalBuy #cards .card:nth-child(even):not([data-broke]):hover{transform:translateY(-7px) rotate(.6deg)}
+html body #modalBuy #cards .card:active{transform:translateY(-2px) scale(.98)}
+html body #modalBuy #cards .card.armed,html body #modalBuy #cards .card.picked{box-shadow:inset 0 0 0 2px #0D1218,0 0 0 3px var(--ac,#F0B429),0 0 18px color-mix(in srgb,var(--ac,#F0B429) 60%,transparent),0 5px 0 #0D1218!important}
+html body #modalBuy #cards .cface{overflow:hidden;isolation:isolate}
+html body #modalBuy #cards .cface::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#F0B429) 34%,transparent),transparent 45%,color-mix(in srgb,var(--ac,#F0B429) 26%,transparent));mix-blend-mode:soft-light}
+html body #modalBuy #cards .cface .cplq{position:relative;z-index:1;transition:transform .3s var(--a5e)}
+html body #modalBuy #cards .card:hover .cface .cplq{transform:scale(1.05)}
+html body #modalBuy #cards .cshine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 35%,#FFF4D833 47%,#FFF4D866 50%,#FFF4D833 53%,transparent 65%);
+  background-size:300% 100%;background-position:120% 0;animation:a5Shine 5.5s ease-in-out calc(1.2s + var(--k,0) * 1.1s) infinite}
+@keyframes a5Shine{0%,62%{background-position:120% 0}86%,100%{background-position:-30% 0}}
+html body #modalBuy #cards .card:hover .cshine{animation:a5Shine .9s ease-out both}
+html body #modalBuy #cards .ctag{position:absolute;z-index:3;left:6%;top:6%;padding:.28em .6em .24em;border-radius:99px;background:#0D1218cc;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ac,#F0B429) 70%,transparent);
+  font:800 clamp(8.5px,1.05vmin,11px)/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ac,#F0B429)}
+/* the charm: a small piece of the game in the face's corner, alive on its own */
+html body #modalBuy #cards .ccharm{position:absolute;z-index:3;right:4%;bottom:5%;width:24%;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 2px 2px #0D1218)}
+html body #modalBuy #cards .ccharm i{position:absolute;inset:0;display:block}
+html body #modalBuy #cards .ccharm img{display:block;width:100%;height:100%;object-fit:contain;border-radius:18%}
+html body #modalBuy #cards .vc-salt .ccharm img{animation:a5Glow 2.6s ease-in-out infinite}
+@keyframes a5Glow{50%{filter:brightness(1.3) drop-shadow(0 0 6px #5CC8D0)}}
+html body #modalBuy #cards .vc-lunch .ccharm i{transform-origin:50% 4%;animation:a5Swing 2.4s ease-in-out infinite}
+@keyframes a5Swing{0%,100%{rotate:-10deg}50%{rotate:10deg}}
+html body #modalBuy #cards .vc-order .ccharm i{width:70%;height:70%;inset:auto;animation:a5Tumble 3.2s ease-in-out calc(var(--j) * -1.05s) infinite}
+html body #modalBuy #cards .vc-order .ccharm i:nth-child(1){left:-30%;bottom:0}html body #modalBuy #cards .vc-order .ccharm i:nth-child(2){left:5%;bottom:30%;z-index:2}html body #modalBuy #cards .vc-order .ccharm i:nth-child(3){left:40%;bottom:0}
+@keyframes a5Tumble{0%,100%{translate:0 0;rotate:-8deg}50%{translate:0 -14%;rotate:9deg}}
+html body #modalBuy #cards .vc-dinner .ccharm i{transform-origin:50% 100%;animation:a5Hat 3s ease-in-out infinite}
+@keyframes a5Hat{0%,100%{rotate:0deg;translate:0 0}30%{rotate:-7deg;translate:0 -6%}60%{rotate:5deg;translate:0 -2%}}
+html body #modalBuy #cards .vc-bon .ccharm img{filter:sepia(.4) hue-rotate(-28deg) saturate(1.5);animation:a5Tick 1s steps(1) infinite}
+@keyframes a5Tick{0%{rotate:-4deg}50%{rotate:4deg}}
+html body #modalBuy #cards .card:hover .ccharm{animation:a5CharmHop .5s var(--a5e)}
+@keyframes a5CharmHop{40%{transform:translateY(-14%) scale(1.12)}}
+/* the price leads (ivory, in the display face), the note under it is quiet; the action wears the card's colour */
+html body #modalBuy #cards .cp{display:flex!important;flex-direction:column;align-items:center;align-self:stretch!important;gap:2px}
+html body #modalBuy #cards .cp .cs{align-self:stretch;text-align:center!important;color:var(--ivory)!important;font:400 clamp(19px,2.9vmin,32px)/1 TUD,sans-serif!important;-webkit-text-stroke:0!important;text-shadow:0 .07em 0 var(--ink),0 0 .5em #0D1218!important}
+html body #modalBuy #cards .cper{font:700 clamp(9.5px,1.15vmin,12px)/1 Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory2);opacity:.85}
+html body #modalBuy #cards .cd{color:var(--ivory2)!important}
+html body #modalBuy #cards .vdots i.on{background:radial-gradient(circle at 40% 35%,#FFF4D8,var(--ac,#F0B429) 60%,color-mix(in srgb,var(--ac,#F0B429) 60%,#0D1218))}
+html body #modalBuy #cards .cbuy{background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#F0B429) 45%,#FFF4D8),var(--ac,#F0B429) 45%,color-mix(in srgb,var(--ac,#F0B429) 62%,#0D1218))!important;
+  box-shadow:inset 0 2px 0 #FFFFFF55,inset 0 -3px 0 #0D121844,0 3px 0 var(--ink)!important;color:var(--ink)!important;text-shadow:0 1px 0 #FFFFFF55!important;font-size:clamp(12px,1.7vmin,16px)!important;transition:transform .15s var(--a5e)}
+html body #modalBuy #cards .card:hover .cbuy{transform:translateY(-1px) scale(1.04)}
+html body #modalBuy #cards .cbuy.on,html body #modalBuy #cards .card[data-broke] .cbuy{background:linear-gradient(180deg,#6F8794,#3D5560)!important;color:var(--bone)!important;text-shadow:0 1px 0 var(--ink)!important}
+@media (max-height:300px){html body #modalBuy #cards .ctag,html body #modalBuy #cards .cper{display:none}html body #modalBuy #cards .ccharm{width:20%}}
+/* Reduce Motion: nothing loops, nothing hops */
+.rm #intro .ir,.rm #modalBuy #cards .card,.rm #modalBuy #cards .cshine,.rm #modalBuy #cards .ccharm,.rm #modalBuy #cards .ccharm *,.rm #btnBuy{animation:none!important}
+.rm #intro .ir:hover,.rm #modalBuy #cards .card:hover,.rm #btnBuy:hover{transform:none!important;translate:none!important;scale:none!important}
+@media (prefers-reduced-motion:reduce){html body #intro .ir,html body #modalBuy #cards .card,html body #modalBuy #cards .cshine,html body #modalBuy #cards .ccharm,html body #modalBuy #cards .ccharm *,html body #btnBuy{animation:none!important}
+  html body #intro .ir{animation:spFade .4s both!important}
+  html body #intro .ir:hover,html body #modalBuy #cards .card:hover,html body #btnBuy:hover{transform:none!important;translate:none!important;scale:none!important}}
+/* Skip / Stop on the Spin stone: ivory, a size smaller, a thin edge (was big bold gold) */
+html body #spin #spinT{color:var(--ivory)!important;font-size:calc(var(--cell,80px) * .18)!important;-webkit-text-stroke:.09em var(--ink)!important;letter-spacing:.06em}
+/* ==== end A5-UI ==== */
+/* ==== A5-INFO (2026-11-27): the rules as animated slides, and the sound panel. Everything for the info deck and the horn's panel lives in
+   this block. Titles in the display face (TUD, swaps with the font), body in Montserrat, the Carved Slab stones, gold on night slate. ==== */
+html body #modalRules .sheet{display:flex!important;flex-direction:column;height:min(94vh,920px);max-height:100%;overflow:hidden!important;max-width:min(96vw,1000px)!important}
+html body #modalRules .sheethd,html body #modalRules .itabs{flex:none}
+html body #modalRules #rules{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:pan-y;margin:0 calc(-1*var(--sp));font-size:clamp(13px,1.85vmin,16px)}
+html body #modalRules .rs-track{display:flex;height:100%;transition:transform .6s cubic-bezier(.22,1,.36,1);will-change:transform}
+html body #modalRules .rs-track.instant{transition:none}
+html body #modalRules .rs-slide{position:relative;isolation:isolate;flex:0 0 100%;min-width:0;height:100%;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  padding:0 calc(var(--sp)*1.4);opacity:.2;transform:scale(.93);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1,.36,1);scrollbar-width:thin;scrollbar-color:#B8841A #0D121866}
+html body #modalRules .rs-slide.on{opacity:1;transform:none}
+html body #modalRules .rs-slide::-webkit-scrollbar{width:6px}html body #modalRules .rs-slide::-webkit-scrollbar-thumb{background:#B8841A;border-radius:6px}
+html body #modalRules .rs-in{max-width:780px;margin:0 auto;min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:.65em;padding:.6em 0 1.1em}
+html body #modalRules .rs-slide.on .rs-in>*{animation:rsUp .7s cubic-bezier(.22,1,.36,1) both}
+html body #modalRules .rs-slide.on .rs-in>:nth-child(2){animation-delay:.06s}html body #modalRules .rs-slide.on .rs-in>:nth-child(3){animation-delay:.12s}
+html body #modalRules .rs-slide.on .rs-in>:nth-child(4){animation-delay:.18s}html body #modalRules .rs-slide.on .rs-in>:nth-child(5){animation-delay:.24s}
+html body #modalRules .rs-slide.on .rs-in>:nth-child(n+6){animation-delay:.3s}
+@keyframes rsUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+/* type */
+html body #modalRules #rules h3{margin:0!important;text-align:center;font:400 clamp(22px,4.4vmin,42px)/1.05 TUD,sans-serif!important;color:var(--mustard)!important;-webkit-text-stroke:.07em var(--ink)!important;paint-order:stroke fill;text-shadow:0 .08em 0 var(--ink),0 0 .8em #F0B42933!important}
+html body #modalRules #rules p{margin:0!important;line-height:1.55;font-weight:600!important;color:var(--bone)!important;max-width:64ch;align-self:center}
+html body #modalRules #rules p b{color:var(--glint)!important;font-weight:800}
+html body #modalRules #rules .rs-lead,html body #modalRules #rules .rs-note{text-align:center;opacity:.85}
+html body #modalRules #rules .rs-note{font-size:.88em;opacity:.7}
+html body #modalRules #rules .rs-kick{font:800 clamp(10px,1.4vmin,13px)/1 Montserrat,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--glint)!important;text-align:center;opacity:.85}
+html body #modalRules #rules .rs-grp{font:800 clamp(10px,1.4vmin,13px)/1 Montserrat,sans-serif!important;letter-spacing:.22em;text-transform:uppercase;color:var(--slate2)!important;align-self:flex-start;max-width:none;margin:.4em 0 -.2em!important}
+html body #modalRules #rules .rs-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html body #modalRules #rules .tw{overflow:visible;margin:0}
+html body #modalRules #rules table{border:0!important}
+html body #modalRules #rules td,html body #modalRules #rules th{border:0!important;background:none!important}
+/* big number wells */
+html body #modalRules .rs-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.2vmin,12px)}
+html body #modalRules .rs-stats .st{flex:0 1 auto;min-width:6.5em;padding:.6em 1em .55em;border-radius:12px;text-align:center;background:linear-gradient(180deg,#0D1218cc,#121B24cc);box-shadow:inset 0 2px 6px #000c,0 0 0 2px #3D556088}
+html body #modalRules .rs-stats .st b{display:block;font:400 clamp(22px,4.6vmin,46px)/1 TUD,sans-serif;color:var(--mustard)!important;-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--ink)}
+html body #modalRules .rs-stats .st span{display:block;margin-top:.35em;font:800 clamp(9px,1.25vmin,12px)/1.25 Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--bone);opacity:.8}
+html body #modalRules .rs-stats .st.tm b{display:flex;gap:.2em;justify-content:center;font-size:clamp(16px,3vmin,28px)}
+/* chips: Small bone, Medium gold, Large gold with a glow */
+html body #modalRules #rules .mt{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;margin:.12em;padding:.12em .55em;border-radius:99px;font:400 1em/1.1 TUD,sans-serif;font-style:normal;
+  background:linear-gradient(180deg,#DCD6C8,#9FA7A6)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;box-shadow:0 2px 0 var(--ink)}
+html body #modalRules #rules .mt.tM{background:linear-gradient(180deg,#FFE6A0,#F0B429 55%,#B8841A)!important}
+html body #modalRules #rules .mt.tL{background:linear-gradient(180deg,#F0B429,#8F6614)!important;color:#FFF4CC!important;box-shadow:0 2px 0 var(--ink),0 0 10px #F0B429aa}
+/* 1. the opening slide */
+html body #modalRules .rs-logo{width:min(380px,62%);align-self:center;filter:drop-shadow(0 6px 10px #000a);animation:rsFloat 5s ease-in-out infinite}
+html body #modalRules .rs-slide.on .rs-logo{animation:rsUp .7s cubic-bezier(.22,1,.36,1) both,rsFloat 5s ease-in-out .7s infinite}
+@keyframes rsFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+/* 2. the pay table: each symbol a card, the 3/4/5 counts drawn by CSS (the cells keep only the pay, the Engine audit reads them) */
+html body #modalRules .rs-pt{display:block;width:100%}
+html body #modalRules .rs-pt thead{display:none}
+html body #modalRules .rs-pt tbody{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vmin,12px)}
+html body #modalRules .rs-pt tr{display:flex;flex-direction:column;gap:2px;padding:.45em .45em .4em;border-radius:12px;
+  background:linear-gradient(180deg,#22313B,#16212A)!important;box-shadow:inset 0 0 0 2px #0D1218,0 3px 0 #0D1218}
+html body #modalRules .rs-pt tr.prem{background:radial-gradient(120% 70% at 50% 0%,#F0B42933,transparent 60%),linear-gradient(180deg,#26353F,#16212A)!important;box-shadow:inset 0 0 0 2px #0D1218,0 0 0 2px #B8841A88,0 3px 0 #0D1218}
+html body #modalRules .rs-pt td{display:flex!important;align-items:baseline;justify-content:space-between;gap:.5em;padding:.1em .5em!important;border-radius:6px;background:#0D121866!important;text-align:right!important;font:400 clamp(13px,2vmin,19px)/1.1 Hank,TUD,sans-serif!important;color:var(--glint)!important}
+html body #modalRules .rs-pt td::before{text-transform:uppercase;font:800 clamp(8px,1.1vmin,11px)/1 Montserrat,sans-serif;letter-spacing:.12em;color:var(--slate2)}
+html body #modalRules .rs-pt td:nth-child(4){order:1}html body #modalRules .rs-pt td:nth-child(3){order:2}html body #modalRules .rs-pt td:nth-child(2){order:3}
+html body #modalRules .rs-pt td:nth-child(2)::before{content:"3 in a row"}html body #modalRules .rs-pt td:nth-child(3)::before{content:"4 in a row"}html body #modalRules .rs-pt td:nth-child(4)::before{content:"5 in a row"}
+html body #modalRules .rs-pt td.s{order:0;background:none!important;justify-content:center;display:flex!important;flex-direction:column;align-items:center;gap:.2em;margin-bottom:.35em;white-space:normal!important}
+html body #modalRules .rs-pt td.s::before{display:none}
+html body #modalRules .rs-pt td.s img{width:clamp(40px,6.6vmin,70px)!important;height:clamp(40px,6.6vmin,70px)!important;margin:0!important;object-fit:contain;filter:drop-shadow(0 4px 4px #000b)}
+html body #modalRules .rs-pt tr.low td.s img{width:clamp(34px,5.4vmin,56px)!important;height:clamp(34px,5.4vmin,56px)!important}
+html body #modalRules .rs-pt td.s span{font:800 clamp(10px,1.45vmin,13px)/1.2 Montserrat,sans-serif;color:var(--bone)}
+html body #modalRules .rs-slide.on .rs-pt tr{animation:rsPop .55s cubic-bezier(.3,1.4,.5,1) both}
+html body #modalRules .rs-slide.on .rs-pt tr:nth-child(2){animation-delay:.07s}html body #modalRules .rs-slide.on .rs-pt tr:nth-child(3){animation-delay:.14s}html body #modalRules .rs-slide.on .rs-pt tr:nth-child(4){animation-delay:.21s}
+@keyframes rsPop{from{opacity:0;transform:translateY(14px) scale(.9)}to{opacity:1;transform:none}}
+html body #modalRules .rs-pt tr:hover td.s img{animation:rsWob .5s ease}
+@keyframes rsWob{30%{transform:rotate(-6deg) scale(1.08)}60%{transform:rotate(4deg) scale(1.05)}}
+/* 3. the stopwatch: a big turning glow behind it; the 5 Stopwatches win as one wide gold card */
+html body #modalRules .rs-split{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,2fr);gap:clamp(10px,2vmin,22px);align-items:center}
+html body #modalRules .rs-split>div{display:flex;flex-direction:column;gap:.65em}
+html body #modalRules .rs-fig{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em}
+html body #modalRules .rs-bigw{position:relative;width:min(100%,170px);filter:drop-shadow(0 6px 8px #000b);animation:rsBob 3.2s ease-in-out infinite}
+html body #modalRules .rs-wild .rs-fig::before{content:"";position:absolute;width:min(100%,210px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#F0B42900,#F0B42955,#F0B42900 30%,#F0B42944 55%,#F0B42900 80%);filter:blur(6px);animation:rsSpin 9s linear infinite}
+@keyframes rsBob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
+@keyframes rsSpin{to{transform:rotate(1turn)}}
+html body #modalRules .rs-five tbody{grid-template-columns:1fr}
+html body #modalRules .rs-five tr{flex-direction:row;align-items:center;justify-content:center;gap:1em;padding:.5em 1em;background:radial-gradient(90% 140% at 50% 50%,#F0B42940,transparent 70%),linear-gradient(180deg,#26353F,#16212A)!important;box-shadow:inset 0 0 0 2px #0D1218,0 0 0 2px #F0B429,0 0 18px #F0B42966}
+html body #modalRules .rs-five td:empty{display:none!important}
+html body #modalRules .rs-five td.s{flex-direction:row;margin:0;gap:.6em}
+html body #modalRules .rs-five td.s img{width:44px!important;height:44px!important}
+html body #modalRules .rs-five td.s span{font-size:clamp(12px,1.8vmin,16px)}
+html body #modalRules .rs-five td:last-child{background:none!important;font-size:clamp(22px,4vmin,36px)!important;color:var(--mustard)!important;-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill}
+html body #modalRules .rs-five td:last-child::before{display:none}
+/* 4. multipliers: one card per watch size */
+html body #modalRules .rs-tiers{display:block;width:100%}html body #modalRules .rs-tiers thead{display:none}
+html body #modalRules .rs-tiers tbody{display:grid;gap:clamp(6px,1.2vmin,12px)}
+html body #modalRules .rs-tiers tr{display:grid;grid-template-columns:minmax(5.5em,auto) 1fr;align-items:center;gap:.8em;padding:.55em .9em;border-radius:12px;background:linear-gradient(180deg,#22313B,#16212A)!important;box-shadow:inset 0 0 0 2px #0D1218,0 3px 0 #0D1218}
+html body #modalRules .rs-tiers td{padding:0!important;text-align:left!important}
+html body #modalRules .rs-tiers td.s span{font:400 clamp(16px,2.8vmin,26px)/1 TUD,sans-serif;color:var(--mustard);-webkit-text-stroke:.06em var(--ink);paint-order:stroke fill}
+html body #modalRules .rs-tiers td.vals{font-size:clamp(13px,2vmin,18px)}
+html body #modalRules .rs-slide.on .rs-tiers tr{animation:rsSlideIn .6s cubic-bezier(.22,1,.36,1) both}
+html body #modalRules .rs-slide.on .rs-tiers tr:nth-child(2){animation-delay:.1s}html body #modalRules .rs-slide.on .rs-tiers tr:nth-child(3){animation-delay:.2s}
+@keyframes rsSlideIn{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+/* 5. Rabbit Holes: three holes drop in */
+html body #modalRules .rs-holerow{display:flex;justify-content:center;gap:clamp(8px,2vmin,20px)}
+html body #modalRules .rs-holerow img{width:clamp(56px,11vmin,110px);filter:drop-shadow(0 6px 6px #000b)}
+html body #modalRules .rs-slide.on .rs-holerow img{animation:rsDrop .7s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.15s + var(--d))}
+@keyframes rsDrop{from{opacity:0;transform:translateY(-40px) scale(.7)}to{opacity:1;transform:none}}
+/* 6. every watch keeps time: the rim's lit segments go out one per spin, red on the last, then the watch vanishes (loops while the slide is on) */
+html body #modalRules .rs-watch{position:relative;width:clamp(96px,20vmin,180px);aspect-ratio:1}
+html body #modalRules .rs-watch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+html body #modalRules .rs-watch .seg{fill:none;stroke:#F0B429;stroke-width:7;stroke-linecap:round;filter:drop-shadow(0 0 3px #F0B429aa)}
+html body #modalRules .rs-watch img{position:absolute;inset:16%;width:68%;height:68%;object-fit:contain;filter:drop-shadow(0 4px 4px #000b)}
+html body #modalRules .rs-watch .w1{opacity:0}
+html body #modalRules .rs-watch .wx{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);padding:.05em .5em;border-radius:99px;border:2px solid var(--ink);background:linear-gradient(180deg,#FFE6A0,#F0B429 55%,#B8841A);color:var(--ink);font:400 clamp(12px,2vmin,18px)/1.1 Hank,TUD,sans-serif}
+html body #modalRules .rs-cap{position:relative;height:1.4em;width:100%;text-align:center}
+html body #modalRules .rs-cap span{position:absolute;inset:0;opacity:0;font:400 clamp(14px,2.2vmin,20px)/1.4 TUD,sans-serif;color:var(--bone)}
+html body #modalRules .rs-cap .c3{color:#FF6B57}html body #modalRules .rs-cap .c4{color:var(--mustard)}
+html body #modalRules .rs-slide.on .rs-watch{animation:rsLife 6s ease-in-out infinite}
+html body #modalRules .rs-slide.on .rs-watch .s3{animation:rsS3 6s step-end infinite}
+html body #modalRules .rs-slide.on .rs-watch .s2{animation:rsS2 6s step-end infinite}
+html body #modalRules .rs-slide.on .rs-watch .s1{animation:rsS1 6s step-end infinite}
+html body #modalRules .rs-slide.on .rs-watch .w1{animation:rsRed 6s ease infinite}
+html body #modalRules .rs-slide.on .rs-cap .c1{animation:rsC1 6s infinite}html body #modalRules .rs-slide.on .rs-cap .c2{animation:rsC2 6s infinite}
+html body #modalRules .rs-slide.on .rs-cap .c3{animation:rsC3 6s infinite}html body #modalRules .rs-slide.on .rs-cap .c4{animation:rsC4 6s infinite}
+@keyframes rsS3{0%{opacity:1}25%{opacity:.1}100%{opacity:.1}}
+@keyframes rsS2{0%{opacity:1}50%{opacity:.1}100%{opacity:.1}}
+@keyframes rsS1{0%{opacity:1;stroke:#F0B429}50%{stroke:#E0301E;filter:drop-shadow(0 0 5px #E0301E)}75%{opacity:.1}100%{opacity:.1}}
+@keyframes rsRed{0%,48%{opacity:0}52%,74%{opacity:1}75%,100%{opacity:0}}
+@keyframes rsLife{0%,72%{opacity:1;transform:none}80%{opacity:0;transform:scale(1.3) rotate(10deg)}90%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes rsC1{0%,22%{opacity:1}25%,100%{opacity:0}}@keyframes rsC2{0%,24%{opacity:0}27%,47%{opacity:1}50%,100%{opacity:0}}
+@keyframes rsC3{0%,49%{opacity:0}52%,72%{opacity:1}75%,100%{opacity:0}}@keyframes rsC4{0%,74%{opacity:0}77%,88%{opacity:1}92%,100%{opacity:0}}
+/* the timer table as one card per bonus; the column names are drawn by CSS */
+html body #modalRules .rs-timers{display:block;width:100%}html body #modalRules .rs-timers thead{display:none}
+html body #modalRules .rs-timers tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.2vmin,12px)}
+html body #modalRules .rs-timers tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.3em;padding:.6em .6em .65em;border-radius:12px;background:linear-gradient(180deg,#22313B,#16212A)!important;box-shadow:inset 0 0 0 2px #0D1218,0 3px 0 #0D1218}
+html body #modalRules .rs-timers td{padding:0!important;text-align:center!important;font:400 clamp(16px,2.6vmin,24px)/1 Hank,TUD,sans-serif!important;color:var(--glint)!important}
+html body #modalRules .rs-timers td::before{display:block;margin-bottom:.3em;font:800 clamp(7px,1vmin,10px)/1.1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--slate2)}
+html body #modalRules .rs-timers td:nth-child(2)::before{content:"Holes"}html body #modalRules .rs-timers td:nth-child(3)::before{content:"Spins"}
+html body #modalRules .rs-timers td:nth-child(4)::before{content:"Small"}html body #modalRules .rs-timers td:nth-child(5)::before{content:"Med"}html body #modalRules .rs-timers td:nth-child(6)::before{content:"Large"}
+html body #modalRules .rs-timers td.s{grid-column:1 / -1;display:block!important;white-space:normal!important;margin-bottom:.3em}
+html body #modalRules .rs-timers td.s span{font:400 clamp(14px,2.2vmin,20px)/1.1 TUD,sans-serif;color:var(--mustard);-webkit-text-stroke:.06em var(--ink);paint-order:stroke fill}
+html body #modalRules .rs-timers td:last-child{grid-column:1 / -1;margin-top:.35em;font:700 clamp(10px,1.4vmin,12px)/1.35 Montserrat,sans-serif!important;color:var(--bone)!important;opacity:.85}
+html body #modalRules .rs-timers td:last-child::before{content:"Opens with";display:inline;margin-right:.4em;color:var(--glint)}
+/* 7-9. the bonuses: painted backdrop (slow push-in), drawn title plaque, the numbers in wells */
+html body #modalRules .rs-bonus::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#121B24ee 0%,#121B2466 30%,#121B2499 60%,#121B24f2 100%),var(--bg,none) center/cover no-repeat;transform-origin:50% 40%}
+html body #modalRules .rs-bonus.on::before{animation:rsPush 14s ease-out both}
+@keyframes rsPush{from{transform:scale(1.14)}to{transform:scale(1)}}
+html body #modalRules .rs-plaque{width:min(440px,78%);align-self:center}
+html body #modalRules .rs-plaque .cplq .ct{font-size:9cqw!important}
+html body #modalRules .rs-slide.on .rs-plaque{animation:rsPlq .8s cubic-bezier(.3,1.45,.5,1) .05s both}
+@keyframes rsPlq{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+html body #modalRules .rs-bonus .rs-stats .st{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);background:linear-gradient(180deg,#0D1218d0,#121B24c0)}
+html body #modalRules .rs-bonus .rs-open{text-align:center}
+/* 10. Time's Up: the drawn word, breathing */
+html body #modalRules .rs-tuword{align-self:center}
+html body #modalRules .rs-tuword img.lw{max-height:clamp(60px,14vmin,140px)!important;filter:drop-shadow(0 0 14px #F0B42999) drop-shadow(0 4px 0 #0D1218)}
+html body #modalRules .rs-slide.on .rs-tuword img.lw{animation:rsBreath 2.6s ease-in-out .6s infinite}
+@keyframes rsBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* 11. the Bonus Buy: the buy menu's own cards, cheapest first */
+html body #modalRules .rs-buygrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vmin,12px)}
+html body #modalRules .rs-buy{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#22313B,#16212A);box-shadow:inset 0 0 0 2px #0D1218,0 3px 0 #0D1218}
+html body #modalRules .rs-bface{display:flex;align-items:center;justify-content:center;aspect-ratio:16/11;padding:6% 5%;background:#121B24 center/cover no-repeat;box-shadow:inset 0 -2em 1.4em -1em #16212A}
+html body #modalRules .rs-bface .cplq .ct{font-size:9cqw!important}
+html body #modalRules .rs-bt{display:flex;flex-direction:column;align-items:center;gap:.3em;padding:.4em .5em .7em;text-align:center}
+html body #modalRules .rs-bt .pr{font:400 clamp(20px,3.4vmin,34px)/1 TUD,sans-serif;color:var(--mustard)!important;-webkit-text-stroke:.08em var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--ink)}
+html body #modalRules .rs-bt span{font:700 clamp(10px,1.4vmin,13px)/1.3 Montserrat,sans-serif;color:var(--bone)}
+html body #modalRules .rs-bt em{font:800 clamp(8px,1.1vmin,10px)/1 Montserrat,sans-serif;font-style:normal;letter-spacing:.14em;text-transform:uppercase;padding:.35em .7em;border-radius:99px;background:#0D1218;color:var(--glint);box-shadow:inset 0 0 0 1.5px #3D5560}
+html body #modalRules .rs-slide.on .rs-buy{animation:rsPop .55s cubic-bezier(.3,1.4,.5,1) both}
+html body #modalRules .rs-slide.on .rs-buy:nth-child(2){animation-delay:.07s}html body #modalRules .rs-slide.on .rs-buy:nth-child(3){animation-delay:.14s}html body #modalRules .rs-slide.on .rs-buy:nth-child(4){animation-delay:.21s}html body #modalRules .rs-slide.on .rs-buy:nth-child(5){animation-delay:.28s}
+/* 12. modes, RTP and max win: a real table on slate */
+html body #modalRules .rs-modes{width:100%;border-collapse:separate!important;border-spacing:0 4px}
+html body #modalRules #rules .rs-modes th{padding:.2em .6em!important;text-align:right;font:400 clamp(12px,1.8vmin,16px)/1 TUD,sans-serif!important;color:var(--mustard)!important}
+html body #modalRules #rules .rs-modes td{padding:.55em .6em!important;text-align:right;background:#16212A!important;font:700 clamp(12px,1.8vmin,16px)/1.2 Montserrat,sans-serif}
+html body #modalRules #rules .rs-modes td:nth-child(3){color:var(--glint)!important}
+html body #modalRules #rules .rs-modes th:first-child,html body #modalRules #rules .rs-modes td:first-child{text-align:left}
+html body #modalRules #rules .rs-modes td:first-child{border-radius:9px 0 0 9px;color:var(--mustard)!important;font-family:TUD,sans-serif!important;font-weight:400}html body #modalRules #rules .rs-modes td:last-child{border-radius:0 9px 9px 0}
+html body #modalRules #rules p.small{font-size:.82em;opacity:.65;text-align:center}
+/* 13. win names in the drawn lettering */
+html body #modalRules .rs-wn{width:100%;border-collapse:separate!important;border-spacing:0 6px}
+html body #modalRules #rules .rs-wn td{padding:.45em .9em!important;background:#16212A!important;text-align:right;font:400 clamp(14px,2.2vmin,20px)/1 Hank,TUD,sans-serif!important;color:var(--glint)!important}
+html body #modalRules #rules .rs-wn td.s{border-radius:10px 0 0 10px;text-align:left!important}html body #modalRules #rules .rs-wn td:last-child{border-radius:0 10px 10px 0}
+html body #modalRules #rules .rs-wn td.s img.lw{display:block;margin:0!important;width:auto!important;height:clamp(26px,4.6vmin,46px)!important;max-height:none;max-width:100%;object-fit:contain}
+html body #modalRules #rules .rs-wn tr.max td{background:linear-gradient(90deg,#3a2a0c,#16212A)!important;box-shadow:inset 0 0 0 2px #B8841A}
+html body #modalRules .rs-slide.on .rs-wn tr{animation:rsSlideIn .55s cubic-bezier(.22,1,.36,1) both}
+html body #modalRules .rs-slide.on .rs-wn tr:nth-child(2){animation-delay:.07s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(3){animation-delay:.14s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(4){animation-delay:.21s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(5){animation-delay:.28s}
+/* 14. the lines */
+html body #modalRules #rules .lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+html body #modalRules #rules .lm{padding:.35em .4em;border-radius:8px;background:#16212A;box-shadow:inset 0 0 0 1.5px #0D1218}
+html body #modalRules #rules .lm b{color:var(--mustard)}
+/* the Stake build's own sections (bet modes, buttons) and the small print */
+html body #modalRules .rs-extra .rs-in,html body #modalRules .rs-legal .rs-in{justify-content:flex-start}
+html body #modalRules #rules ul{margin:0;padding-left:1.2em;line-height:1.5;color:var(--bone)}
+html body #modalRules #rules li{margin:.35em 0}
+html body #modalRules #rules .rs-legal h3{font-size:clamp(18px,3vmin,28px)!important;margin-top:.5em!important}
+html body #modalRules #rules .credits{text-align:center;font-size:.8em;opacity:.7;margin-top:.6em}
+/* the slide controls: two stone arrows, the dots (the page you are on is a gold bar) and the page count */
+html body #modalRules .rs-nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:clamp(6px,1.2vmin,12px);padding-top:clamp(6px,1vmin,10px)}
+html body #modalRules .rs-arr{position:relative;flex:none;width:clamp(36px,6vmin,52px);height:clamp(36px,6vmin,52px);padding:0;border:0;background:var(--plate-3,#3D5560) center/100% 100% no-repeat;cursor:pointer;filter:drop-shadow(0 2px 0 #0D1218);transition:transform .1s,filter .15s}
+html body #modalRules .rs-arr::before{content:"";position:absolute;left:26%;top:24%;width:48%;height:52%;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 4L25 16L7 28Z' fill='%23F0B429' stroke='%230D1218' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E")}
+html body #modalRules .rs-prev::before{transform:scaleX(-1)}
+html body #modalRules .rs-arr::after{content:"";position:absolute;inset:-6px}
+html body #modalRules .rs-arr:hover:not(:disabled){filter:drop-shadow(0 2px 0 #0D1218) brightness(1.15)}
+html body #modalRules .rs-arr:active:not(:disabled){transform:scale(.92)}
+html body #modalRules .rs-arr:disabled{filter:grayscale(.8) brightness(.5);cursor:default}
+html body #modalRules .rs-mid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.35em}
+html body #modalRules .rs-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(4px,.7vmin,7px)}
+html body #modalRules .rs-dots button{position:relative;width:clamp(7px,1.1vmin,10px);height:clamp(7px,1.1vmin,10px);padding:0;border:0;border-radius:99px;background:#0D1218;box-shadow:inset 0 0 0 1.5px #6F8794;cursor:pointer;transition:width .35s cubic-bezier(.22,1,.36,1),background .25s}
+html body #modalRules .rs-dots button::after{content:"";position:absolute;inset:-5px -2px}
+html body #modalRules .rs-dots button.on{width:clamp(20px,3vmin,30px);background:linear-gradient(180deg,#FFE6A0,#F0B429 55%,#B8841A);box-shadow:0 0 0 1.5px #0D1218,0 0 8px #F0B42999}
+html body #modalRules .rs-count{font:400 clamp(11px,1.5vmin,14px)/1 TUD,sans-serif;color:var(--slate2);letter-spacing:.08em}
+/* narrow screens: two cards a row, the picture over the words */
+@media (max-width:620px){
+  html body #modalRules .rs-pt tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #modalRules .rs-split{grid-template-columns:1fr}
+  html body #modalRules .rs-bigw{width:110px}
+  html body #modalRules .rs-timers tbody{grid-template-columns:1fr}
+  html body #modalRules .rs-buygrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #modalRules .rs-buy:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc(50% - 6px)}
+  html body #modalRules #rules .rs-modes td,html body #modalRules #rules .rs-modes th{padding-inline:.35em!important}
+  html body #modalRules .rs-plaque{width:min(340px,92%)}
+}
+@media (max-width:360px){html body #modalRules .rs-dots{gap:3px}html body #modalRules .rs-dots button{width:6px;height:6px}html body #modalRules .rs-dots button.on{width:16px}html body #modalRules .rs-stats .st{min-width:5em;padding:.5em .6em}}
+/* short landscape (phones on their side, popouts): content starts at the top, the numbers smaller, wide grids */
+@media (orientation:landscape) and (max-height:520px){
+  html body #modalRules .sheet{height:100%}
+  html body #modalRules .rs-in{justify-content:flex-start;gap:.45em;padding-top:.3em}
+  html body #modalRules #rules h3{font-size:clamp(18px,5.5vh,28px)!important}
+  html body #modalRules .rs-pt tbody{grid-template-columns:repeat(4,minmax(0,1fr))}
+  html body #modalRules .rs-split{grid-template-columns:minmax(0,.6fr) minmax(0,2fr)}
+  html body #modalRules .rs-logo{width:min(260px,40%)}
+  html body #modalRules .rs-plaque{width:min(300px,50%)}
+  html body #modalRules .rs-holerow img{width:min(70px,16vh)}
+  html body #modalRules .rs-buygrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+  html body #modalRules .rs-buy:last-child:nth-child(odd){grid-column:auto;width:auto}
+  html body #modalRules .rs-timers tbody{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* short landscape: the tabs and Close share one row (the panel title gives way), so the page keeps the height */
+@media (orientation:landscape) and (max-height:520px){
+  html body #modalRules .sheet{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;column-gap:var(--sp)}
+  html body #modalRules .sheet .sheethd{grid-column:2;grid-row:1;position:static!important;margin:0!important;padding:4px 0!important;background:none!important;box-shadow:none!important}
+  html body #modalRules .sheet .sheethd h2{display:none}
+  html body #modalRules .itabs{grid-column:1;grid-row:1;align-self:center;margin:4px 0!important}
+  html body #modalRules #rules{grid-column:1 / -1;grid-row:2}
+  html body #modalRules .rs-nav{grid-column:1 / -1;grid-row:3;padding-top:4px}
+  html body #modalRules .rs-arr{width:32px;height:32px}
+  html body #modalRules .rs-plaque{width:min(230px,36%)}
+  html body #modalRules .rs-logo{width:min(200px,30%)}
+}
+/* Popout S (400x225): every pixel to the page; the dots give way to the count */
+@media (max-height:300px){
+  html body #modalRules #rules{font-size:12px}
+  html body #modalRules .rs-dots{display:none}
+  html body #modalRules .rs-arr{width:28px;height:28px}
+  html body #modalRules .rs-nav{padding-top:3px}
+  html body #modalRules .rs-in{padding:.2em 0 .6em}
+  html body #modalRules .rs-stats .st{min-width:4.5em;padding:.3em .5em}
+  html body #modalRules .rs-stats .st b{font-size:20px}
+  html body #modalRules .rs-pt td.s img{width:34px!important;height:34px!important}
+  html body #modalRules .rs-logo{width:150px}
+}
+@media (prefers-reduced-motion:reduce){html body #modalRules .rs-track,html body #modalRules .rs-slide{transition:none}html body #modalRules #rules *,html body #modalRules #rules *::before{animation:none!important}}
+
+/* the sound panel: a small Carved Slab beside the horn, the all-sound switch on top, a slider each for sound effects and music */
+.sndpop{position:fixed;z-index:30;left:0;top:0;width:min(310px,calc(100vw - 16px));box-sizing:border-box;padding:calc(var(--sp)*.9) var(--sp) var(--sp);
+  border-style:solid;border-width:var(--rim);border-color:#3D5560;border-image:var(--plate-1) 52 / var(--rim) stretch;background:linear-gradient(180deg,#22313B,#1B2730 55%,#16212A);background-clip:padding-box;
+  box-shadow:0 1.2vmin 3vmin #0D1218d9;color:var(--bone);font-family:Montserrat,sans-serif;display:flex;flex-direction:column;gap:clamp(8px,1.4vmin,14px)}
+.sndpop[hidden]{display:none}
+.sndpop.in{animation:spIn .26s cubic-bezier(.3,1.4,.5,1)}
+.sndpop[data-side=r]{transform-origin:0 var(--ay,50%)}.sndpop[data-side=t]{transform-origin:var(--ax,50%) 100%}.sndpop[data-side=b]{transform-origin:var(--ax,50%) 0}
+@keyframes spIn{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+.sndpop .sp-hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sndpop .sp-t{font:400 clamp(18px,3vmin,24px)/1 TUD,sans-serif;color:var(--mustard);-webkit-text-stroke:.07em var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--ink)}
+.sndpop .sp-tog{position:relative;flex:none;width:68px;height:32px;padding:0 9px;border-radius:99px;border:2px solid #6F8794;background:#0D1218;box-shadow:inset 0 2px 3px #000a;color:var(--bone);
+  display:flex;align-items:center;justify-content:flex-end;font:400 12px/1 TUD,sans-serif;letter-spacing:.05em;cursor:pointer}
+.sndpop .sp-tog::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(#F2EDE4,#DCD6C8);box-shadow:0 1px 0 #0D1218;transition:transform .2s cubic-bezier(.3,1.5,.5,1)}
+.sndpop .sp-tog.on{justify-content:flex-start;border-color:var(--ink);background:linear-gradient(180deg,#FFE6A0,#F0B429 50%,#B8841A);color:var(--ink)}
+.sndpop .sp-tog.on::after{transform:translateX(36px)}
+.sndpop .sp-tog::before{content:"";position:absolute;inset:-8px -6px}
+.sndpop .sp-row{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;padding:.45em .55em;border-radius:10px;background:#0D121880;box-shadow:inset 0 2px 4px #0D1218;transition:opacity .2s}
+.sndpop .sp-ic{position:relative;width:40px;height:40px;padding:0;border:0;border-radius:10px;cursor:pointer;background:#16212A center/62% no-repeat;box-shadow:inset 0 0 0 2px #3D5560,0 2px 0 #0D1218}
+.sndpop .sp-ic.ic-sfx{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 12h6l8-6v20l-8-6H4z' fill='%23F0B429' stroke='%230D1218' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M22 11c2 3 2 7 0 10M25.5 8c4 5 4 11 0 16' fill='none' stroke='%230D1218' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M22 11c2 3 2 7 0 10M25.5 8c4 5 4 11 0 16' fill='none' stroke='%23F0B429' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E")}
+.sndpop .sp-ic.ic-music{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 6v15.5a4.5 4 0 1 0 3 3.8V12l10-2.5v9a4.5 4 0 1 0 3 3.8V3z' fill='%23F0B429' stroke='%230D1218' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.sndpop .sp-ic:not(.on){filter:grayscale(.9) brightness(.7)}
+.sndpop .sp-ic:not(.on)::after{content:"";position:absolute;left:18%;right:18%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--bone);box-shadow:0 0 0 1.5px #0D1218;transform:rotate(-40deg)}
+.sndpop .sp-ic:active{transform:scale(.92)}
+.sndpop .sp-c{min-width:0;display:flex;flex-direction:column;gap:4px}
+.sndpop .sp-l{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.sndpop label{font:800 12px/1.1 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--bone)}
+.sndpop output{font:400 14px/1 Hank,TUD,sans-serif;color:var(--glint);min-width:3ch;text-align:right}
+.sndpop .sp-r{-webkit-appearance:none;appearance:none;width:100%;height:26px;margin:0;background:transparent;cursor:pointer;--v:50%}
+.sndpop .sp-r::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#B8841A,#F0B429 var(--v),#0D1218 var(--v));box-shadow:inset 0 2px 3px #000a,0 0 0 2px #3D5560}
+.sndpop .sp-r::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 40% 35%,#FFF4CC,#F0B429 55%,#B8841A);box-shadow:0 2px 0 #0D1218}
+.sndpop .sp-r::-moz-range-track{height:10px;border-radius:99px;background:#0D1218;box-shadow:inset 0 2px 3px #000a,0 0 0 2px #3D5560}
+.sndpop .sp-r::-moz-range-progress{height:10px;border-radius:99px;background:linear-gradient(90deg,#B8841A,#F0B429)}
+.sndpop .sp-r::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 40% 35%,#FFF4CC,#F0B429 55%,#B8841A)}
+.sndpop .sp-r:focus-visible{outline:2px solid #FFE6A0;outline-offset:2px;border-radius:99px}
+.sndpop .sp-row.mute .sp-r{filter:grayscale(1) brightness(.75)}
+.sndpop.all-off .sp-row{opacity:.55}
+@media (max-height:300px){.sndpop{gap:5px;width:min(270px,calc(100vw - 16px))}.sndpop .sp-row{padding:.25em .4em;gap:7px}.sndpop .sp-ic{width:30px;height:30px}.sndpop .sp-t{font-size:16px}.sndpop .sp-tog{height:26px;width:60px}.sndpop .sp-tog::after{width:18px;height:18px}.sndpop .sp-tog.on::after{transform:translateX(32px)}}
+html body #hud #btnSound.open{filter:drop-shadow(0 0 6px #F0B429cc) brightness(1.1)}
+/* ==== end A5-INFO ==== */
