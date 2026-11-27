@@ -136,7 +136,7 @@ function loadSid() {
 
 const Server = {
   sid: null,
-  game: () => apiCall('/game?game=timesup'),
+  game: () => apiCall('/game?game=timesup').then(g => { const L = { BASE: 'Spin', SALT: 'Drink Me', ORDER: 'Running Late', LUNCH: 'Down The Rabbit Hole', DINNER: 'Mad Tea Party', BON: 'Now Or Never' }; ((g && g.modes) || []).forEach(m => { if (L[m.name]) m.label = L[m.name]; }); return g; }),
   auth: () => apiCall('/wallet/authenticate', { sessionID: Server.sid }),
   deposit: amount => apiCall('/wallet/deposit', { sessionID: Server.sid, amount }),
   play: (mode, amount, cost) => apiCall('/wallet/play', { sessionID: Server.sid, mode, amount, cost }),
