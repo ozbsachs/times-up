@@ -1,5 +1,5 @@
 (function(){'use strict';
-const MANIFEST=[{"p":"assets/anim/cat.win.pack.mp4","s":196693,"v":"90ef2da1"},{"p":"assets/anim/cat.win.webm","s":340270,"v":"498de77d"},{"p":"assets/anim/caterpillar.win.pack.mp4","s":126150,"v":"0e05167a"},{"p":"assets/anim/caterpillar.win.webm","s":238569,"v":"f347ca8f"},{"p":"assets/anim/clubs.win.pack.mp4","s":136433,"v":"822561ae"},{"p":"assets/anim/clubs.win.webm","s":287902,"v":"e97111fb"},{"p":"assets/anim/crown.win.pack.mp4","s":122427,"v":"d899c765"},{"p":"assets/anim/crown.win.webm","s":316110,"v":"fb71031d"},{"p":"assets/anim/diamonds.win.pack.mp4","s":119610,"v":"61b318f7"},{"p":"assets/anim/diamonds.win.webm","s":246288,"v":"5bce4429"},{"p":"assets/anim/hat.win.pack.mp4","s":171592,"v":"7deae1a2"},{"p":"assets/anim/hat.win.webm","s":397311,"v":"395e48a1"},{"p":"assets/anim/hearts.win.pack.mp4","s":115338,"v":"d3db8eb9"},{"p":"assets/anim/hearts.win.webm","s":237192,"v":"afd31148"},{"p":"assets/anim/hole.win.pack.mp4","s":268201,"v":"c18c2ccf"},{"p":"assets/anim/hole.win.webm","s":531091,"v":"23bd4272"},{"p":"assets/anim/rabbit.bait.pack.mp4","s":1363210,"v":"b672281c"},{"p":"assets/anim/rabbit.bait.webm","s":2150110,"v":"1063c2e6"},{"p":"assets/anim/rabbit.bigwin.pack.mp4","s":1470015,"v":"6e22dd72"},{"p":"assets/anim/rabbit.bigwin.webm","s":2690848,"v":"0168fbab"},{"p":"assets/anim/rabbit.bored.pack.mp4","s":1502810,"v":"7dcfbf84"},{"p":"assets/anim/rabbit.bored.webm","s":2435694,"v":"52fb1a1f"},{"p":"assets/anim/rabbit.drink.pack.mp4","s":1874022,"v":"76c8c72c"},{"p":"assets/anim/rabbit.drink.webm","s":3432189,"v":"68f08725"},{"p":"assets/anim/rabbit.flinch.pack.mp4","s":1620561,"v":"2b08ab64"},{"p":"assets/anim/rabbit.flinch.webm","s":2653033,"v":"a530e6c4"},{"p":"assets/anim/rabbit.idle.pack.mp4","s":1416906,"v":"2f902462"},{"p":"assets/anim/rabbit.idle.webm","s":2088183,"v":"d30011a4"},{"p":"assets/anim/rabbit.max.pack.mp4","s":1955864,"v":"7d3ce556"},{"p":"assets/anim/rabbit.max.webm","s":4333202,"v":"aad668ed"},{"p":"assets/anim/rabbit.multi.pack.mp4","s":1408571,"v":"d7a4dc69"},{"p":"assets/anim/rabbit.multi.webm","s":2496193,"v":"e7a22521"},{"p":"assets/anim/rabbit.throw.pack.mp4","s":1533426,"v":"25a9b833"},{"p":"assets/anim/rabbit.throw.webm","s":2795550,"v":"2b563d89"},{"p":"assets/anim/spades.win.pack.mp4","s":94758,"v":"ff7b4149"},{"p":"assets/anim/spades.win.webm","s":182258,"v":"b19cc63a"},{"p":"assets/anim/watch.win.pack.mp4","s":188246,"v":"cbd26d0f"},{"p":"assets/anim/watch.win.webm","s":366772,"v":"03265f71"},{"p":"assets/audio/bagChime.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/bagChime.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/bagSlap.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/bagSlap.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/bagTrigger.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/bagTrigger.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/bigOrder.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/bigOrder.ogg","s":91421,"v":"620f3e88"},{"p":"assets/audio/broke.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/broke.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/buyCancel.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/buyCancel.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/buyConfirm.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/buyConfirm.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/clang.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/clang.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/click.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/click.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/countBell.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/countBell.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/countBoom.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/countBoom.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/deposit.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/deposit.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/fanfare0.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare0.ogg","s":91421,"v":"cd672746"},{"p":"assets/audio/fanfare1.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare1.ogg","s":91421,"v":"43849f2a"},{"p":"assets/audio/fanfare2.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare2.ogg","s":91421,"v":"a08cbf00"},{"p":"assets/audio/fanfare3.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare3.ogg","s":91421,"v":"32b036d8"},{"p":"assets/audio/fanfare4.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare4.ogg","s":91421,"v":"f59a9e5b"},{"p":"assets/audio/lastTick.mp3","s":5060,"v":"9006ff0e"},{"p":"assets/audio/lastTick.ogg","s":6997,"v":"16b8ecbd"},{"p":"assets/audio/line.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/line.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/lose.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/lose.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/musicBase.mp3","s":467741,"v":"166e6d5f"},{"p":"assets/audio/musicBase.ogg","s":343241,"v":"6ca43804"},{"p":"assets/audio/musicRush.mp3","s":384045,"v":"67db6d68"},{"p":"assets/audio/musicRush.ogg","s":272824,"v":"35f43c4e"},{"p":"assets/audio/ping.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/ping.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/reelStop.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/reelStop.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/rush1.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush1.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush2.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush2.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush3.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush3.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rushEnd.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/rushEnd.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/sizzle.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/sizzle.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/spin.mp3","s":6941,"v":"f757ea0b"},{"p":"assets/audio/spin.ogg","s":7763,"v":"a0aec648"},{"p":"assets/audio/spinBed.mp3","s":56886,"v":"3eb7e280"},{"p":"assets/audio/spinBed.ogg","s":42184,"v":"1c250e3d"},{"p":"assets/audio/splat.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/splat.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/tease.mp3","s":18853,"v":"c4d4d51a"},{"p":"assets/audio/tease.ogg","s":13892,"v":"f3df1465"},{"p":"assets/audio/tick.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/tick.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/watchVanish.mp3","s":6941,"v":"b4144b1f"},{"p":"assets/audio/watchVanish.ogg","s":8100,"v":"fb96b083"},{"p":"assets/audio/whoosh.mp3","s":5687,"v":"d7aed6b5"},{"p":"assets/audio/whoosh.ogg","s":7596,"v":"4172d321"},{"p":"assets/audio/winSmall.mp3","s":7881,"v":"66172600"},{"p":"assets/audio/winSmall.ogg","s":9384,"v":"c3e4536f"},{"p":"assets/audio/winTiny.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/winTiny.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/bg/base.webp","s":193618,"v":"7b6a4f98"},{"p":"assets/letters/curious.webp","s":208172,"v":"e04f207b"},{"p":"assets/letters/curiouser.webp","s":162110,"v":"639b1332"},{"p":"assets/letters/digits.json","s":460,"v":"9c5fee84"},{"p":"assets/letters/digits.webp","s":153782,"v":"0fea8162"},{"p":"assets/letters/down-the-rabbit-hole.webp","s":132270,"v":"4f1393b0"},{"p":"assets/letters/drink-me.webp","s":178894,"v":"d61d83cc"},{"p":"assets/letters/hole-wipe.webp","s":363846,"v":"aa9a6ae3"},{"p":"assets/letters/mad-as-a-hatter.webp","s":152272,"v":"7d26be0a"},{"p":"assets/letters/mad-tea-party.webp","s":200118,"v":"24c7f946"},{"p":"assets/letters/now-or-never.webp","s":152692,"v":"af1cd0b9"},{"p":"assets/letters/off-the-clock.webp","s":150626,"v":"413a6bb9"},{"p":"assets/letters/off-with-their-heads.webp","s":135808,"v":"abc1b92b"},{"p":"assets/letters/running-late.webp","s":156078,"v":"3a8ba806"},{"p":"assets/letters/times-up.webp","s":162922,"v":"2d11c53f"},{"p":"assets/loader/hooligans-logo.webp","s":13818,"v":"10e92930"},{"p":"assets/loader/title-hood.svg","s":3133,"v":"51565af7"},{"p":"assets/rabbit/clips.json","s":1179,"v":"2bcadd2f"},{"p":"assets/rabbit/pose-bait.webp","s":73966,"v":"e7ac4f36"},{"p":"assets/rabbit/pose-bigwin.webp","s":76654,"v":"8d9c6d21"},{"p":"assets/rabbit/pose-bored.webp","s":81636,"v":"0b632c79"},{"p":"assets/rabbit/pose-drink.webp","s":123868,"v":"7a18d9ed"},{"p":"assets/rabbit/pose-flinch.webp","s":75522,"v":"c3acb71c"},{"p":"assets/rabbit/pose-idle.webp","s":82254,"v":"1f54cae5"},{"p":"assets/rabbit/pose-max.webp","s":104764,"v":"8bebd142"},{"p":"assets/rabbit/pose-multi.webp","s":68604,"v":"817a9d61"},{"p":"assets/rabbit/pose-throw.webp","s":80168,"v":"826db607"},{"p":"assets/scenes/curious-p.webp","s":148204,"v":"f2b59390"},{"p":"assets/scenes/curious.webp","s":173512,"v":"e3c7c51a"},{"p":"assets/scenes/curiouser-p.webp","s":155280,"v":"c4e3a0fa"},{"p":"assets/scenes/curiouser.webp","s":201244,"v":"bbd3d651"},{"p":"assets/scenes/end-p.webp","s":106088,"v":"a82d5277"},{"p":"assets/scenes/end.webp","s":283492,"v":"f3210285"},{"p":"assets/scenes/hatter-p.webp","s":91224,"v":"8f68c258"},{"p":"assets/scenes/hatter.webp","s":255148,"v":"2dce4a5e"},{"p":"assets/scenes/intro-1-p.webp","s":79602,"v":"87f015da"},{"p":"assets/scenes/intro-1.webp","s":192676,"v":"7f30aa5c"},{"p":"assets/scenes/intro-2-p.webp","s":91396,"v":"b0b215e8"},{"p":"assets/scenes/intro-2.webp","s":258910,"v":"1db13a43"},{"p":"assets/scenes/intro-3-p.webp","s":163264,"v":"1c7b0282"},{"p":"assets/scenes/intro-3.webp","s":162294,"v":"8441356a"},{"p":"assets/scenes/max-p.webp","s":164476,"v":"2e9f79fd"},{"p":"assets/scenes/max.webp","s":205390,"v":"338b3734"},{"p":"assets/scenes/offclock-p.webp","s":90842,"v":"1c186f41"},{"p":"assets/scenes/offclock.webp","s":242890,"v":"00bdd192"},{"p":"assets/sprite/cat.win.0.webp","s":122154,"v":"85eba591"},{"p":"assets/sprite/caterpillar.win.0.webp","s":84366,"v":"05a0df48"},{"p":"assets/sprite/clubs.win.0.webp","s":71776,"v":"e78e6cd0"},{"p":"assets/sprite/crown.win.0.webp","s":76174,"v":"f2111f07"},{"p":"assets/sprite/diamonds.win.0.webp","s":78024,"v":"3815205e"},{"p":"assets/sprite/hat.win.0.webp","s":100354,"v":"ee0e5a2a"},{"p":"assets/sprite/hearts.win.0.webp","s":60174,"v":"b4028d9f"},{"p":"assets/sprite/hole.win.0.webp","s":97914,"v":"ca13e48a"},{"p":"assets/sprite/rabbit.bait.0.webp","s":576812,"v":"8a6b40b5"},{"p":"assets/sprite/rabbit.bigwin.0.webp","s":654260,"v":"affc2eec"},{"p":"assets/sprite/rabbit.bored.0.webp","s":626640,"v":"1af4b2ec"},{"p":"assets/sprite/rabbit.drink.0.webp","s":751390,"v":"6fe113d4"},{"p":"assets/sprite/rabbit.flinch.0.webp","s":682176,"v":"7090b1a0"},{"p":"assets/sprite/rabbit.idle.0.webp","s":656028,"v":"d037bda1"},{"p":"assets/sprite/rabbit.max.0.webp","s":787766,"v":"708ee6c0"},{"p":"assets/sprite/rabbit.multi.0.webp","s":602136,"v":"698d5ad7"},{"p":"assets/sprite/rabbit.throw.0.webp","s":627782,"v":"16ed0c30"},{"p":"assets/sprite/spades.win.0.webp","s":54808,"v":"bb64f349"},{"p":"assets/sprite/watch.win.0.webp","s":119996,"v":"4bf8dbb0"},{"p":"assets/stage5/bg-1.webp","s":295990,"v":"cc793d97"},{"p":"assets/stage5/bg-2.webp","s":304908,"v":"7d78371d"},{"p":"assets/stage5/bg-3.webp","s":330392,"v":"367d1ebb"},{"p":"assets/stage5/logo.webp","s":169202,"v":"2b4458d2"},{"p":"assets/stage5/tier-big.webp","s":318384,"v":"485a0578"},{"p":"assets/stage5/tier-huge.webp","s":348566,"v":"c1cc3c58"},{"p":"assets/stage5/tier-max.webp","s":411556,"v":"9b951b6f"},{"p":"assets/stage5/title-1.webp","s":104070,"v":"1e510388"},{"p":"assets/stage5/title-2.webp","s":88288,"v":"593c7de0"},{"p":"assets/stage5/title-3.webp","s":95536,"v":"11022b53"},{"p":"assets/sym/cat.webp","s":40178,"v":"bae5515e"},{"p":"assets/sym/caterpillar.webp","s":30128,"v":"351cbd70"},{"p":"assets/sym/clubs.webp","s":29762,"v":"390185a0"},{"p":"assets/sym/crown.webp","s":30552,"v":"087bc0ee"},{"p":"assets/sym/diamonds.webp","s":24882,"v":"eeafb71a"},{"p":"assets/sym/hat.webp","s":35206,"v":"21b17c35"},{"p":"assets/sym/hearts.webp","s":26828,"v":"ddcaa88a"},{"p":"assets/sym/hole.webp","s":48936,"v":"1ff41e49"},{"p":"assets/sym/spades.webp","s":21542,"v":"c2b723ab"},{"p":"assets/sym/watch-red.webp","s":57968,"v":"12936955"},{"p":"assets/sym/watch.webp","s":59620,"v":"7fd91458"},{"p":"assets/ui/btn-auto.webp","s":7484,"v":"41b880dd"},{"p":"assets/ui/btn-info.webp","s":3628,"v":"a65e9629"},{"p":"assets/ui/btn-menu.webp","s":4958,"v":"e2a2767d"},{"p":"assets/ui/btn-minus.webp","s":4036,"v":"03437af3"},{"p":"assets/ui/btn-plus.webp","s":4686,"v":"837da8d3"},{"p":"assets/ui/btn-settings.webp","s":6618,"v":"b13ce3e1"},{"p":"assets/ui/btn-sound.webp","s":5982,"v":"d8002674"},{"p":"assets/ui/btn-spin.webp","s":15088,"v":"fefbc239"},{"p":"assets/ui/btn-turbo.webp","s":5906,"v":"542d88d7"},{"p":"assets/ui/frame.webp","s":115050,"v":"3e7ce229"},{"p":"assets/ui/layout.json","s":3416,"v":"2992906c"},{"p":"assets/ui/plate-1.webp","s":6110,"v":"b4a06524"},{"p":"assets/ui/plate-2.webp","s":5794,"v":"b29f4c11"},{"p":"assets/ui/plate-3.webp","s":5404,"v":"dd9da9c6"},{"p":"assets/ui/slab.webp","s":6518,"v":"6cc7607f"}];
+const MANIFEST=[{"p":"assets/anim/cat.win.pack.mp4","s":196693,"v":"90ef2da1"},{"p":"assets/anim/cat.win.webm","s":340270,"v":"498de77d"},{"p":"assets/anim/caterpillar.win.pack.mp4","s":126150,"v":"0e05167a"},{"p":"assets/anim/caterpillar.win.webm","s":238569,"v":"f347ca8f"},{"p":"assets/anim/clubs.win.pack.mp4","s":136433,"v":"822561ae"},{"p":"assets/anim/clubs.win.webm","s":287902,"v":"e97111fb"},{"p":"assets/anim/crown.win.pack.mp4","s":122427,"v":"d899c765"},{"p":"assets/anim/crown.win.webm","s":316110,"v":"fb71031d"},{"p":"assets/anim/diamonds.win.pack.mp4","s":119610,"v":"61b318f7"},{"p":"assets/anim/diamonds.win.webm","s":246288,"v":"5bce4429"},{"p":"assets/anim/hat.win.pack.mp4","s":171592,"v":"7deae1a2"},{"p":"assets/anim/hat.win.webm","s":397311,"v":"395e48a1"},{"p":"assets/anim/hearts.win.pack.mp4","s":170249,"v":"46b278c3"},{"p":"assets/anim/hearts.win.webm","s":375184,"v":"323ec8c4"},{"p":"assets/anim/hole.win.pack.mp4","s":268201,"v":"c18c2ccf"},{"p":"assets/anim/hole.win.webm","s":531091,"v":"23bd4272"},{"p":"assets/anim/rabbit.bait.pack.mp4","s":1335896,"v":"4afd131a"},{"p":"assets/anim/rabbit.bait.webm","s":2099101,"v":"715be229"},{"p":"assets/anim/rabbit.bigwin.pack.mp4","s":1448113,"v":"e579cf5c"},{"p":"assets/anim/rabbit.bigwin.webm","s":2633212,"v":"dd4df421"},{"p":"assets/anim/rabbit.bored.pack.mp4","s":1461452,"v":"0e7936ff"},{"p":"assets/anim/rabbit.bored.webm","s":2371379,"v":"c6e4e4c4"},{"p":"assets/anim/rabbit.drink.pack.mp4","s":1847988,"v":"6a7efbce"},{"p":"assets/anim/rabbit.drink.webm","s":3347258,"v":"41627b2e"},{"p":"assets/anim/rabbit.flinch.pack.mp4","s":1587830,"v":"12f746e3"},{"p":"assets/anim/rabbit.flinch.webm","s":2583168,"v":"2d92f88b"},{"p":"assets/anim/rabbit.idle.pack.mp4","s":1335965,"v":"e7e12bbb"},{"p":"assets/anim/rabbit.idle.webm","s":1970710,"v":"6b862384"},{"p":"assets/anim/rabbit.joy.pack.mp4","s":1829853,"v":"a417a0f0"},{"p":"assets/anim/rabbit.joy.webm","s":3775872,"v":"ab23aa08"},{"p":"assets/anim/rabbit.max.pack.mp4","s":1938544,"v":"9c2df8cd"},{"p":"assets/anim/rabbit.max.webm","s":4258467,"v":"946926d1"},{"p":"assets/anim/rabbit.multi.pack.mp4","s":1391769,"v":"cfd13670"},{"p":"assets/anim/rabbit.multi.webm","s":2442706,"v":"3afc3796"},{"p":"assets/anim/rabbit.throw.pack.mp4","s":1502847,"v":"95bd393e"},{"p":"assets/anim/rabbit.throw.webm","s":2723847,"v":"6fb3f064"},{"p":"assets/anim/spades.win.pack.mp4","s":94758,"v":"ff7b4149"},{"p":"assets/anim/spades.win.webm","s":182258,"v":"b19cc63a"},{"p":"assets/anim/watch.win.pack.mp4","s":188246,"v":"cbd26d0f"},{"p":"assets/anim/watch.win.webm","s":366772,"v":"03265f71"},{"p":"assets/audio/bagChime.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/bagChime.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/bagSlap.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/bagSlap.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/bagTrigger.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/bagTrigger.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/bigOrder.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/bigOrder.ogg","s":91421,"v":"620f3e88"},{"p":"assets/audio/broke.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/broke.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/buyCancel.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/buyCancel.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/buyConfirm.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/buyConfirm.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/clang.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/clang.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/click.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/click.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/countBell.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/countBell.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/countBoom.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/countBoom.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/deposit.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/deposit.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/fanfare0.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare0.ogg","s":91421,"v":"cd672746"},{"p":"assets/audio/fanfare1.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare1.ogg","s":91421,"v":"43849f2a"},{"p":"assets/audio/fanfare2.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare2.ogg","s":91421,"v":"a08cbf00"},{"p":"assets/audio/fanfare3.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare3.ogg","s":91421,"v":"32b036d8"},{"p":"assets/audio/fanfare4.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare4.ogg","s":91421,"v":"f59a9e5b"},{"p":"assets/audio/lastTick.mp3","s":5060,"v":"9006ff0e"},{"p":"assets/audio/lastTick.ogg","s":6997,"v":"16b8ecbd"},{"p":"assets/audio/line.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/line.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/lose.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/lose.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/musicBase.mp3","s":467741,"v":"166e6d5f"},{"p":"assets/audio/musicBase.ogg","s":343241,"v":"6ca43804"},{"p":"assets/audio/musicRush.mp3","s":384045,"v":"67db6d68"},{"p":"assets/audio/musicRush.ogg","s":272824,"v":"35f43c4e"},{"p":"assets/audio/ping.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/ping.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/reelStop.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/reelStop.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/rush1.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush1.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush2.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush2.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush3.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush3.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rushEnd.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/rushEnd.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/sizzle.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/sizzle.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/spin.mp3","s":6941,"v":"f757ea0b"},{"p":"assets/audio/spin.ogg","s":7763,"v":"a0aec648"},{"p":"assets/audio/spinBed.mp3","s":56886,"v":"3eb7e280"},{"p":"assets/audio/spinBed.ogg","s":42184,"v":"1c250e3d"},{"p":"assets/audio/splat.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/splat.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/tease.mp3","s":18853,"v":"c4d4d51a"},{"p":"assets/audio/tease.ogg","s":13892,"v":"f3df1465"},{"p":"assets/audio/tick.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/tick.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/watchVanish.mp3","s":6941,"v":"b4144b1f"},{"p":"assets/audio/watchVanish.ogg","s":8100,"v":"fb96b083"},{"p":"assets/audio/whoosh.mp3","s":5687,"v":"d7aed6b5"},{"p":"assets/audio/whoosh.ogg","s":7596,"v":"4172d321"},{"p":"assets/audio/winSmall.mp3","s":7881,"v":"66172600"},{"p":"assets/audio/winSmall.ogg","s":9384,"v":"c3e4536f"},{"p":"assets/audio/winTiny.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/winTiny.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/bg/base.webp","s":193618,"v":"7b6a4f98"},{"p":"assets/letters/curious.webp","s":208172,"v":"e04f207b"},{"p":"assets/letters/curiouser.webp","s":162110,"v":"639b1332"},{"p":"assets/letters/digits.json","s":460,"v":"9c5fee84"},{"p":"assets/letters/digits.webp","s":153782,"v":"0fea8162"},{"p":"assets/letters/down-the-rabbit-hole.webp","s":132270,"v":"4f1393b0"},{"p":"assets/letters/drink-me.webp","s":178894,"v":"d61d83cc"},{"p":"assets/letters/hole-wipe.webp","s":363846,"v":"aa9a6ae3"},{"p":"assets/letters/mad-as-a-hatter.webp","s":152272,"v":"7d26be0a"},{"p":"assets/letters/mad-tea-party.webp","s":200118,"v":"24c7f946"},{"p":"assets/letters/now-or-never.webp","s":152692,"v":"af1cd0b9"},{"p":"assets/letters/off-the-clock.webp","s":150626,"v":"413a6bb9"},{"p":"assets/letters/off-with-their-heads.webp","s":135808,"v":"abc1b92b"},{"p":"assets/letters/running-late.webp","s":156078,"v":"3a8ba806"},{"p":"assets/letters/times-up.webp","s":162922,"v":"2d11c53f"},{"p":"assets/loader/hooligans-logo.webp","s":13818,"v":"10e92930"},{"p":"assets/loader/title-hood.svg","s":3133,"v":"51565af7"},{"p":"assets/rabbit/clips.json","s":1179,"v":"2bcadd2f"},{"p":"assets/rabbit/pose-bait.webp","s":73966,"v":"e7ac4f36"},{"p":"assets/rabbit/pose-bigwin.webp","s":76654,"v":"8d9c6d21"},{"p":"assets/rabbit/pose-bored.webp","s":81636,"v":"0b632c79"},{"p":"assets/rabbit/pose-drink.webp","s":123868,"v":"7a18d9ed"},{"p":"assets/rabbit/pose-flinch.webp","s":75522,"v":"c3acb71c"},{"p":"assets/rabbit/pose-idle.webp","s":87910,"v":"c105d586"},{"p":"assets/rabbit/pose-joy.webp","s":83640,"v":"ecefc458"},{"p":"assets/rabbit/pose-max.webp","s":104764,"v":"8bebd142"},{"p":"assets/rabbit/pose-multi.webp","s":68604,"v":"817a9d61"},{"p":"assets/rabbit/pose-throw.webp","s":80168,"v":"826db607"},{"p":"assets/scenes/curious-p.webp","s":148204,"v":"f2b59390"},{"p":"assets/scenes/curious.webp","s":173512,"v":"e3c7c51a"},{"p":"assets/scenes/curiouser-p.webp","s":155280,"v":"c4e3a0fa"},{"p":"assets/scenes/curiouser.webp","s":201244,"v":"bbd3d651"},{"p":"assets/scenes/end-p.webp","s":106088,"v":"a82d5277"},{"p":"assets/scenes/end.webp","s":283492,"v":"f3210285"},{"p":"assets/scenes/hatter-p.webp","s":91224,"v":"8f68c258"},{"p":"assets/scenes/hatter.webp","s":255148,"v":"2dce4a5e"},{"p":"assets/scenes/intro-1-p.webp","s":79602,"v":"87f015da"},{"p":"assets/scenes/intro-1.webp","s":192676,"v":"7f30aa5c"},{"p":"assets/scenes/intro-2-p.webp","s":91396,"v":"b0b215e8"},{"p":"assets/scenes/intro-2.webp","s":258910,"v":"1db13a43"},{"p":"assets/scenes/intro-3-p.webp","s":163264,"v":"1c7b0282"},{"p":"assets/scenes/intro-3.webp","s":162294,"v":"8441356a"},{"p":"assets/scenes/max-p.webp","s":164476,"v":"2e9f79fd"},{"p":"assets/scenes/max.webp","s":205390,"v":"338b3734"},{"p":"assets/scenes/offclock-p.webp","s":90842,"v":"1c186f41"},{"p":"assets/scenes/offclock.webp","s":242890,"v":"00bdd192"},{"p":"assets/sprite/cat.win.0.webp","s":122154,"v":"85eba591"},{"p":"assets/sprite/caterpillar.win.0.webp","s":84366,"v":"05a0df48"},{"p":"assets/sprite/clubs.win.0.webp","s":71776,"v":"e78e6cd0"},{"p":"assets/sprite/crown.win.0.webp","s":76174,"v":"f2111f07"},{"p":"assets/sprite/diamonds.win.0.webp","s":78024,"v":"3815205e"},{"p":"assets/sprite/hat.win.0.webp","s":100354,"v":"ee0e5a2a"},{"p":"assets/sprite/hearts.win.0.webp","s":79058,"v":"da3a00ad"},{"p":"assets/sprite/hole.win.0.webp","s":97914,"v":"ca13e48a"},{"p":"assets/sprite/rabbit.bait.0.webp","s":568280,"v":"3d177c31"},{"p":"assets/sprite/rabbit.bigwin.0.webp","s":646040,"v":"19cf5cf6"},{"p":"assets/sprite/rabbit.bored.0.webp","s":617678,"v":"a5f800f7"},{"p":"assets/sprite/rabbit.drink.0.webp","s":742840,"v":"85f3b6c5"},{"p":"assets/sprite/rabbit.flinch.0.webp","s":673308,"v":"83487847"},{"p":"assets/sprite/rabbit.idle.0.webp","s":642232,"v":"c9073d4c"},{"p":"assets/sprite/rabbit.joy.0.webp","s":735950,"v":"32f2a7a8"},{"p":"assets/sprite/rabbit.max.0.webp","s":777648,"v":"e70ccae7"},{"p":"assets/sprite/rabbit.multi.0.webp","s":596420,"v":"6bb2c13f"},{"p":"assets/sprite/rabbit.throw.0.webp","s":620306,"v":"065e76fe"},{"p":"assets/sprite/spades.win.0.webp","s":54808,"v":"bb64f349"},{"p":"assets/sprite/watch.win.0.webp","s":119996,"v":"4bf8dbb0"},{"p":"assets/stage5/bg-1.webp","s":295990,"v":"cc793d97"},{"p":"assets/stage5/bg-2.webp","s":304908,"v":"7d78371d"},{"p":"assets/stage5/bg-3.webp","s":330392,"v":"367d1ebb"},{"p":"assets/stage5/logo.webp","s":169202,"v":"2b4458d2"},{"p":"assets/stage5/tier-big.webp","s":318384,"v":"485a0578"},{"p":"assets/stage5/tier-huge.webp","s":348566,"v":"c1cc3c58"},{"p":"assets/stage5/tier-max.webp","s":411556,"v":"9b951b6f"},{"p":"assets/stage5/title-1.webp","s":104070,"v":"1e510388"},{"p":"assets/stage5/title-2.webp","s":88288,"v":"593c7de0"},{"p":"assets/stage5/title-3.webp","s":95536,"v":"11022b53"},{"p":"assets/sym/cat.webp","s":40178,"v":"bae5515e"},{"p":"assets/sym/caterpillar.webp","s":30128,"v":"351cbd70"},{"p":"assets/sym/clubs.webp","s":29762,"v":"390185a0"},{"p":"assets/sym/crown.webp","s":30552,"v":"087bc0ee"},{"p":"assets/sym/diamonds.webp","s":24882,"v":"eeafb71a"},{"p":"assets/sym/hat.webp","s":35206,"v":"21b17c35"},{"p":"assets/sym/hearts.webp","s":26828,"v":"ddcaa88a"},{"p":"assets/sym/hole.webp","s":48936,"v":"1ff41e49"},{"p":"assets/sym/spades.webp","s":21542,"v":"c2b723ab"},{"p":"assets/sym/watch-red.webp","s":57968,"v":"12936955"},{"p":"assets/sym/watch.webp","s":59620,"v":"7fd91458"},{"p":"assets/symidle/cat-char.webp","s":17372,"v":"1aab9e34"},{"p":"assets/symidle/cat-grin.webp","s":6092,"v":"148943a0"},{"p":"assets/symidle/cat-tile.webp","s":27618,"v":"c19eab0a"},{"p":"assets/symidle/caterpillar-char.webp","s":11406,"v":"113b11b8"},{"p":"assets/symidle/caterpillar-tile.webp","s":22958,"v":"56382218"},{"p":"assets/symidle/clubs-char.webp","s":16810,"v":"127db776"},{"p":"assets/symidle/clubs-tile.webp","s":17514,"v":"3e7396eb"},{"p":"assets/symidle/crown-char.webp","s":21300,"v":"fc06298b"},{"p":"assets/symidle/crown-tile.webp","s":11954,"v":"9d71e895"},{"p":"assets/symidle/diamonds-char.webp","s":13680,"v":"d72334b8"},{"p":"assets/symidle/diamonds-tile.webp","s":17470,"v":"1294b489"},{"p":"assets/symidle/hat-char.webp","s":23272,"v":"4514b715"},{"p":"assets/symidle/hat-cup.webp","s":6116,"v":"84634e83"},{"p":"assets/symidle/hat-tile.webp","s":16562,"v":"1542560e"},{"p":"assets/symidle/hearts-char.webp","s":19588,"v":"a403f169"},{"p":"assets/symidle/hearts-tile.webp","s":13926,"v":"251cf4c8"},{"p":"assets/symidle/hole-char.webp","s":28694,"v":"d97acf51"},{"p":"assets/symidle/hole-tile.webp","s":48208,"v":"1a82d756"},{"p":"assets/symidle/spades-char.webp","s":10800,"v":"b05730a4"},{"p":"assets/symidle/spades-tile.webp","s":14942,"v":"8efb1a91"},{"p":"assets/ui/btn-auto.webp","s":7484,"v":"41b880dd"},{"p":"assets/ui/btn-bonus.webp","s":9508,"v":"6792bcf3"},{"p":"assets/ui/btn-info.webp","s":3628,"v":"a65e9629"},{"p":"assets/ui/btn-menu.webp","s":4958,"v":"e2a2767d"},{"p":"assets/ui/btn-minus.webp","s":4036,"v":"03437af3"},{"p":"assets/ui/btn-plus.webp","s":4686,"v":"837da8d3"},{"p":"assets/ui/btn-settings.webp","s":6618,"v":"b13ce3e1"},{"p":"assets/ui/btn-sound.webp","s":5982,"v":"d8002674"},{"p":"assets/ui/btn-spin.webp","s":15088,"v":"fefbc239"},{"p":"assets/ui/btn-turbo.webp","s":5906,"v":"542d88d7"},{"p":"assets/ui/frame.webp","s":115050,"v":"3e7ce229"},{"p":"assets/ui/layout.json","s":3416,"v":"2992906c"},{"p":"assets/ui/plate-1.webp","s":6110,"v":"b4a06524"},{"p":"assets/ui/plate-2.webp","s":5794,"v":"b29f4c11"},{"p":"assets/ui/plate-3.webp","s":5404,"v":"dd9da9c6"},{"p":"assets/ui/slab.webp","s":6414,"v":"77e933bf"},{"p":"assets/ui/tier-rim.webp","s":9274,"v":"c264e581"},{"p":"assets/ui/tier-well.webp","s":1072,"v":"63782383"}];
 // ---- 00-config.js
 // API base: ?rgs= (local testing), else FRIES5_RGS at build time, else the live casino.
 const Q = new URLSearchParams(location.search);
@@ -45,12 +45,12 @@ const LOTTERY = new Set(['BON']);
 const BUY_ORDER = ['SALT', 'ORDER', 'BON', 'LUNCH', 'DINNER'];
 const ARMABLE = new Set(['SALT', 'ORDER', 'BON']);   // buys that stay on, spin after spin
 const ARM_CONFIRM = new Set(['ORDER', 'BON']);   // the dear ones ask once before they switch on (Oz 2026-11-18: the Secret Menu buys are switches too)
-// Time's Up v1 math facts for the rules page (times-up-v1.json): the values a watch can show (weight above 0), the timers per
+// Time's Up v2 math facts for the rules page (times-up-v2.json): the values a watch can show (weight above 0), the timers per
 // bonus and tier, and what each bonus opens with. The API does not send these.
 const TU_RULES = {
   values: { S: [1, 2, 3], M: [5, 10, 15, 20, 25, 50], L: [25, 50, 75, 100, 250] },
   timers: { 1: { S: 3, M: 2, L: 1 }, 2: { S: 4, M: 3, L: 2 }, 3: { S: 5, M: 4, L: 3 } },
-  openers: { 1: '1 Small watch, timer 2', 2: '1 Small watch, timer 2, and 1 Medium watch, timer 5', 3: 'a full row of 5 watches, timer 4 each' },
+  openers: { 1: '1 Small watch, timer 2', 2: '1 Small watch, timer 2, and 1 Medium watch, timer 5', 3: '3 Medium or Large watches on random cells, timer 5 each' },
 };
 
 // ---- 10-util.js
@@ -84,7 +84,7 @@ const fmtMoney = units => (units / API).toLocaleString('en-US', { style: 'curren
 const fmtX = x => (+x).toLocaleString('en-US', { minimumFractionDigits: (+x >= 100 || Number.isInteger(+x)) ? 0 : 2, maximumFractionDigits: +x >= 100 ? 0 : 2 }) + 'x';   // 25,000x and 36.05x, never 25,000.00x
 const fmtPrice = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'x';
 const fmtPlain = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 });
-const tokenText = v => v === 1 ? '' : 'x' + v;   // Time's Up: a plain watch shows no number   // a plain basket has no multiplier to show: x1 is not an allowed value
+const tokenText = v => v == null || v === '' ? '' : 'x' + v;   // round 4 (streamer): every watch shows its multiplier, x1 included, on the board and in the strip   // Time's Up: a plain watch shows no number   // a plain basket has no multiplier to show: x1 is not an allowed value
 
 // long numbers shrink to fit their ticket instead of being cut off
 function fitText(e, text, room) { e.textContent = text; e.style.setProperty('--k', Math.min(1, room / text.length).toFixed(3)); }
@@ -502,7 +502,7 @@ async function videoHasAlpha(url) {
 }
 
 // Rabbit clips held back until first needed (video paths only; sprite sheets already decode on demand)
-const LAZY_CLIP = /^assets\/anim\/rabbit\.(bored|bigwin|bait|flinch|drink|max)\.(webm|pack\.mp4)$/;
+const LAZY_CLIP = /^assets\/anim\/rabbit\.(bored|bigwin|bait|flinch|drink|max|joy)\.(webm|pack\.mp4)$/;
 // what the first spin cannot do without
 const BLOCKING = /^assets\/(sym\/|ui\/|bg\/base\.|anim\/rabbit\.idle\.|sprite\/rabbit\.idle\.|rabbit\/pose-idle\.|stage5\/logo\.)/;
 const isPack = e => e.p.endsWith('.pack.mp4'), isVideo = e => e.p.endsWith('.webm') || isPack(e);
@@ -624,7 +624,7 @@ function goStills() { if (STILLS) return; STILLS = true; PACKED = SPRITES = fals
 
 // ---- 46-sprite-meta.js
 // Written by tools/sprite-clips.js: frame layout of each sprite sheet clip. Do not edit by hand.
-const SPRITE_META = {"cat.win":{"fps":12,"n":25,"w":192,"h":192,"cols":5,"per":25,"sheets":1},"caterpillar.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"clubs.win":{"fps":12,"n":20,"w":192,"h":192,"cols":5,"per":20,"sheets":1},"crown.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"diamonds.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hat.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hearts.win":{"fps":12,"n":18,"w":192,"h":192,"cols":5,"per":18,"sheets":1},"hole.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"rabbit.bait":{"fps":12,"n":43,"w":438,"h":360,"cols":6,"per":43,"sheets":1},"rabbit.bigwin":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.bored":{"fps":12,"n":44,"w":438,"h":360,"cols":7,"per":44,"sheets":1},"rabbit.drink":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.flinch":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.idle":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.max":{"fps":12,"n":45,"w":438,"h":360,"cols":7,"per":45,"sheets":1},"rabbit.multi":{"fps":12,"n":46,"w":438,"h":360,"cols":7,"per":46,"sheets":1},"rabbit.throw":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"spades.win":{"fps":12,"n":19,"w":192,"h":192,"cols":5,"per":19,"sheets":1},"watch.win":{"fps":12,"n":17,"w":192,"h":192,"cols":5,"per":17,"sheets":1}};
+const SPRITE_META = {"cat.win":{"fps":12,"n":25,"w":192,"h":192,"cols":5,"per":25,"sheets":1},"caterpillar.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"clubs.win":{"fps":12,"n":20,"w":192,"h":192,"cols":5,"per":20,"sheets":1},"crown.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"diamonds.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hat.win":{"fps":12,"n":23,"w":192,"h":192,"cols":5,"per":23,"sheets":1},"hearts.win":{"fps":12,"n":25,"w":192,"h":192,"cols":5,"per":25,"sheets":1},"hole.win":{"fps":12,"n":21,"w":192,"h":192,"cols":5,"per":21,"sheets":1},"rabbit.bait":{"fps":12,"n":43,"w":438,"h":360,"cols":6,"per":43,"sheets":1},"rabbit.bigwin":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.bored":{"fps":12,"n":44,"w":438,"h":360,"cols":7,"per":44,"sheets":1},"rabbit.drink":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.flinch":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.idle":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"rabbit.max":{"fps":12,"n":45,"w":438,"h":360,"cols":7,"per":45,"sheets":1},"rabbit.multi":{"fps":12,"n":46,"w":438,"h":360,"cols":7,"per":46,"sheets":1},"rabbit.throw":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1},"spades.win":{"fps":12,"n":19,"w":192,"h":192,"cols":5,"per":19,"sheets":1},"watch.win":{"fps":12,"n":17,"w":192,"h":192,"cols":5,"per":17,"sheets":1},"rabbit.joy":{"fps":12,"n":47,"w":438,"h":360,"cols":7,"per":47,"sheets":1}};
 
 // ---- 47-sprites.js
 // Sprite sheet clips for iPhones and Safari: no video decoder, no WebGL. A SpriteClip acts like the slice of
@@ -726,7 +726,7 @@ const Sprites = {
 
 // ---- 48-clip-geo.js
 // Written by tools/tu-assets.py: where the symbol rests in each win clip, and where the art sits in each still. Do not edit by hand.
-const CLIP_GEO = {"cat": {"w": 560, "h": 560, "rx": 108, "ry": 110, "rw": 344, "rh": 340}, "caterpillar": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "clubs": {"w": 560, "h": 560, "rx": 110, "ry": 112, "rw": 340, "rh": 337}, "crown": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "diamonds": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 340, "rh": 340}, "hat": {"w": 560, "h": 560, "rx": 120, "ry": 110, "rw": 320, "rh": 340}, "hearts": {"w": 560, "h": 560, "rx": 110, "ry": 111, "rw": 340, "rh": 339}, "hole": {"w": 560, "h": 560, "rx": 107, "ry": 110, "rw": 347, "rh": 340}, "spades": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "watch": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 341, "rh": 340}};
+const CLIP_GEO = {"cat": {"w": 560, "h": 560, "rx": 108, "ry": 110, "rw": 344, "rh": 340}, "caterpillar": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "clubs": {"w": 560, "h": 560, "rx": 110, "ry": 112, "rw": 340, "rh": 337}, "crown": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "diamonds": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 340, "rh": 340}, "hat": {"w": 560, "h": 560, "rx": 120, "ry": 110, "rw": 320, "rh": 340}, "hearts": {"w": 578, "h": 578, "rx": 119, "ry": 120, "rw": 340, "rh": 339}, "hole": {"w": 560, "h": 560, "rx": 107, "ry": 110, "rw": 347, "rh": 340}, "spades": {"w": 560, "h": 560, "rx": 111, "ry": 110, "rw": 339, "rh": 340}, "watch": {"w": 560, "h": 560, "rx": 110, "ry": 110, "rw": 341, "rh": 340}};
 const STILL_GEO = {"cat": {"x": 0.0147, "y": 0.0149, "w": 0.9706, "h": 0.9702}, "caterpillar": {"x": 0.0147, "y": 0.0147, "w": 0.9705, "h": 0.9706}, "clubs": {"x": 0.0118, "y": 0.0147, "w": 0.9765, "h": 0.9706}, "crown": {"x": 0.0147, "y": 0.0147, "w": 0.9705, "h": 0.9706}, "diamonds": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "hat": {"x": 0.0156, "y": 0.0147, "w": 0.9688, "h": 0.9735}, "hearts": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "hole": {"x": 0.0118, "y": 0.012, "w": 0.9765, "h": 0.964}, "spades": {"x": 0.0118, "y": 0.0118, "w": 0.9765, "h": 0.9765}, "watch": {"x": 0.0111, "y": 0.0111, "w": 0.9778, "h": 0.9722}};
 
 // ---- 49-layout-data.js
@@ -735,6 +735,22 @@ const LAYOUT_DATA = {"images":{"rabbit":[1168,960],"hat":[321,340],"cat":[340,33
 
 // ---- 50-hank.js
 const NOOP2D = { clearRect() {}, drawImage() {} };
+// While a clip loops on a card (playUntil), it repeats only the part where he moves. The big win clip stands on his rest pose for its
+// first 0.4 s and from 2.4 s to its end (measured, frame distance to the rest frame), so a card showed the plain rest pose 60% of the
+// time (Oz 2026-11-26: "the plain frightened rest pose" on the end card). Both ends of the window are near the rest frame: no jump.
+const LOOP_WIN = { bigwin: [0.42, 2.45], joy: [0.42, 3.5] };   // joy: he crouches from 0.4 s and is back on his rest pose by 3.5 s
+// how far each jumping clip has his feet off the ground, 12 samples a second, 0 to 100 (100 = 180 px of the 960 px clip frame): the card's
+// ground shadow shrinks and fades with it (CardRabbit._lift). Measured from the clips' lowest opaque row, art pass 3.
+const CLIP_LIFT = {"joy":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,82,89,93,96,97,99,97,97,94,92,88,83,78,67,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"bigwin":[0,0,0,0,0,0,0,0,0,0,0,3,36,86,93,93,92,89,83,69,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]};
+// his own pace per clip (Oz 2026-11-26: "him swinging the watch is way too fast"): the resting loop, where the watch swings on its chain,
+// runs at 0.7, a lazy pendulum; every other clip at its own speed (the throws and jumps are timed to events and read right)
+const CLIP_RATE = { idle: 0.7 };
+const IDLE_BEATS = ['bored', 'drink'], BEAT_MIN = 9000, BEAT_SPAN = 9000;   // the waiting beats and their spacing after the first (see _planScratch)
+function loopWin(v, name, looping) {
+  const w = LOOP_WIN[name]; if (!w || v._lw || !v.requestVideoFrameCallback) return; v._lw = true;
+  const chk = () => { if (looping() && !v.paused && v.currentTime >= w[1]) { try { v.currentTime = w[0]; } catch (e) { /* not ready */ } } v.requestVideoFrameCallback(chk); };
+  v.requestVideoFrameCallback(chk);
+}
 // Chef Hank: one stacked <video> per clip so a swap never shows an empty frame.
 const Hank = {
   vids: {}, pend: {}, shown: null, cur: null, name: 'idle', tok: 0, swapN: 0, poseTimer: 0, scratchTimer: 0, resting: false, failed: {}, live: false, cv: null, ctx: null, pv: null, pt: -1,
@@ -755,7 +771,7 @@ const Hank = {
     const v = document.createElement('video');
     Object.assign(v, { muted: true, playsInline: true, preload: 'auto', loop: LOOPED.has(c), disablePictureInPicture: true });
     v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.className = 'hankv'; v.dataset.clip = c; v.src = url;
-    v.addEventListener('ended', () => this._ended(v));
+    v.addEventListener('ended', () => this._ended(v)); loopWin(v, c, () => !!v._loop && this.name === c);
     $(PACKED ? 'clipHost' : 'hank').appendChild(v);   // packed: the picture comes from the canvas, the video only has to keep decoding
     const ready = Promise.race([new Promise(r => { v.addEventListener('loadeddata', () => { /* Time's Up: every Rabbit clip shares one 1168x960 canvas, so no wide-frame placement */   /* an action clip in the wide frame: placed so his resting pose sits exactly on the tall clips' (see .hankv.wide) */ this.vids[c] = v; r(); }, { once: true }); v.addEventListener('error', () => { if (retryDirect(v, `assets/anim/rabbit.${c}.pack.mp4`)) return; this.failed[c] = true; r(); if (PACKED && c === 'idle' && !this.vids.idle) goStills(); }); }), sleep(6000)]);
     if (PACKED) Unpack.add(v);
@@ -776,7 +792,7 @@ const Hank = {
   _ended(v) {
     if (this.cur !== v || v.dataset.clip !== this.name) return;   // a newer clip is already on its way in: this one must not cancel it
     if (!v._loop) { this.idle(); return; }
-    try { v.currentTime = v._loop.tail ? Math.max(0, v.duration - v._loop.tail) : 0; } catch (e) { /* not ready yet */ }
+    try { v.currentTime = v._loop.tail ? Math.max(0, v.duration - v._loop.tail) : (LOOP_WIN[v.dataset.clip] || [0])[0]; } catch (e) { /* not ready yet */ }
     const p = v.play(); if (p) p.catch(() => {});
   },
   pose(c) { const u = Assets.pose(c) || Assets.pose('idle'); if (u) $('hankStill').src = u; $('hank').className = STILLS || ((PACKED || SPRITES) && !this.live) ? 'pose pose-' + c : ''; },
@@ -792,6 +808,7 @@ const Hank = {
   // the current clip into the canvas; if there is no new frame the last picture simply stays up, so a swap is never blank
   _paint() {
     const v = this.cur; if (!(PACKED || SPRITES) || !v || v.readyState < 2 || v.seeking) return;
+    { const w = LOOP_WIN[v.dataset.clip]; if (w && v._loop && this.name === v.dataset.clip && !v.paused && v.currentTime >= w[1]) v.currentTime = w[0]; }   // see LOOP_WIN
     if (SPRITES) { const f = Math.min(v.n - 1, Math.floor(v.currentTime * v.fps)); if (v === this.pv && f === this.pt) return; if (!v.drawTo(this.ctx, this.cv.width, this.cv.height)) return; this.paints = (this.paints || 0) + 1; this.pv = v; this.pt = f; this.cv.dataset.clip = v.dataset.clip; if (!this.live) { this.live = true; document.body.classList.remove('packed-wait'); $('hank').className = ''; } return; }
     if (v === this.pv && v.currentTime === this.pt) return;
     if (!v._pkOk && !Unpack.draw(v, NOOP2D, 64, 64)) return;   // first frame of a clip is checked off screen, so an undecoded frame never wipes Hank off his own canvas
@@ -830,24 +847,32 @@ const Hank = {
   },
   // Now and then he does a bit of business (a scratch, wiping his hands on his apron), alternating. It starts at the end of a breath,
   // where the breathing loop is back on the resting pose, so nothing jumps.
-  // Time's Up idle director: bored after BORED_AFTER ms with no spin (once per wait), a Drink Me sip every DRINK_MIN to
-  // DRINK_MIN + DRINK_SPAN ms of idle. Both start at the end of an idle loop, where the clip is back on the resting pose.
+  // Time's Up idle director (Oz 2026-11-26: "the bunny runs the same animations for the whole time"). While the game waits he does a bit
+  // of business now and then: the first beat BORED_AFTER ms after the last spin, then one every 9 to 18 s for as long as nobody spins,
+  // bored and the Drink Me sip taking turns, never the same one twice in a row. Before, bored came once per wait, the sip every 20 to
+  // 40 s, and both are rare clips that were only fetched on their first need, which never came: on the video path neither ever played.
+  // Each beat starts at the end of an idle loop, where the clip is back on the resting pose.
   _planScratch() {
     clearTimeout(this.scratchTimer);
     const now = performance.now(); if (!this.quietSince) this.quietSince = now;
-    if (!this.nextDrink || this.nextDrink < now) this.nextDrink = now + DRINK_MIN + Math.random() * DRINK_SPAN;
-    const bored = !this.boredDone && this.vids.bored, at = bored ? Math.max(0, this.quietSince + BORED_AFTER - now) : Math.max(0, this.nextDrink - now);
+    if (!this.beatsAsked) { this.beatsAsked = true; for (const c of IDLE_BEATS) this.lazy(c); }   // fetched once, the first time he rests
+    if (!this.nextBeat || this.nextBeat < now) this.nextBeat = this.beatN ? now + BEAT_MIN + Math.random() * BEAT_SPAN : this.quietSince + BORED_AFTER;
     this.scratchTimer = setTimeout(() => {
-      const v = this.vids.idle, clip = bored ? 'bored' : 'drink';
-      if (!this.resting || document.hidden || !v || !this.vids[clip] || (typeof busy !== 'undefined' && busy)) { this._planScratch(); return; }
-      const left = v.duration && !v.paused ? (v.duration - (v.currentTime % v.duration)) * 1000 : 0;
+      const v = this.vids.idle, ready = IDLE_BEATS.filter(c => this.vids[c] && c !== this.lastBeat), clip = ready.includes('bored') && !this.beatN ? 'bored' : ready[Math.floor(Math.random() * ready.length)];
+      if (!this.resting || document.hidden || !v || !clip || (typeof busy !== 'undefined' && busy)) { this.nextBeat = performance.now() + 1500; this._planScratch(); return; }   // busy, hidden or not fetched yet: look again shortly
+      const left = v.duration && !v.paused ? (v.duration - (v.currentTime % v.duration)) * 1000 / (v.playbackRate || 1) : 0;   // real time to the loop's end
       this.scratchTimer = setTimeout(() => { if (!this.resting || document.hidden || (typeof busy !== 'undefined' && busy)) { this._planScratch(); return; }
-        if (bored) this.boredDone = true; else this.nextDrink = 0;
+        this.lastBeat = clip; this.beatN = (this.beatN || 0) + 1; this.nextBeat = 0;
         trace('idleBeat', clip); this.play(clip); }, Math.max(0, left - 40));
-    }, at);
+    }, Math.max(0, this.nextBeat - now));
   },
-  // a spin starts: the wait is over, so the next bored beat needs a fresh 8 s
-  woke() { this.quietSince = 0; this.boredDone = false; },
+  // a spin starts: the wait is over, so the next beat comes BORED_AFTER ms after the next quiet begins
+  woke() { this.quietSince = 0; this.beatN = 0; this.nextBeat = 0; },
+  // the win reaction: a win of 10x or more gets the jump for joy or the big win, taking turns; 5x to 10x the big win
+  winClip(pay) {
+    if (pay < 10) return 'bigwin';
+    const c = this.lastWin === 'joy' || !this.vids.joy ? 'bigwin' : 'joy'; this.lastWin = c; return c;
+  },
   // The resting Hank breathes: the idle clip is his breathing loop (two slow breaths, made to start and end on the resting pose).
   // With reduced motion he holds its first frame.
   // force: cut to rest now, whatever is playing (a bonus is starting, or play is fast and the last spin's clip must not run on)
@@ -864,7 +889,7 @@ const Hank = {
     Object.values(this.vids).forEach(x => { x._loop = null; });
     this._rest(true);
     if (STILLS || !v) { this.pose('idle'); return; }
-    v.loop = !RM; v.playbackRate = 1;
+    v.loop = !RM; v.playbackRate = CLIP_RATE.idle;
     if (PACKED) v._pkOk = false;   // a rewound clip can hand an iPhone an empty first frame again: re-check before it reaches the screen
     if (RM) v.pause();
     if (v.currentTime > 0) { try { v.currentTime = 0; } catch (e) { /* not ready yet */ } }
@@ -883,21 +908,37 @@ const Hank = {
     trace('lazyClip', name);
     return ((this.lazyP || (this.lazyP = {}))[name] = (Assets.have(p) ? Promise.resolve(true) : fetchOne(e, () => {})).then(ok => ok ? this.attach(name).then(() => !!this.vids[name]) : false));
   },
-  // resolves once the new clip is on screen; hold keeps a pose up instead of timing back to idle
-  async play(name, { rate: r = 1, hold = false, cap = 0 } = {}) {
+  // resolves once the clip is in and can play (or failed, or after ms): a rare clip is fetched, a common one waits for the late queue
+  want(name, ms = 8000) {
+    if (STILLS || this.vids[name]) return Promise.resolve(!!this.vids[name]);
+    if (LAZY_CLIP.test(`assets/anim/rabbit.${name}.webm`)) return Promise.race([this.lazy(name), sleep(ms).then(() => false)]);
+    const t0 = performance.now();
+    return new Promise(res => { const tick = () => { if (this.vids[name] || this.failed[name] || STILLS || performance.now() - t0 > ms) return res(!!this.vids[name]); setTimeout(tick, 80); }; tick(); });
+  },
+  // the clips a card is about to play, in before the card comes up (at most ms, so a slow line never holds the game)
+  ready(names, ms = 2500) { return Promise.race([Promise.all(names.map(n => this.want(n, ms))), sleep(ms)]); },
+  // resolves once the new clip is on screen; hold keeps a pose up instead of timing back to idle; loop: {done, tail} from playUntil
+  async play(name, opts = {}) {
+    const { rate: r = 1, hold = false, cap = 0, loop = null } = opts;
     trace('hank', name);
     clearTimeout(this.scratchTimer); this._rest(false);
     this.name = name; CardRabbit.follow(name);
     const tok = ++this.tok;
     const v = this.vids[name];
-    // not in yet: its still stands in for it while it loads (E9: the fallback says so)
-    if (!v && !STILLS && LAZY_CLIP.test(`assets/anim/rabbit.${name}.webm`)) { trace('clipFallback', { clip: name, to: 'still', why: 'loading' }); this.lazy(name); $('hank').classList.add('pose-show'); }
     Object.values(this.vids).forEach(x => { if (x !== v) x._loop = null; });
+    clearTimeout(this.poseTimer);
     if (STILLS || !v) {
-      this.pose(name); if (!STILLS) $('hank').classList.add('pose-show'); clearTimeout(this.poseTimer);
-      if (!LOOPED.has(name) && !hold) this.poseTimer = setTimeout(() => { if (this.tok === tok) this.idle(); }, 1500 / Math.max(rate(), 1));
+      this.pose(name);
+      if (STILLS) { if (!LOOPED.has(name) && !hold) this.poseTimer = setTimeout(() => { if (this.tok === tok) this.idle(); }, 1500 / Math.max(rate(), 1)); return; }
+      // not in yet: its still stands in (E9: the fallback says so) and the clip starts the moment it is in, unless something newer was
+      // asked for meanwhile (its event has already happened). Before, the still timed back to rest after 1.5 s and the clip never
+      // played: a first bonus showed the plain rest pose on the intro, tier and end cards (Oz 2026-11-26)
+      trace('clipFallback', { clip: name, to: 'still', why: 'loading' }); $('hank').classList.add('pose-show');
+      if (!LOOPED.has(name) && !hold) this.poseTimer = setTimeout(() => { if (this.tok === tok) this.idle(); }, 6000);   // it never came: back to rest
+      this.want(name, 6000).then(ok => { if (ok && this.tok === tok && this.name === name && !(loop && loop.done)) { trace('clipLate', name); this.play(name, opts); } });
       return;
     }
+    if (loop && !loop.done) v._loop = { tail: loop.tail || 0 };
     if (this.cur === v && !v.paused && !v.ended) return;   // already on: let it run instead of restarting it
     v._claimed = true;
     v._r = r; v._cap = cap; v.playbackRate = clipSpeed(r, cap);
@@ -970,11 +1011,11 @@ const Hank = {
   },
   // keeps the clip going until the promise settles, then lets it finish. tail: replay only the last seconds instead of the whole clip
   playUntil(name, until, { rate: r = 1, tail = 0 } = {}) {
-    const v = this.vids[name], still = STILLS || !v;
-    this.play(name, { rate: r, hold: still });
+    const loop = { done: false, tail };
+    this.play(name, { rate: r, hold: true, loop });
     const tok = this.tok;
-    if (!still) v._loop = { tail };
-    until.then(() => { if (!still) v._loop = null; else if (this.tok === tok) this.idle(); });
+    until.then(() => { loop.done = true; const v = this.vids[name]; if (v) v._loop = null;
+      if (this.tok === tok && this.name === name && (STILLS || $('hank').classList.contains('pose-show'))) this.idle(); });   // still only: back to rest; a clip finishes its pass
   },
 };
 function say(text) { const b = $('bubble'); if (!text) { b.classList.remove('on'); return; } b.textContent = text; b.classList.add('on'); }
@@ -998,7 +1039,7 @@ addEventListener('resize', () => { for (const run of Clips.runs) if (run.key) ru
 const BREATH_CANVAS = false;
 const BREATH = .012, BREATH_MS = 3800;   // how far he swells and how long one breath takes
 const RABBIT_SOLE = 832 / 960;   // his soles, share of the clip canvas (ui/layout.json rabbitSoleY)
-const HANK_PREDECODE = new Set(['throw', 'multi', 'bigwin']);   // win plays on every Rush intro, tier win, bag trigger and win over 20x (Olly fix 3)   // sprites: the clip most rounds use is decoded ahead (between rounds); the others decode as they start
+const HANK_PREDECODE = new Set(['throw', 'multi', 'bigwin', 'joy']);   // win plays on every Rush intro, tier win, bag trigger and win over 20x (Olly fix 3)   // sprites: the clip most rounds use is decoded ahead (between rounds); the others decode as they start
 const PACKED_CLIP_LIMIT = 9;   // an iPhone runs out of video decoders; past this a symbol wiggles instead
 // a still that wins bounces, glows and gets a light sweeping across it, cut to its own outline (the picture is the mask), so it stays razor sharp at any size
 const shine = (t, on) => {
@@ -1068,7 +1109,7 @@ const Clips = {
   // the clip fades in over the still for a moment, and only then the still goes: a straight swap showed as a small jump in size and sharpness (reviewer 2026-11-20)
   _swap(run, t) {
     t.canvas.classList.add('on');
-    const hide = () => { if (!this.runs.has(run) || !t.hide) return; if (t.hide.classList.contains('prem')) t.hide.classList.add('clipping'); else t.hide.style.visibility = 'hidden'; };
+    const hide = () => { if (!this.runs.has(run) || !t.hide) return; if (t.hide.classList.contains('prem') || t.hide.classList.contains('low')) t.hide.classList.add('clipping'); else t.hide.style.visibility = 'hidden'; };   // the picture stays, only its art goes: the premium's rim and the low's well stay put under the clip (A4)
     if (RM) hide(); else setTimeout(hide, 110);
   },
   _end(run) {
@@ -1098,48 +1139,81 @@ const Clips = {
 // Animations), so nothing is laid out while the board drops.
 const R = 5, H = 4;
 const randSym = () => (Math.random() * 8) | 0;
+// A4 (Oz 2026-11-27: "all the symbols look like premiums"): a premium wears the bronze carved rim, a low card guard sits smaller in a
+// dark stone well (tu-skin.css, A4 block). The cell under a symbol knows which, so its win ring and shine fit the art's own size.
+const symTier = s => s < PREMIUM ? 'prem' : s < 8 ? 'low' : 'spec';
+function tierCell(r, h, s) { const c = typeof Board !== 'undefined' && Board.cells[r * H + h]; if (c) c.dataset.t = symTier(s); }
 // DROP, the feel at normal speed (ms). out: the fall out; outRow / outReel: the stagger between rows and between reels; fall: the
 // fall in; row: the stagger between rows landing; settle: squash and rebound after the hit; far: how far above or below the board a
 // picture waits (in its own heights); peek: how much of its bottom picture a teased reel lets hang into view (%); tease: the extra
 // held breath of a teased reel at its stop
-const DROP = { out: 250, outRow: 22, outReel: 100, fall: 270, row: 40, settle: 190, far: 520, peek: 26, tease: 460 };
+// Round 4 (mock Engine review: "every spin clears the board to an empty dark rectangle"): a reel's pictures no longer leave all at
+// once at the press. Each reel falls out only just before its own stop (Board.startAll gets the director's schedule), so the old
+// pictures are still falling out of one reel while the reel before it slams in; a reel is empty for about a tenth of a second and
+// only one or two at a time. The pictures fall out just past the bottom edge and fall in from just above the top (not from 5 heights
+// away), so they are in view for the whole move. A reel whose stop is held back by a tease keeps its old pictures until it goes.
+// lead: real ms of slack between a reel being clear and its stop; lag: the first two reels go that much later (their stops come a
+// little after the clock in a real browser: a decode, a busy frame), so they stand empty for less
+// Oz 2026-11-26 ("they shrink hella" as they land): the landing is a hard slam with only a light squash. The picture keeps its full
+// size while it falls, hits at full size, squashes by SQUASH (3.5%, 5% on a teased reel) for a moment, rebounds by under 1% and ends
+// at exactly none; settle (the squash and rebound) is 120 ms, was 190 ms with a 20% squash and a 7% narrow stretch at the hit.
+const DROP = { out: 250, outRow: 22, outReel: 100, fall: 270, row: 40, settle: 120, far: 520, peek: 58, tease: 460, lead: 24, lag: 60 };
+const SQUASH = { hit: .035, teased: .05 };
 const reduced = () => RM || document.documentElement.classList.contains('rm');
 
 class Reel {
   constructor(i) {
     this.i = i; this.el = el('div', 'reel'); this.strip = el('div', 'strip'); this.el.appendChild(this.strip); this.dust = el('div', 'dust'); this.el.appendChild(this.dust);
     this.items = []; for (let n = 0; n < H; n++) { const im = el('img', 'sym'); im.alt = ''; im.draggable = false; this.strip.appendChild(im); this.items.push(im); }
-    this.anims = new Set(); this.out = null; this.swap = null; this.next = null; this.hang = null; this.pos = 0;
+    this.anims = new Set(); this.out = null; this.outEnd = null; this.held = false; this.swap = null; this.next = null; this.hang = null; this.pos = 0;
     this.current = [randSym(), randSym(), randSym(), randSym()]; this.paint(this.current);
     this.el.style.setProperty('--rd', (i * 0.22).toFixed(2) + 's'); this.el.classList.add('rest');   // the first board: reels come alive left to right
   }
-  set(n, s) { const im = this.items[n]; if (!im || im._s === s) return; im._s = s; im._fresh = true; im.src = Assets.sym(s); im.classList.toggle('prem', s < PREMIUM); im.dataset.s = s; }   // an unchanged picture is not touched, so it needs no new decode
+  set(n, s) { const im = this.items[n]; if (!im || im._s === s) return; im._s = s; im._fresh = true; im.src = Assets.sym(s); im.classList.toggle('prem', s < PREMIUM); im.classList.toggle('low', s >= PREMIUM && s < 8); im.dataset.s = s; tierCell(this.i, n, s); }   // an unchanged picture is not touched, so it needs no new decode
   // waits for pictures that just changed, briefly: a slow phone must not land on half-decoded symbols, and nothing waits forever
   ready() { const fresh = this.items.filter(i => i._fresh); fresh.forEach(i => { i._fresh = false; }); if (!fresh.length || !fresh[0].decode) return Promise.resolve(); return Promise.race([Promise.all(fresh.map(i => i.decode().catch(() => {}))), sleep(250)]); }
   // every animation stays in the set until it is cancelled, finished ones too: a finished fall-out still holds its picture below the
   // board (fill), and would show again if it were left running behind a landing that has ended
   _anim(target, frames, opts) { const a = target.animate(frames, opts); this.anims.add(a); a.finished.catch(() => this.anims.delete(a)); return a; }
   _drop(list) { list.forEach(a => { a.cancel(); this.anims.delete(a); }); }
-  _stopAll() { this._drop([...this.anims]); this.hang = null; this.items.forEach(i => i.classList.remove('falling')); }
+  _stopAll() { this._drop([...this.anims]); this.hang = null; this.held = false; this.items.forEach(i => i.classList.remove('falling')); if (this.outEnd) { const e = this.outEnd; this.outEnd = null; e(); } }
   paint(syms) {
     this._stopAll(); this.out = this.swap = this.next = null; this.pos = 0;
     this.current = syms.slice(); for (let n = 0; n < H; n++) this.set(n, syms[n]);
   }
-  // the spin: the board's pictures fall out, bottom row first, this reel a beat after the one to its left
-  start() {
+  // the spin: the reel's pictures fall out, bottom row first, starting after "after" (real ms) so that they are gone just as the reel's
+  // stop comes. this.out resolves once they are out of view, and only then (never on a cancel that leaves them in view).
+  // after null: the reel waits, pictures in view, until release() (Board.stopping starts it off the director's real stops)
+  start(after = this.i * DROP.outReel) {
     this.el.classList.remove('rest'); clearTimeout(this._restT); this.el.style.setProperty('--rd', '0s');
-    this._stopAll(); this.swap = this.next = null;
+    this._stopAll(); this.swap = this.next = null; this.pinned = false;
+    this.out = new Promise(ok => { this.outEnd = ok; });
+    this.pos = -100 * H - 4;   // the next pictures wait as a column just above the board, so the fall in shows from its first frame
+    if (after == null) { this.held = true; this._outAnims = []; } else this._goOut(after);
+  }
+  _goOut(after) {
     const sp = rate(), rm = reduced(), outs = [];
+    this.held = false; this._outAnims = [];
     this.items.forEach((im, h) => {
       im.classList.add('falling');   // a picture under a watch shows while it moves, so the board drops behind the watch
-      const delay = (this.i * DROP.outReel + (H - 1 - h) * DROP.outRow) / sp, tilt = ((Math.random() - .5) * 14).toFixed(1);
-      const a = rm ? this._anim(im, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 / sp, delay: this.i * 30 / sp, fill: 'forwards' })
-        : this._anim(im, [{ transform: 'translateY(0) rotate(0deg) scale(1)' }, { transform: `translateY(${DROP.far}%) rotate(${tilt}deg) scale(.96,1.06)` }],
+      const delay = Math.max(0, after) + (H - 1 - h) * DROP.outRow / sp, tilt = ((Math.random() - .5) * 14).toFixed(1);
+      const a = rm ? this._anim(im, [{ opacity: 1 }, { opacity: 0 }], { duration: 120 / sp, delay: Math.max(0, after), fill: 'forwards' })
+        : this._anim(im, [{ transform: 'translateY(0) rotate(0deg)' }, { transform: `translateY(${(H - h) * 100 + 6}%) rotate(${tilt}deg)` }],
           { duration: DROP.out / sp, delay, easing: 'cubic-bezier(.55,0,1,.6)', fill: 'forwards' });
-      outs.push(a.finished.catch(() => {}));
+      this._outAnims.push(a); outs.push(a.finished);
     });
-    this.pos = -DROP.far; this.out = Promise.all(outs);
+    Promise.all(outs).then(() => { if (this.outEnd) { const e = this.outEnd; this.outEnd = null; e(); } }, () => {});
   }
+  // a tease pins the reels after it: one that has not started to fall out keeps its pictures in view until its own stop
+  hold() {
+    if (!this.outEnd) return; this.pinned = true; if (this.held) return;
+    if (!this._outAnims || !this._outAnims.length) return;
+    const t = this._outAnims[0].effect.getComputedTiming(); if (t.progress != null) { this.pinned = false; return; }   // already falling
+    this._drop(this._outAnims); this._outAnims = []; this.held = true;
+    this.items.forEach(i => i.classList.remove('falling'));
+  }
+  // force: the reel's own stop (a pinned reel goes only then)
+  release(after = 0, force) { if (!this.held || (this.pinned && !force)) return; this.pinned = false; this._goOut(after); }
   // the pictures the reel will land on, written as soon as they have fallen out of view, so they are decoded long before the stop
   prep(final) {
     const out = this.out || Promise.resolve(); this.next = final;
@@ -1154,8 +1228,8 @@ class Reel {
       if (this.hang !== token || Time.slam) return;
       const y = -100 * H + DROP.peek, olds = [...this.anims];
       this.items.forEach((im, h) => {
-        this._anim(im, [{ transform: `translateY(${-DROP.far}%)` }, { transform: `translateY(${y + 6}%) scale(.97,1.05)`, offset: .75 }, { transform: `translateY(${y}%)` }],
-          { duration: 240, delay: (H - 1 - h) * 20, easing: 'cubic-bezier(.3,0,.6,1)', fill: 'both' });
+        this._anim(im, [{ transform: `translateY(${this.pos}%)` }, { transform: `translateY(${y + 6}%)`, offset: .75 }, { transform: `translateY(${y}%)` }],
+          { duration: 170, delay: (H - 1 - h) * 14, easing: 'cubic-bezier(.3,0,.6,1)', fill: 'both' });
       });
       this._drop(olds); this.pos = y;
       token.shake = this._anim(this.strip, [{ transform: 'translateX(-1.6%) rotate(-1.2deg)' }, { transform: 'translateX(1.6%) rotate(1.2deg)' }],
@@ -1167,7 +1241,7 @@ class Reel {
   // (Board.slam), and a timer set at its old length fired late, so a reel that was already landing came down after the ones skipped
   // behind it (Oz 2026-11-21: "it needs to skip from the reel its currently on then thru the rest of them in order").
   async stop(final, onImpact) {
-    this.current = final.slice();
+    this.current = final.slice(); Board.stopping(this.i); if (this.held) this.release(0, true);
     if (!this.swap || this.next !== final) this.prep(final);
     await this.swap;   // fallen out of view, the new pictures written and decoded
     const hang = this.hang && this.hang.shake ? this.hang : null; this.hang = null;
@@ -1182,13 +1256,14 @@ class Reel {
     const lands = this.items.map((im, h) => {
       const delay = (H - 1 - h) * gap;
       if (rm) return { a: this._anim(im, [{ opacity: 0, transform: 'translateY(-8%)' }, { opacity: 1, transform: 'none' }], { duration: 140 / sp, delay, fill: 'backwards' }), hit: delay, im };
-      const tot = fall + settle, f = fall / tot, sq = teased ? .8 : .85;
+      const tot = fall + settle, f = fall / tot, q = teased ? SQUASH.teased : SQUASH.hit;
+      // squash about the cell's foot (transform-origin 50% 100%): the picture's bottom stays on the cell floor, its top dips a little
       const a = this._anim(im, [
-        { transform: `translateY(${from}%) scale(.95,1.08)`, easing: 'cubic-bezier(.5,0,.95,.55)' },
-        { transform: 'translateY(0) scale(.93,1.1)', offset: f, easing: 'cubic-bezier(.2,.7,.4,1)' },
-        { transform: `translateY(5%) scale(1.13,${sq})`, offset: f + (1 - f) * .28, easing: 'ease-in-out' },
-        { transform: 'translateY(-4%) scale(.97,1.04)', offset: f + (1 - f) * .62, easing: 'ease-in-out' },
-        { transform: 'none' }], { duration: tot, delay, fill: 'backwards' });
+        { transform: `translateY(${from}%)`, transformOrigin: '50% 100%', easing: 'cubic-bezier(.5,0,.95,.55)' },
+        { transform: 'translateY(0) scale(1)', transformOrigin: '50% 100%', offset: f, easing: 'cubic-bezier(.2,.7,.4,1)' },
+        { transform: `translateY(0) scale(${(1 + q * .6).toFixed(3)},${(1 - q).toFixed(3)})`, transformOrigin: '50% 100%', offset: f + (1 - f) * .3, easing: 'ease-in-out' },
+        { transform: 'translateY(0) scale(.996,1.006)', transformOrigin: '50% 100%', offset: f + (1 - f) * .68, easing: 'ease-out' },
+        { transform: 'none', transformOrigin: '50% 100%' }], { duration: tot, delay, fill: 'backwards', id: 'land' });
       return { a, hit: delay + fall, im };
     });
     this._drop(olds);   // the landing is on screen before the old pose goes: no frozen frame
@@ -1231,10 +1306,24 @@ const Board = {
       const c = el('div', 'cell'); c.style.left = (r * 20) + '%'; c.style.top = (h * 25) + '%';
       const cv = el('canvas', 'cv'); $('clipLayer').appendChild(cv); cs.appendChild(c); this.cells[r * H + h] = c; c._cv = cv;   // the clip canvas floats over the board frame (see placeClip)
     }
+    this.reels.forEach((x, r) => x.items.forEach((im, h) => tierCell(r, h, im._s)));   // the first board was painted before its cells existed
   },
   cell(r, h) { return this.cells[r * H + h]; },
   cellCenter(r, h) { const b = $('board').getBoundingClientRect(); return { x: b.left + (r + .5) * b.width / R, y: b.top + (h + .5) * b.height / H, w: b.width / R, h: b.height / H }; },
-  startAll() { this.reels.forEach(x => x.start()); Sfx.spin(); },
+  // plan: { lead, stagger } in real ms, when the director will call each reel's stop (lead + r * stagger). Each reel falls out so
+  // that it is clear just as its stop comes; at least 30 ms after the reel to its left, so even a board that lands together does not
+  // empty in one frame.
+  // Reels 0 and 1 go off that clock; every later reel goes off the real stop of the reel two to its left (stopping), so a stop
+  // that comes late (a slow decode, a busy frame) never leaves the reels after it standing empty.
+  startAll(plan) {
+    const sp = rate(), outMs = (DROP.out + (H - 1) * DROP.outRow) / sp + DROP.lead; this.plan = plan ? { ...plan, outMs } : null;
+    this.reels.forEach((x, r) => x.start(!plan ? r * DROP.outReel / sp : r < 2 ? Math.max(r * 30 / sp, plan.lead + r * plan.stagger - outMs + DROP.lag / sp) : null));
+    Sfx.spin();
+  },
+  // reel r's stop has come: the reel two to its right starts to fall out, timed to be clear by its own stop
+  stopping(r) { const p = this.plan, x = this.reels[r + 2]; if (!p || !x) return; x.release(Math.max(0, 2 * p.stagger - p.outMs)); },
+  // a tease at reel r: the reels after it keep their pictures until their own stop
+  holdAfter(r) { for (let k = r + 1; k < R; k++) this.reels[k].hold(); },
   // each resting premium's own drawn extra while the game waits for a spin: cheese drips off the fries, steam off the burger, the chicken
   // glints, the shake fizzes (three-star review 2026-11-23: no shared shine). The art's own motion is in game.css (tools/idle-css.py).
   idleFx(on) {
@@ -1244,7 +1333,7 @@ const Board = {
       if (!k || im.classList.contains('s-shade') || im.classList.contains('s-hit') || im.classList.contains('under-bk')) continue;
       const f = el('div', 'ifx'); f.style.setProperty('--d', (-(r * 1.37 + h * 0.83) % 3).toFixed(2) + 's'); f.innerHTML = k; this.cell(r, h).appendChild(f); } });
   },
-  resetFx() { this.idleFx(false); Clips.stopAll(); this.cells.forEach(c => c.classList.remove('hit', 'shade', 'wiggle')); this.reels.forEach(x => x.items.slice(0, 4).forEach(i => i.classList.remove('s-shade', 's-hit', 's-pop', 's-dead', 's-bag', 's-wig'))); this.baskets.forEach(b => b.el.classList.remove('winning', 'dimmed')); $('lines').innerHTML = ''; hideLineLabel(); },
+  resetFx() { this.idleFx(false); Clips.stopAll(); this.cells.forEach(c => c.classList.remove('hit', 'shade', 'wiggle')); this.reels.forEach(x => x.items.slice(0, 4).forEach(i => i.classList.remove('s-shade', 's-hit', 's-pop', 's-dead', 's-bag', 's-wig'))); this.baskets.forEach(b => b.el.classList.remove('winning', 'dimmed')); if (typeof LinePops !== 'undefined') LinePops.clear(); hideLineLabel(); },
   clearBaskets() { this.baskets.forEach(b => b.el.remove()); this.baskets.clear(); this.syncUnder(); },
   // a basket has no box of its own (the reels spin around it), so the symbol resting under it is hidden instead
   // A basket is only its picture: nothing is painted behind it, and the reel is NOT cut away either (Oz 2026-11-19: "the background
@@ -1266,7 +1355,11 @@ const Board = {
     const dial = el('div', 'dial'); d.appendChild(dial);
     const cv = el('canvas', 'cv'); d.appendChild(cv);
     const t = el('div', 'token', '<span></span>'); d.appendChild(t); t.firstChild.textContent = tokenText(value); t.classList.toggle('blank', !tokenText(value));   // no number, no plaque (Gate 5)
-    const lf = el('div', 'lefts'); d.appendChild(lf);   // the spins left, one big digit on the dial face (bonus only)
+    // the spins left, a numeral on its own badge in the watch's corner (bonus only). Round 4: it lives on its own layer over the win
+    // lines and their labels (#leftsLayer), in a box over the watch's cell that copies the watch's state classes
+    const lc = el('div', 'lcell', '<div class="lefts"><b></b></div>'), lf = lc.firstChild; lc.style.left = d.style.left; lc.style.top = d.style.top; lc.dataset.k = k;
+    leftsLayer().appendChild(lc); d._lw = lc;
+    new MutationObserver(() => { lc.className = 'lcell ' + d.className.replace(/\bbk\b/, '').trim(); }).observe(d, { attributes: true, attributeFilter: ['class'] });
     d.dataset.reel = r; d.dataset.row = h; d.dataset.tier = tier; d.dataset.value = value;
     $('baskets').appendChild(d);
     const obj = { el: d, img: im, cv, token: t, dial, lefts: lf, tier, value, r, h, left: undefined }; this.baskets.set(k, obj); this.setLeft(obj, left); this.syncUnder(); Strip.sync(); return obj;
@@ -1277,7 +1370,7 @@ const Board = {
     b.el.classList.toggle('last', last); b.el.classList.toggle('timed', left != null);
     const src = Assets.sym(9); if (src && b.img.getAttribute('src') !== src) b.img.src = src;   // the last tick keeps the plain watch: only the dial goes red (style bible)
     b.dial.innerHTML = dialSvg(left == null ? 0 : left, last);
-    if (b.lefts) b.lefts.textContent = left == null || left < 1 ? '' : String(left);
+    setLefts(b, left == null || left < 1 ? '' : String(left));
     Strip.sync();
   },
   // the watch's time is up (Gate 5 drawn vanish, watchVanish below): its hands race, the timer ring and the multiplier go with
@@ -1301,7 +1394,15 @@ const Board = {
     trace('reconcile', { mismatch, n: list.length });
   },
 };
-function basketSrc() { return Assets.sym(9); }   // one gold stopwatch for every tier: the multiplier shows the tier
+function basketSrc() { return Assets.sym(9); }
+// the badge layer over the win pops (#pops); a watch element leaving #baskets (vanish, reconcile, a new board) takes its badge with it
+function leftsLayer() {
+  let L = $('leftsLayer'); if (L) return L;
+  L = el('div', ''); L.id = 'leftsLayer'; L.setAttribute('aria-hidden', 'true'); $('board').appendChild(L);
+  new MutationObserver(ms => { for (const m of ms) for (const n of m.removedNodes) if (n._lw) n._lw.remove(); }).observe($('baskets'), { childList: true });
+  return L;
+}
+function setLefts(b, text) { if (!b.lefts) return; const n = b.lefts.firstChild || b.lefts.appendChild(el('b', '')); n.textContent = text; }   // one gold stopwatch for every tier: the multiplier shows the tier
 // The countdown ring (port of the one-screen makeDial): 5 segments round the rim, gold = spins left, the last one red with a glow.
 // A dark bed hides the art's own empty slots. Drawn in a 100 x 100 box laid over the watch picture.
 const DIAL = { r: 40.5 / 1.06, band: 8.5 / 1.06, start: -52, span: 308, gap: 11, cy: .8 };
@@ -1472,18 +1573,18 @@ function watchVanish(b, done, opts = {}) {
 function timesUpSweep(b, ms) {
   const sp = Math.max(rate(), .5), d = ms / sp;
   b.el.classList.remove('last', 'ticked'); b.el.classList.add('expiring'); b.el.style.setProperty('--sweep', d + 'ms');
-  b.dial.innerHTML = dialSvg(0, false); if (b.lefts) b.lefts.textContent = '';
+  b.dial.innerHTML = dialSvg(0, false); setLefts(b, '');
   if (RM || !b.img.getBoundingClientRect().width) return;
   const hands = b._hands = watchHands(b), m0 = 60 + Math.random() * 240, h0 = 30 + Math.random() * 300;
   hands.querySelector('.vh-m').animate([{ transform: `rotate(${m0}deg)` }, { transform: 'rotate(1080deg)' }], { duration: d, easing: 'cubic-bezier(.3,0,.25,1)', fill: 'forwards' });
   hands.querySelector('.vh-h').animate([{ transform: `rotate(${h0}deg)` }, { transform: 'rotate(720deg)' }], { duration: d, easing: 'cubic-bezier(.3,0,.25,1)', fill: 'forwards' });
 }
-function timesUpStamp(b, ms, tilt) {
+function timesUpStamp(b, ms, tilt, scale = 1) {
   const sp = Math.max(rate(), .5), d = ms / sp, r = b.img.getBoundingClientRect(), src = Letters.word("Time's Up");
   if (!r.width) return null;
   // a rubber-stamp plate (red ink rim on a dark slate) with the drawn lettering on it, so the gold words read on the gold watch
   const st = el('div', 'tu-stamp', src ? `<img src="${src}" alt="" draggable="false">` : '<span>TIME&#39;S UP</span>');
-  const w = r.width * 1.08, fin = `translate(-50%,-50%) rotate(${tilt}deg)`;
+  const w = r.width * 1.08 * scale, fin = `translate(-50%,-50%) rotate(${tilt}deg)`;
   Object.assign(st.style, { left: (r.left + r.width * .5) + 'px', top: (r.top + r.height * .56) + 'px', width: w + 'px', fontSize: (w * .17) + 'px', transform: fin });
   $('fly').appendChild(st); b._stamp = st;
   b.el.classList.remove('stamped'); void b.el.offsetWidth; b.el.classList.add('stamped');
@@ -1515,7 +1616,11 @@ const Strip = {
     const s = $('wstrip'); if (!s) return;
     const out = new Set(this.gone.map(c => c.r + ':' + c.h)), live = [...Board.baskets.values()].filter(b => b.left != null && !out.has(b.r + ':' + b.h)).map(b => ({ r: b.r, h: b.h, value: b.value, left: b.left }));
     const all = live.concat(this.gone).sort((a, b) => a.r - b.r || a.h - b.h), icon = Assets.sym(9) || '';
-    const chip = c => `<i class="wc${c.out ? ' out' : c.left === 1 ? ' last' : ''}" data-k="${c.r}:${c.h}"><span class="wi"><img src="${icon}" alt="" draggable="false"><b>${c.out ? '' : +c.left}</b></span>${tokenText(c.value) ? `<em>${esc(tokenText(c.value))}</em>` : ''}</i>`;
+    // a chip whose count just dropped pops for 0.45 s (kept across redraws in that time, so a redraw does not cut it short)
+    const prev = this.seen || {}, now = {}, tN = performance.now(), tk = this.tickT || (this.tickT = {});
+    for (const c of all) if (!c.out) { const k = c.r + ':' + c.h; now[k] = c.left; if (prev[k] != null && prev[k] > c.left) tk[k] = tN + 450; }
+    const tick = c => !c.out && (tk[c.r + ':' + c.h] || 0) > tN;
+    const chip = c => `<i class="wc${c.out ? ' out' : c.left === 1 ? ' last' : ''}${tick(c) ? ' tick' : ''}" data-k="${c.r}:${c.h}"><span class="wi"><img src="${icon}" alt="" draggable="false"><b>${c.out ? '' : +c.left}</b></span>${tokenText(c.value) ? `<em>${esc(tokenText(c.value))}</em>` : ''}</i>`;
     const build = max => { const shown = all.slice(0, all.length > max ? max - 1 : max), more = all.length - shown.length; return shown.map(chip).join('') + (more > 0 ? `<i class="wc more">+${more}</i>` : ''); };
     s.classList.toggle('empty', !all.length);
     // as many chips as the bar has room for: it may not leave the screen, cover the logo or outgrow its box; the rest become "+k".
@@ -1523,6 +1628,7 @@ const Strip = {
     const bar = $('rushbar'), fit = (lo, tight) => { bar.classList.toggle('tight', tight);
       for (let max = Math.min(this.max(), all.length); ; max--) { const html = build(max); if (s.innerHTML !== html) s.innerHTML = html; if (!this.tooWide()) return max >= all.length; if (max <= lo) return false; } };
     if (!fit(1, false)) fit(2, true);
+    this.seen = now;
   },
 };
 
@@ -1558,8 +1664,159 @@ function throwBasket(from, r, h, tier, bow = 0, ms = 380) {
 }
 
 // ---- 61-idle-fx.js
-// Time's Up: each premium's idle motion is CSS on its own art (game.css, .sym[data-s]); no drawn extras
+// Time's Up character idles (art pass 2, Oz 2026-11-26: "idle animation just needs to affect what is in the tile not the tile itself").
+// Every symbol still is split in two pictures (O-output/60-fries-wonderland/art/symanim, _process/38-symbol-anim.md): the tile
+// (stone frame and panel, the character painted out) and the character alone, the still's own pixels. Board.idleFx puts both over
+// each resting symbol, hidden; while the game waits for a spin, SymIdle now and then shows them on one symbol (two on a laptop),
+// keeps the tile perfectly still and plays only the character's own move, then hides them again. At rest tile + character are the
+// still, so the swap is invisible. Never during a spin, a win, a card or a moment, never right after a landing, not with reduced motion.
+const IDLE_SYMS = ['hat', 'cat', 'crown', 'caterpillar', 'hearts', 'spades', 'clubs', 'diamonds', 'hole'];   // SYM order; the watch (a basket) has its own life
+// fx, fy: the pivot (the character's feet or base) as a share of the still picture; part: an extra layer that moves on its own
+const IDLE_ART = {
+  hat: { fx: .5, fy: .86, part: 'cup', ms: 2300 },
+  cat: { fx: .52, fy: .78, part: 'grin', ms: 3400 },
+  crown: { fx: .5, fy: .82, glint: true, gem: [.5, .52], ms: 2600 },
+  caterpillar: { fx: .52, fy: .6, ms: 2400 },
+  hearts: { fx: .52, fy: .9, ms: 1900 },
+  spades: { fx: .5, fy: .9, ms: 2000 },
+  clubs: { fx: .5, fy: .9, ms: 2100 },
+  diamonds: { fx: .48, fy: .9, ms: 2000 },
+  hole: { fx: .53, fy: .45, ms: 2600 },   // the tunnel turns and pulls in round its mouth; the stone and roots stay
+};
 const IDLE_FX = {};
+IDLE_SYMS.forEach((k, s) => Object.defineProperty(IDLE_FX, s, { enumerable: true, get() {
+  const u = n => Assets.urls[`assets/symidle/${k}-${n}.webp`], a = IDLE_ART[k];
+  if (!u('tile') || !u('char') || (a.part && !u(a.part))) return undefined;   // not loaded yet: this symbol has no idle this round
+  SymIdle.start();
+  const steam = k === 'hat' ? '<svg class="sia-s" viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="47" cy="9" r="3.2"/><circle cx="51" cy="5.5" r="2.4"/></g><g><circle cx="56" cy="10" r="2.6"/><circle cx="59" cy="6.6" r="1.9"/></g></svg>' : '';
+  return `<i class="sia" data-k="${k}"><img class="sia-t" alt="" src="${u('tile')}"><b class="sia-w"><img class="sia-c" alt="" src="${u('char')}">` +
+    (a.part ? `<img class="sia-p" alt="" src="${u(a.part)}">` : '') + (a.glint ? `<i class="sia-g" style="--m:url('${u('char')}')"></i><i class="sia-h" style="--m:url('${u('char')}');--gx:${a.gem[0] * 100}%;--gy:${a.gem[1] * 100}%"></i>` : '') + steam + '</b></i>';
+} }));
+
+// each move: keyframes for the character wrapper (w), the character picture (c), its part (p), the crown's glint (g) and gem (h);
+// s = the hat's steam. Every move starts and ends on the rest pose.
+const IDLE_MOVES = {
+  hat: {   // hops, tips its brim one way and the other, lands with a squash; the teacup rattles on landing and puffs steam
+    w: [{ transform: 'none' }, { transform: 'scale(1.03,.95)', offset: .12 }, { transform: 'translateY(-5%) scale(.98,1.03) rotate(-3deg)', offset: .28 }, { transform: 'translateY(-6%) rotate(6deg)', offset: .4 },
+      { transform: 'scale(1.04,.95) rotate(-1deg)', offset: .54 }, { transform: 'rotate(1deg)', offset: .64 }, { transform: 'none', offset: .74 }, { transform: 'none' }],
+    p: [{ transform: 'none' }, { transform: 'none', offset: .5 }, { transform: 'rotate(-7deg)', offset: .56 }, { transform: 'rotate(6deg)', offset: .62 }, { transform: 'rotate(-4deg)', offset: .68 }, { transform: 'rotate(3deg)', offset: .74 }, { transform: 'rotate(-1.5deg)', offset: .8 }, { transform: 'none', offset: .86 }, { transform: 'none' }],
+    s: true,
+  },
+  cat: {   // fades almost away, grin and eyes stay, drifts a little, comes back
+    w: [{ transform: 'none' }, { transform: 'none', offset: .1 }, { transform: 'translateX(3%)', offset: .45 }, { transform: 'translateX(-2%)', offset: .7 }, { transform: 'none', offset: .9 }, { transform: 'none' }],
+    c: [{ opacity: 1 }, { opacity: 1, offset: .08 }, { opacity: .2, offset: .3 }, { opacity: .15, offset: .6 }, { opacity: 1, offset: .88 }, { opacity: 1 }],
+  },
+  crown: {   // rocks side to side, a glint sweeps the gold, the heart gem pulses
+    w: [{ transform: 'none' }, { transform: 'rotate(-4deg)', offset: .14 }, { transform: 'rotate(3.5deg)', offset: .3 }, { transform: 'rotate(-2.5deg)', offset: .45 }, { transform: 'rotate(1.5deg)', offset: .58 }, { transform: 'none', offset: .7 }, { transform: 'none' }],
+    g: [{ backgroundPosition: '130% 0', opacity: 0 }, { backgroundPosition: '130% 0', opacity: 1, offset: .46 }, { backgroundPosition: '-30% 0', opacity: 1, offset: .82 }, { backgroundPosition: '-30% 0', opacity: 0 }],
+    h: [{ opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: .9, offset: .36 }, { opacity: .2, offset: .5 }, { opacity: .9, offset: .64 }, { opacity: 0, offset: .82 }, { opacity: 0 }],
+  },
+  caterpillar: {   // rears up and wriggles side to side, settles with a squash (no smoke, ever)
+    w: [{ transform: 'none' }, { transform: 'scale(.97,1.08) translateY(-2%)', offset: .18 }, { transform: 'scale(.98,1.07) translateY(-2%) skewX(-5deg)', offset: .3 }, { transform: 'scale(.98,1.07) translateY(-2%) skewX(5deg)', offset: .42 },
+      { transform: 'scale(.98,1.06) translateY(-2%) skewX(-4deg)', offset: .54 }, { transform: 'scale(.99,1.05) translateY(-1%) skewX(3deg)', offset: .64 }, { transform: 'scale(1.03,.96)', offset: .78 }, { transform: 'none', offset: .88 }, { transform: 'none' }],
+  },
+  hearts: {   // the stout guard puffs up and thumps down twice: shield and halberd stamp with him
+    w: [{ transform: 'none' }, { transform: 'scale(1.03,1.04) translateY(-2.5%)', offset: .14 }, { transform: 'scale(1.06,.93)', offset: .24 }, { transform: 'none', offset: .32 },
+      { transform: 'scale(1.03,1.04) translateY(-2.5%)', offset: .44 }, { transform: 'scale(1.06,.93)', offset: .54 }, { transform: 'scale(.99,1.01)', offset: .62 }, { transform: 'none', offset: .7 }, { transform: 'none' }],
+  },
+  spades: {   // the pikeman snaps up to attention, holds, and stamps the pike down
+    w: [{ transform: 'none' }, { transform: 'scale(.96,1.07)', offset: .16 }, { transform: 'scale(.97,1.06)', offset: .46 }, { transform: 'scale(1.04,.95)', offset: .56 }, { transform: 'scale(.99,1.02)', offset: .64 }, { transform: 'none', offset: .72 }, { transform: 'none' }],
+  },
+  clubs: {   // heaves the mace back, then smashes forward and down
+    w: [{ transform: 'none' }, { transform: 'rotate(-6deg) scale(.98,1.04)', offset: .3, easing: 'cubic-bezier(.6,0,.9,.4)' }, { transform: 'rotate(5deg) scale(1.05,.93)', offset: .42 }, { transform: 'rotate(4deg) scale(1.04,.95)', offset: .52 },
+      { transform: 'rotate(-1deg)', offset: .64 }, { transform: 'none', offset: .74 }, { transform: 'none' }],
+  },
+  diamonds: {   // a lunge forward with the rapier, a spring back and a little flourish; the card keeps facing front
+    w: [{ transform: 'none' }, { transform: 'translateX(-2%) skewX(4deg)', offset: .14 }, { transform: 'translateX(6%) skewX(-8deg) scale(1.02,.97)', offset: .3 }, { transform: 'translateX(5%) skewX(-7deg) scale(1.02,.97)', offset: .4 },
+      { transform: 'translateX(-1%) rotate(-2deg)', offset: .56 }, { transform: 'rotate(2deg)', offset: .66 }, { transform: 'none', offset: .76 }, { transform: 'none' }],
+  },
+  hole: {   // the tunnel swirls: a slow turn one way with a pull inward, back the other way, settles
+    w: [{ transform: 'none' }, { transform: 'rotate(-7deg) scale(1.06)', offset: .35 }, { transform: 'rotate(4deg) scale(1.03)', offset: .7 }, { transform: 'none' }],
+  },
+};
+
+const SymIdle = {
+  playing: new Set(), last: '', lastCell: null, timer: 0, next: 0,
+  reduced: () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches),
+  max: () => (window.matchMedia && matchMedia('(pointer:coarse)').matches) || innerWidth < 760 ? 1 : 2,   // a phone keeps one going at a time
+  // the game is waiting for a spin and nothing else is on screen
+  calm() {
+    const d = document.documentElement, b = document.body;
+    return !RM && !this.reduced() && !document.hidden && !b.classList.contains('busy') && !d.classList.contains('moment') && !busy
+      && !document.querySelector('.modal.on, #boardOverlay.on, #moment.on, .cell.hit') && !Clips.runs.size;
+  },
+  start() { if (!this.timer) this.timer = setTimeout(() => this.tick(), 600); if (!this.obs) this.watch(); },
+  // an overlay taken away mid-move (a spin starts) gives its still back at once, before the next paint
+  watch() {
+    const host = document.getElementById('cells'); if (!host) return;
+    this.obs = new MutationObserver(() => { for (const p of [...this.playing]) if (!p.el.isConnected) this.done(p); });
+    this.obs.observe(host, { childList: true, subtree: true });
+  },
+  tick() {
+    this.timer = setTimeout(() => this.tick(), 450 + Math.random() * 500);
+    const now = performance.now(), all = [...document.querySelectorAll('#cells .ifx > .sia')];
+    for (const el of all) if (!el._seen) { el._seen = now; this.fit(el); }
+    if (!all.length || this.playing.size >= this.max() || now < this.next) return;
+    if (!this.calm()) { this.next = now + 1800; return; }   // a win or a card: the board must be calm for a while before anyone moves
+    // only a while after the board came to rest (the overlays are made when the round ends), never the same cell twice running
+    const ok = all.filter(el => now - el._seen > 1800 && ![...this.playing].some(p => p.el === el) && el.parentNode !== this.lastCell && this.still(el));
+    if (!ok.length) return;
+    const fresh = ok.filter(el => el.dataset.k !== this.last), from = fresh.length ? fresh : ok;
+    this.play(from[Math.floor(Math.random() * from.length)]);
+    this.next = now + 900 + Math.random() * 1700;   // the next one starts a little later, so they never all go at once
+  },
+  // the resting still under an overlay, if it may idle (not shaded, not under a watch, not winning)
+  still(el) {
+    const cell = el.parentNode && el.parentNode.parentNode, i = Board.cells.indexOf(cell); if (i < 0) return null;
+    const reel = Board.reels[Math.floor(i / H)], im = reel && reel.items[i % H];
+    if (!im || ['s-shade', 's-hit', 's-wig', 'clipping', 'under-bk'].some(c => im.classList.contains(c))) return null;
+    return im;
+  },
+  // the overlay box is laid exactly over the still's own box (the cells and the strip pictures are not the same boxes on every layout);
+  // the pictures inside it are drawn like the still (same padding, contain, rounded corners)
+  fit(el, im) {
+    const f = el.parentNode; f.style.cssText += ';transform:none;aspect-ratio:auto;left:0;top:0;width:100%;height:100%';
+    if (!im) return;
+    const c = f.parentNode.getBoundingClientRect(), r = im.getBoundingClientRect();
+    if (!r.width || !c.width) return;
+    const d = devicePixelRatio || 1, px = v => (Math.round(v * d) / d).toFixed(3) + 'px';   // on whole device pixels, like the still
+    f.style.left = px(r.left - c.left); f.style.top = px(r.top - c.top); f.style.width = px(r.width); f.style.height = px(r.height);
+  },
+  async play(el) {
+    const k = el.dataset.k, im = this.still(el), m = IDLE_MOVES[k]; if (!im || !m) return;
+    const p = { el, im, anims: [] }; this.playing.add(p); this.last = k; this.lastCell = el.parentNode;
+    await Promise.all([...el.querySelectorAll('img')].map(i => (i.decode ? i.decode().catch(() => {}) : 0)));
+    if (!el.isConnected || !this.calm()) { this.done(p); return; }
+    this.fit(el, im);
+    const a = IDLE_ART[k], w = el.querySelector('.sia-w'), ch = el.querySelector('.sia-c');
+    // the pivot in px inside the cell: the still is drawn contain inside the padded box
+    // the pictures take the still's own padding (a low sits smaller in its cell than a premium: tier look, A4)
+    const r = el.getBoundingClientRect(), pad = parseFloat(getComputedStyle(im).paddingTop) || r.width * .035, bw = r.width - 2 * pad, bh = r.height - 2 * pad;
+    el.style.setProperty('--sp', pad.toFixed(2) + 'px');
+    const ar = (ch.naturalWidth || 1) / (ch.naturalHeight || 1), dw = Math.min(bw, bh * ar), dh = dw / ar;
+    w.style.transformOrigin = `${(pad + (bw - dw) / 2 + a.fx * dw).toFixed(1)}px ${(pad + (bh - dh) / 2 + a.fy * dh).toFixed(1)}px`;
+    el.classList.add('on'); im.classList.add('sia-hide');
+    trace('symIdle', { k });
+    const o = { duration: a.ms, easing: 'ease-in-out', fill: 'both' }, go = (sel, kf) => { const e = el.querySelector(sel); if (e && kf) p.anims.push(e.animate(kf, o)); };
+    go('.sia-w', m.w); go('.sia-c', m.c); go('.sia-p', m.p); go('.sia-g', m.g); go('.sia-h', m.h);
+    if (m.s) el.querySelectorAll('.sia-s g').forEach((g, j) => p.anims.push(g.animate([{ transform: 'translateY(0)', opacity: 0 }, { opacity: 0, offset: .52 + j * .06 }, { opacity: .9, offset: .64 + j * .06 }, { transform: 'translateY(-9%)', opacity: 0 }], o)));
+    p.anims[0].finished.then(() => this.done(p), () => this.done(p));
+  },
+  done(p) {
+    if (!this.playing.has(p)) return; this.playing.delete(p);
+    p.anims.forEach(x => { try { x.cancel(); } catch (e) { /* gone */ } });
+    p.el.classList.remove('on'); p.im.classList.remove('sia-hide');
+  },
+};
+// the layers load in the background after the first screen: once they are all in, a waiting board gets its overlays (once)
+(function bootIdle() {
+  const ready = () => IDLE_SYMS.every(k => Assets.urls[`assets/symidle/${k}-char.webp`]) && typeof Board !== 'undefined' && Board.reels && Board.reels.length;
+  const t = setInterval(() => {
+    if (!ready()) return;
+    clearInterval(t);
+    if (!document.querySelector('#cells .ifx > .sia') && !document.body.classList.contains('busy') && !busy) Board.idleFx(true);
+  }, 1000);
+})();
 
 // ---- 62-frame.js
 // Time's Up: the board frame is painted stone art (assets/ui/frame.webp), no drawn checker band
@@ -1567,11 +1824,16 @@ const FrameChecks = { draw() {} };
 
 // ---- 63-layout.js
 // Time's Up layout (port of the approved one-screen layout, GATE 4, build/one-screen/game.js): picked by aspect, not by device.
-//   aspect >= 1.2  landscape: the Rabbit beside the board, one compact bar along the bottom
-//   0.7 to 1.2     tall: the board big at the top, the Rabbit tucked under its left frame corner, one compact bar
-//   < 0.7          portrait: the board full width, the Rabbit perched on the frame's top-left corner, the small stones on the
-//                  frame's top edge, the bar in two tight rows right under the board
+//   aspect >= 1.2  landscape: the Rabbit beside the board; BALANCE, WIN and BET as bare text along the bottom edge; the bonus
+//                  group (bonus slab, info, sound) bottom left and the spin group (spin, turbo, autoplay) bottom right
+//   0.7 to 1.2     tall: the same, the board usually above the two groups
+//   < 0.7          portrait: the board full width, the Rabbit perched on the frame's top-left corner, under the board a text row
+//                  (BALANCE, BET) and the two groups with WIN between them
+// (Void-style HUD, 2026-11-26: no bar, no plates; menu, rules and settings live in the info panel.)
 // Every piece is placed in screen pixels (fixed position, set inline here); the background always covers the window.
+// Where the Rabbit can draw, over every frame of every clip and pose (tools/rabbit-reach.py): 100 rows of his clip canvas, each the
+// [left, right] it reaches, in hundredths of the canvas width. The logo is kept out of it (round 4: the jump's ears covered the logo).
+const RABBIT_REACH = [[0,0],[30,34],[29,35],[29,40],[29,50],[29,50],[30,53],[18,54],[17,54],[17,54],[17,53],[17,56],[18,56],[18,57],[19,57],[19,57],[20,56],[20,56],[19,55],[19,55],[19,57],[19,57],[19,57],[13,64],[12,65],[12,66],[12,66],[12,66],[12,67],[12,67],[12,67],[11,72],[11,73],[11,74],[11,75],[11,96],[11,98],[11,99],[11,99],[12,100],[12,100],[12,100],[13,100],[13,100],[14,99],[15,99],[6,98],[6,96],[6,88],[6,88],[6,89],[7,89],[7,89],[8,89],[8,88],[8,88],[8,87],[10,86],[4,83],[4,83],[5,82],[5,82],[6,81],[6,81],[3,80],[3,82],[3,83],[3,83],[3,84],[2,84],[0,84],[0,85],[1,85],[1,85],[3,85],[2,85],[0,84],[0,83],[0,83],[1,83],[0,84],[0,84],[1,85],[1,85],[2,85],[28,84],[28,84],[27,83],[27,82],[27,77],[27,52],[27,54],[32,54],[33,54],[35,54],[35,54],[40,53],[42,52],[44,51],[0,0]];
 const Layout = (() => {
   const D = LAYOUT_DATA, IM = D.images, RP = D.rabbitProfile, OPEN = D.frameOpening;
   const FRW = IM.frame[0], FRH = IM.frame[1], FR = FRW / FRH, SIDE = OPEN[0] / FRW, TOPB = OPEN[1] / FRH;
@@ -1588,85 +1850,116 @@ const Layout = (() => {
   function box(id, x, y, w, h) { const e = $(id); if (!e) return; const s = e.style; s.position = 'fixed'; s.left = px(x); s.top = px(y); s.width = px(w); s.height = px(h); s.margin = '0'; s.transform = ''; e.dataset.laid = '1'; }
   // centre (cx, cy), height h, width from the art's shape
   const put = (id, art, cx, cy, h) => { const w = h * asp(art); box(id, cx - w / 2, cy - h / 2, w, h); };
-  // bar pieces in bar units (1 unit = 1 css px at k = 1)
-  const piece = {
-    one: (id, art, h) => ({ w: h * asp(art), h, at: (x, y, k) => put(id, art, x, y, h * k) }),
-    smalls: (b, g) => ({ w: 2 * b + g, h: 2 * b + g, at: (x, y, k) => { const d = (b + g) / 2 * k;
-      put('btnMenu', 'btn-menu', x - d, y - d, b * k); put('btnSound', 'btn-sound', x + d, y - d, b * k); put('btnRules', 'btn-info', x - d, y + d, b * k); put('btnSettings', 'btn-settings', x + d, y + d, b * k); } }),
-    bet: (h, b, lap) => { const pw = h * asp('plate-3'), off = pw / 2 + b / 2 - lap;
-      return { w: pw + 2 * b - 2 * lap, h, at: (x, y, k) => { put('betTicket', 'plate-3', x, y, h * k); put('betDown', 'btn-minus', x - off * k, y, b * k); put('betUp', 'btn-plus', x + off * k, y, b * k); } }; },
-  };
-  const rowW = (items, gap) => items.reduce((a, it) => a + it.w, 0) + gap * (items.length - 1);
-  const rowH = items => Math.max(...items.map(it => it.h));
-  function row(items, gap, k, cx, cy) { let x = cx - rowW(items, gap) * k / 2; for (const it of items) { it.at(x + it.w * k / 2, cy, k); x += (it.w + gap) * k; } }
   const buyOn = () => { const b = $('btnBuy'); return b && !b.hidden; };
+  // ---- the Void-style HUD (2026-11-26): bare text and two corner groups, no bar ----
+  // BALANCE, BET and WIN are a small accent label over a big white number with no plate. The bonus group (bonus slab, info, sound)
+  // sits bottom left, the spin group (spin slab, turbo, autoplay) bottom right; menu, rules and settings live in the info panel.
+  const sq = (id, cx, cy, s) => box(id, cx - s / 2, cy - s / 2, s, s);
+  // the text blocks: (x, top, width) in screen pixels; L label px, N number px, set on :root for the CSS
+  function texts(o) {
+    const { L, N, top, bal, win, bet } = o, tH = textH(L, N), a = Math.round(N * 1.1), g = Math.max(3, Math.round(N * 0.18));
+    box('balTicket', bal[0], top, bal[1], tH);
+    if (win) box('winTicket', win[0], top + (o.winDy || 0), win[1], tH);
+    // bet: [down] number [up], the arrows level with the number
+    const gw = bet[1], gx = bet[0], ny = top + L * 1.2 + N * 0.55;
+    box('betTicket', gx, top, gw, tH);
+    sq('betDown', gx + a / 2, ny, a); sq('betUp', gx + gw - a / 2, ny, a);
+    const bb = document.querySelector('#betTicket .betbox'); if (bb) { bb.style.left = px(a + g); bb.style.right = px(a + g); }
+    const rs = document.documentElement.style; rs.setProperty('--hl', px(L)); rs.setProperty('--hn', px(N));
+  }
+  const textH = (L, N) => Math.ceil(L * 1.2 + N * 1.15);
   let last = null;
   function apply() {
     const Wd = innerWidth, Hd = innerHeight; if (!Wd || !Hd) return;
     const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
     const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
-    let Fx, Fy, Fw, Fh, Rb, k, spinH;
+    let Fx, Fy, Fw, Fh, Rb, spinH;
     if (mode !== 'portrait') {
-      // one compact bar: small stones (2x2) | BALANCE | - BET + | SPIN | turbo | WIN | BONUS BUY
-      const items = [piece.smalls(78, 6), piece.one('balTicket', 'plate-1', 118), piece.bet(118, 88, 18), piece.one('spin', 'btn-spin', 190), piece.one('btnTurbo', 'btn-turbo', 88), piece.one('winTicket', 'plate-2', 118)];
-      if (buyOn()) items.push(piece.one('btnBuy', 'plate-1', 118));
-      const gap = 14, bw = rowW(items, gap), bh = rowH(items);
-      k = Math.min(Hd * (mode === 'landscape' ? 0.17 : 0.14) / bh, (Wd - 2 * m) / bw);
-      const barTop = Hd - m - bh * k;
-      row(items, gap, k, Wd / 2, barTop + bh * k / 2);
-      spinH = 190 * k;
-      // the biggest board that leaves room for the Rabbit: his pixels may cover the frame's side stone, never a symbol
-      const sy = barTop - m * 0.3, top = m, fhMax = Math.min(barTop - m - top, (Wd - 2 * m) / FR);
-      let best = null;
-      for (let fh = Math.floor(fhMax); fh > 30 && !best; fh -= 1) {
-        const fw = fh * FR;
-        for (let q = 1.1; q >= MIN_Q - 1e-6; q -= 0.01) {
-          const r = rabbitBox(q * fh, sy, m); if (r.top < m * 0.5) continue;
-          const fx = Math.max(minFrameX(r, top, fw, fh), (Wd - fw) / 2);
-          if (fx + fw <= Wd - m + 0.5) { best = { fx, fh, fw, r }; break; }
+      const L = Hd <= 300 ? 12 : Math.max(12, Math.round(Hd * 0.0135)), N = Hd <= 300 ? 17 : Math.max(20, Math.round(Hd * 0.03)), tH = textH(L, N);
+      const S = Math.round(Math.max(44, Math.min(Hd * (mode === 'tall' ? 0.13 : 0.15), 170))), s = Math.round(S * 0.44), g = Math.max(3, Math.round(m * 0.5));
+      spinH = S;
+      const textTop = Hd - Math.max(2, m * 0.5) - tH, cTop = textTop - Math.max(2, m * 0.3) - S, cy = cTop + S / 2, cw = S + g + s;
+      // right: spin in the corner, turbo and autoplay stacked at its upper left
+      sq('spin', Wd - m - S / 2, cy, S);
+      sq('btnTurbo', Wd - m - S - g - s / 2, cTop + s / 2, s); sq('btnAuto', Wd - m - S - g - s / 2, cTop + s + g + s / 2, s);
+      // left: the bonus slab in the corner, info and sound stacked at its upper right
+      sq('btnBuy', m + S / 2, cy, S);
+      const ix = buyOn() ? m + S + g + s / 2 : m + s / 2;
+      sq('btnRules', ix, cTop + s / 2, s); sq('btnSound', ix, cTop + s + g + s / 2, s);
+      // the biggest board that leaves room for the Rabbit (standing on the line of the corner groups) and the two groups:
+      // either beside them (down to the text row) or above them (full width)
+      const sy = cTop - m * 0.3, top = m;
+      const fit = (bottom, xMin, xMax) => {
+        const fhMax = Math.min(bottom - top, (xMax - xMin) / FR);
+        for (let fh = Math.floor(fhMax); fh > 30; fh -= 1) {
+          const fw = fh * FR;
+          for (let q = 1.1; q >= 0.72 - 1e-6; q -= 0.02) {
+            const r = rabbitBox(q * fh, sy, m); if (r.top < m * 0.5) continue;
+            const fx = Math.max(minFrameX(r, top, fw, fh), xMin, (Wd - fw) / 2);
+            if (fx + fw <= xMax + 0.5) return { fx, fh, fw, r, bottom, xMax };
+          }
         }
-      }
-      if (!best) { const fh = fhMax * 0.6; best = { fh, fw: fh * FR, fx: (Wd - fh * FR) / 2, r: rabbitBox(fh * 0.6, sy, m) }; }
+        return null;
+      };
+      const A = fit(textTop - m * 0.4, m + cw + m * 0.4, Wd - m - cw - m * 0.4), B = fit(cTop - m * 0.4, m, Wd - m);
+      let best = A && (!B || A.fh >= B.fh) ? A : B;
+      if (!best) { const fh = (cTop - 2 * m) * 0.6; best = { fh, fw: fh * FR, fx: (Wd - fh * FR) / 2, r: rabbitBox(fh * 0.6, sy, m), bottom: cTop, xMax: Wd - m }; }
       Fx = best.fx; Fy = top; Fw = best.fw; Fh = best.fh; Rb = best.r;
-      const spare = barTop - m - (Fy + Fh);
+      const spare = best.bottom - (Fy + Fh);
       for (let d = Math.floor(spare / 2); d > 0; d -= 1) if (minFrameX(Rb, Fy + d, Fw, Fh) <= Fx) { Fy += d; break; }
-      const gapR = Fx - minFrameX(Rb, Fy, Fw, Fh); if (gapR > 0) Fx -= gapR;
-      const shift = Math.max(0, (Wd - m - (Fx + Fw)) / 2);
-      Fx += shift; Rb = rabbitBox(Rb.fig, Rb.sy, m + shift);
+      const shift = Math.max(0, (best.xMax - (Fx + Fw)) / 2);
+      Fx += shift;
+      // text row: BALANCE left, WIN under the board's centre, BET right (under the spin group)
+      const betW = Math.min(Math.round(N * 6.6), Math.round(Wd * 0.3)), winW = Math.round(Math.min(N * 7.5, Wd * 0.3));
+      const betX = Wd - m - betW, cx = Math.min(Math.max(Fx + Fw / 2, m + winW / 2 + N * 3), betX - winW / 2 - g);
+      const winX = cx - winW / 2;
+      texts({ L, N, top: textTop, bal: [m, Math.max(N * 3, winX - g - m)], win: [winX, winW], bet: [betX, betW] });
+      box('replayInfo', m, textTop - tH * 0.1, Wd - 2 * m - cw - m, tH * 1.1);
     } else {
-      // portrait: row 1 BALANCE | - BET + | WIN; row 2 BONUS BUY | SPIN (centred, big) | turbo
-      const r1 = [piece.one('balTicket', 'plate-1', 118), piece.bet(118, 88, 18), piece.one('winTicket', 'plate-2', 118)];
-      const gap = 10; k = (Wd - 2 * m) / rowW(r1, gap);
-      const h1 = 118 * k, turboH = 100 * k, g = m * 0.6; spinH = 250 * k;
+      // portrait: under the board a text row (BALANCE left, BET right), then the corner groups with WIN between them
+      const L = Math.max(12, Math.round(Wd * 0.03)), N = Math.max(18, Math.round(Wd * 0.056)), tH = textH(L, N);
+      const S = Math.round(Math.min(Wd * 0.24, Hd * 0.13)), s = Math.round(S * 0.46), g = Math.max(3, Math.round(m * 0.6));
+      spinH = S;
       let fw = Wd - 2 * Math.max(2, m * 0.25), rh, sink, fh;
       for (;;) { fh = fw / FR; sink = TOPB * fh * 0.45;
-        const above = Hd - 2 * m - fh - g - h1 - g * 0.5 - spinH; rh = Math.min(1.05 * fh, (above + sink) / SOLE);
+        const above = Hd - 2 * m - fh - g - tH - g - S; rh = Math.min(1.05 * fh, (above + sink) / SOLE);
         if (rh >= MIN_Q * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
-      const total = rh * SOLE - sink + fh + g + h1 + g * 0.5 + spinH, y0 = m + Math.max(0, (Hd - 2 * m - total) / 2);
+      const total = rh * SOLE - sink + fh + g + tH + g + S, y0 = m + Math.max(0, (Hd - 2 * m - total) / 2);
       Fw = fw; Fh = fh; Fx = (Wd - fw) / 2; Fy = y0 + rh * SOLE - sink;
       Rb = rabbitBox(rh, Fy + sink, Math.max(m, Fx + SIDE * fw * 0.15));
-      const y1 = Fy + fh + g + h1 / 2; row(r1, gap, k, Wd / 2, y1);
-      const ys = y1 + h1 / 2 + g * 0.5 + spinH / 2;
-      put('spin', 'btn-spin', Wd / 2, ys, spinH);
-      put('btnTurbo', 'btn-turbo', Wd / 2 + spinH * asp('btn-spin') / 2 + g + turboH * asp('btn-turbo') / 2, ys + spinH / 2 - turboH / 2, turboH);
-      if (buyOn()) { const bh = 104 * k, bw = bh * asp('plate-1'); put('btnBuy', 'plate-1', Math.max(m + bw / 2, Wd / 2 - spinH * asp('btn-spin') / 2 - g - bw / 2), ys + spinH / 2 - bh / 2, bh); }
-      const sb = Math.min(96 * k, Fh * TOPB * 2.2), sg = 6 * k;
-      const sx1 = Fx + Fw - SIDE * Fw * 0.6 - sb / 2, sY = Fy + Fh * TOPB * 0.75 - sb / 2;
-      [['btnSettings', 'btn-settings'], ['btnRules', 'btn-info'], ['btnSound', 'btn-sound'], ['btnMenu', 'btn-menu']].forEach(([id, art], i) => put(id, art, sx1 - i * (sb + sg), sY, sb));
+      const tTop = Fy + fh + g, cTop = tTop + tH + g, cy = cTop + S / 2;
+      sq('spin', Wd - m - S / 2, cy, S);
+      sq('btnTurbo', Wd - m - S - g - s / 2, cTop + s / 2, s); sq('btnAuto', Wd - m - S - g - s / 2, cTop + s + g + s / 2, s);
+      sq('btnBuy', m + S / 2, cy, S);
+      const ix = buyOn() ? m + S + g + s / 2 : m + s / 2;
+      sq('btnRules', ix, cTop + s / 2, s); sq('btnSound', ix, cTop + s + g + s / 2, s);
+      const half = (Wd - 2 * m - g) / 2, gl = m + S + 2 * g + s, gr = Wd - m - S - 2 * g - s;
+      texts({ L, N, top: tTop, bal: [m, half], bet: [Wd - m - Math.min(half, N * 6.6), Math.min(half, N * 6.6)], win: [gl, Math.max(N * 3, gr - gl)], winDy: tH + g + (S - tH) / 2 });
+      box('replayInfo', m, tTop, Wd - 2 * m, tH);
     }
     box('boardFrame', Fx, Fy, Fw, Fh);
     // the game logo (Stage 5 art), as FRIES placed it: big where the scene has room for it, hidden where it has none
     // (it is on the loading screen and the splash either way). Landscape: above the Rabbit; tall: beside him under the board;
     // portrait: right of him, above the small stones on the frame.
     { const lg = $('sideLogo'), LA = 1024 / 837, figTop = Rb.top + (SOLE - FIG) * Rb.rh, fx0 = Rb.tx + Rb.tw * 0.62;
-      let r = null;
-      if (mode === 'landscape') r = [m, m, Fx - 2 * m, figTop - 2 * m];
+      let r = null, alt = null;
+      if (mode === 'landscape') { r = [m, m, Fx - 2 * m, figTop - 2 * m]; const rx = Fx + Fw + m; alt = [rx, Fy + Fh * .16, Wd - m - rx, Fh * .68]; }   // alt: beside the board on the right, under the bonus bar
       else if (mode === 'tall') r = [fx0, Fy + Fh + m, Wd - m - fx0, Hd - Fy - Fh - 2 * m - (spinH || 0) * 1.05];
-      else { const sY = $('btnMenu') ? $('btnMenu').getBoundingClientRect().top : Fy; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }
-      let lh = r ? Math.min(r[3], r[2] / LA, Hd * .24) : 0;
+      else { const sY = Fy + Fh * TOPB * 0.4; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }
+      // the biggest logo in its spot that no pose of the Rabbit draws over (centred, else pushed to the spot's far side or top);
+      // landscape takes the spot beside the board instead when the one over the Rabbit has no clear room
+      const hits = (x, y, w, h) => { for (let i = 0; i < 100; i++) { const [a, b] = RABBIT_REACH[i]; if (b <= a) continue;
+        const y0 = Rb.top + i / 100 * Rb.rh, y1 = y0 + Rb.rh / 100; if (y1 <= y || y0 >= y + h) continue;
+        if (Rb.tx + a / 100 * Rb.tw < x + w && Rb.tx + b / 100 * Rb.tw > x) return true; } return false; };
+      const fit = q => { if (!q || q[2] <= 0 || q[3] <= 0) return null;
+        for (let h = Math.min(q[3], q[2] / LA, Hd * .24); h >= 56; h -= 2) { const w = h * LA;
+          for (const [fx, fy] of [[.5, .5], [1, .5], [.5, 0], [1, 0]]) { const x = q[0] + (q[2] - w) * fx, y = q[1] + (q[3] - h) * fy; if (!hits(x, y, w, h)) return { h, x, y }; } }
+        return null; };
+      let best = fit(r); if (alt) { const b = fit(alt); if (b && (!best || b.h > best.h * 1.15)) best = b; }
+      const lh = best ? best.h : 0;
       if (r) { const rs = document.documentElement.style; rs.setProperty('--lx', px(r[0])); rs.setProperty('--ly', px(r[1])); rs.setProperty('--lw', px(r[2])); rs.setProperty('--lh', px(r[3])); }   // portrait: the bonus bar takes this spot
-      if (lg) { const on = !!lg.getAttribute('src') && lh >= 56; lg.hidden = !on; document.documentElement.classList.toggle('sidelogo', on);
-        if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(r[0] + (r[2] - lw) / 2)};top:${px(r[1] + (r[3] - lh) / 2)};width:${px(lw)};height:${px(lh)}`; } } }
+      if (lg) { const on = !!lg.getAttribute('src') && !!best; lg.hidden = !on; document.documentElement.classList.toggle('sidelogo', on);
+        if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(best.x)};top:${px(best.y)};width:${px(lw)};height:${px(lh)}`; } } }
     box('hank', Rb.tx, Rb.top, Rb.tw, Rb.rh);
     // the background covers the window; the forest's clearing sits behind the board
     const bs = Math.max(Wd / IM.background[0], Hd / IM.background[1]), bw = IM.background[0] * bs, bh = IM.background[1] * bs;
@@ -1677,7 +1970,8 @@ const Layout = (() => {
     document.documentElement.dataset.layout = mode;
     document.documentElement.style.setProperty('--cell', px(Math.min(cw, ch)));
     last = { mode, viewport: [Wd, Hd], boardRect: [Fx, Fy, Fw, Fh], symbolPx: R(Math.min(cw, ch) * 0.93), cellPx: [R(cw), R(ch)], boardPx: [R(Fw), R(Fh)], rabbitPx: R(Rb.fig), rabbitFacePx: R(Rb.fig * FACE), spinPx: R(spinH),
-      smallBtnPx: R(($('btnMenu') || {}).offsetHeight || 0), platePx: R(($('betTicket') || {}).offsetHeight || 0) };
+      smallBtnPx: R(($('btnRules') || {}).offsetHeight || 0), platePx: R(($('betTicket') || {}).offsetHeight || 0) };
+    if (typeof hudFit === 'function') hudFit();
     return last;
   }
   return { apply, get last() { return last; } };
@@ -1806,7 +2100,7 @@ const TIER_ART = ['big', 'big', 'huge', 'huge', 'max'];
 function tierArt(lv) { const p = `assets/stage5/tier-${TIER_ART[lv] || 'big'}.webp`, e = MANIFEST.find(x => x.p === p); return e ? `${p}?v=${e.v}` : ''; }
 // the whole Rabbit on a card: his pose picture cropped to his figure (the clip canvas has wide empty margins, and placing the whole
 // canvas pushed him off the left edge), so the card can place him fully on screen (Gate 5)
-const RABBIT_BOX = { bigwin: [311, 91, 840, 737], max: [32, 360, 969, 944], idle: [330, 162, 728, 834] };   // his pixels in the 1168 x 960 pose
+const RABBIT_BOX = { bigwin: [311, 91, 840, 737], joy: [251, 35, 916, 831], max: [32, 360, 969, 944], idle: [330, 162, 728, 834] };   // his pixels in the 1168 x 960 pose
 function rabbitFig(k) {
   if (!Assets.pose(k)) k = 'idle'; const u = Assets.pose(k); if (!u) return '';
   const [x0, y0, x1, y1] = RABBIT_BOX[k] || RABBIT_BOX.idle, w = x1 - x0, h = y1 - y0;
@@ -1821,7 +2115,10 @@ function overlay(cls, html) {
   Scenes.off();   // a card after a card: the old scene fades out under the new one
   o.className = 'on ' + cls; o.innerHTML = full ? `${Scenes.html()}<div class="mo-card">${html}</div>` : html;
   document.documentElement.classList.toggle('moment', full);
-  if (full) { const m = /\blv(\d)/.exec(cls), t = /\btier-(\d)/.exec(cls); Scenes.mount(o, m ? SCENE_LV[+m[1]] : /^intro/.test(cls) ? 'intro-' + (t ? t[1] : 1) : /^endcard/.test(cls) ? 'end' : null); CardRabbit.mount(o); Clips.hush(true); }
+  if (full) { const m = /\blv(\d)/.exec(cls), t = /\btier-(\d)/.exec(cls), on = document.querySelector('#bgs .bg.on, .bg.on');
+    const onUrl = on ? (/url\("?([^")]+)"?\)/.exec(getComputedStyle(on).backgroundImage) || [])[1] : '';
+    const fb = Assets.bg(t ? BG_OF_TIER[+t[1]] : on && on.dataset.bg || 'base') || onUrl || Assets.bg('base');   // the scene's stand-in until it lands: this card's own backdrop (or whatever forest is up), darkened
+    Scenes.mount(o, m ? SCENE_LV[+m[1]] : /^intro/.test(cls) ? 'intro-' + (t ? t[1] : 1) : /^endcard/.test(cls) ? 'end' : null, fb); CardRabbit.mount(o); Clips.hush(true); }
   return o;
 }
 function overlayOff() { CardRabbit.stop(); Scenes.off(); Clips.hush(false); for (const o of [$('boardOverlay'), $('moment')]) if (o) { o.className = ''; o.innerHTML = ''; } document.documentElement.classList.remove('moment'); }
@@ -1851,7 +2148,7 @@ const Glow = {
   el: null, reel: null,
   on(reel) {
     this.off(true); this.reel = reel;
-    let g = this.el; if (!g) { g = this.el = el('div', ''); g.id = 'reelGlow'; }
+    let g = this.el; if (!g) { g = this.el = el('div', '', '<span class="tg-hands"><i></i><i></i></span>'); g.id = 'reelGlow'; }   // round 4: a ghost clock's hands race in the light
     const host = reel.el.parentNode; if (g.parentNode !== host) host.appendChild(g);
     g.style.left = reel.el.offsetLeft + 'px'; g.style.width = reel.el.offsetWidth + 'px';
     g.classList.remove('out'); void g.offsetWidth; g.classList.add('on');
@@ -1874,12 +2171,13 @@ async function playReels(spin, isFree) {
   Board.resetFx();
   if (!isFree) Board.clearBaskets();
   Hank.idle(true);   // Time's Up rule (Oz 2026-11-25): the Rabbit stays on idle while the reels spin; his reactions start only after the event
-  Board.startAll();
+  const lead = Time.sup ? (isFree ? 150 : 240) : Time.turbo ? (isFree ? 200 : 330) : (isFree ? 320 : LottoMode ? 420 : 380);
+  const stagger = () => (Time.sup ? 0 : Time.turbo ? 110 : isFree ? 160 : LottoMode ? 170 : 180) * turboRate();   // real milliseconds between stops, whatever the speed setting
+  Board.startAll({ lead: lead / rate(), stagger: stagger() / rate() });   // each reel falls out just before its own stop (round 4: no empty board)
   spin.grid.forEach((g, r) => Board.reels[r].prep(g));
   const stopBed = Sfx.spinBed();
-  await wait(Time.sup ? (isFree ? 150 : 240) : Time.turbo ? (isFree ? 200 : 330) : (isFree ? 320 : LottoMode ? 420 : 380));   // Gate 5 pacing: the board is down in about 1.8 s (was 3.0 s); a teased reel still crawls   // a lottery spin gets to its deciding reel quickly: the first two reels are never in doubt   // normal speed lets the reels run before the first stop; turbo keeps the old pace
+  await wait(lead);   // Gate 5 pacing: the board is down in about 1.8 s (was 3.0 s); a teased reel still crawls   // a lottery spin gets to its deciding reel quickly: the first two reels are never in doubt   // normal speed lets the reels run before the first stop; turbo keeps the old pace
   // turbo: the same one-by-one stop, only quicker. Super Turbo: no gap at all, the whole board lands together (Oz 2026-11-19)
-  const stagger = () => (Time.sup ? 0 : Time.turbo ? 110 : isFree ? 160 : LottoMode ? 170 : 180) * turboRate();   // real milliseconds between stops, whatever the speed setting
   const stops = []; let bagsSoFar = 0, landed = 0, teases = 0, takeover = null, crawling = null, rushOut = false;
   for (let r = 0; r < R; r++) {
     const reel = Board.reels[r];
@@ -1895,6 +2193,7 @@ async function playReels(spin, isFree) {
       takeover = await bigOrderTakeover();
     } else if (!isFree && bagsSoFar >= 2 && spin.i !== -1 && teaseOpen(r, bagsSoFar)) {   // a bought Lunch or Dinner spin-in (i -1) already paid for its Rush: no tease
       // two Bags showing and reels still to come: Hank holds his breath and the next reel crawls
+      Board.holdAfter(r);   // the reels after the tease keep their pictures until their own stop
       await Promise.all(stops);   // the Bag that set this off has to be on the board first
       if (!teases && !Time.slam && !Time.hold) Hank.play('bait');   // the near trigger has happened: two Rabbit Holes are down   // a skipped or held spin has no time for his nervous look: he stays as he is
       trace('tease', { atReel: r, bags: bagsSoFar });
@@ -1905,6 +2204,7 @@ async function playReels(spin, isFree) {
     } else if (r > 0 && stagger() > 0 && !rushOut) await wait(stagger());
     const bagRows = []; for (let h = 0; h < H; h++) if (spin.grid[r][h] === 8) bagRows.push(h);
     bagsSoFar += bagRows.length;
+    if (r + 1 < R && !isFree && bagsSoFar >= 2 && spin.i !== -1 && teaseOpen(r + 1, bagsSoFar) && !(r + 1 === R - 1 && isBigOrder(spin))) Board.holdAfter(r + 1);   // the next reel is teased: the ones after it keep their pictures until their own stops
     const heavy = r === R - 1 || teases > teasedBefore;
     stops.push(reel.stop(spin.grid[r], () => {
       if (!Time.sup || r === 0 || teases) Sfx.reelStop(heavy);   // one thud for a board that lands together; the last reel and a teased one land heavier
@@ -2024,6 +2324,10 @@ async function tickDown(spin) {
 // board stays near 0.9 s. It only runs on a spin where a watch runs out; it is read off the book's spin.baskets (left 1 before
 // the drop), so replay and a resumed round play it the same way.
 const EXPIRY = { sweep: 210, stamp: 140, hold: 150, settle: 150, gap: 80, gapAll: 150 };
+// round 4 (streamer: "the x50 expired with the same small stamp as an x2"): x10 and up gets a bigger stamp, a screen shake, a heavier
+// thud and 0.15 s more hold; x50 and up a bigger stamp still, a harder shake and 0.28 s more
+const EXPIRY_BIG = [{ min: 50, scale: 1.45, shake: 16, hold: 280 }, { min: 10, scale: 1.22, shake: 9, hold: 150 }];
+const expiryBig = v => EXPIRY_BIG.find(x => +v >= x.min) || null;
 async function timesUp(list) {
   const n = list.length, k = n >= 5 ? .6 : n >= 3 ? .78 : 1, gap = n < 2 ? 0 : n === 2 ? EXPIRY.gap : EXPIRY.gapAll * (n >= 5 ? .7 : 1) / (n - 1);
   const sweep = EXPIRY.sweep * k, stampMs = EXPIRY.stamp * k, hold = EXPIRY.hold * k;
@@ -2035,10 +2339,11 @@ async function timesUp(list) {
     await wait(i * gap);
     timesUpSweep(b, sweep);
     await wait(sweep);
-    timesUpStamp(b, stampMs, (i % 2 ? 1 : -1) * (9 + (b.r * 3 + b.h * 5) % 7));   // tilt from the cell, so a replay looks the same
+    const big = expiryBig(b.value);
+    timesUpStamp(b, stampMs, (i % 2 ? 1 : -1) * (9 + (b.r * 3 + b.h * 5) % 7), big ? big.scale : 1);   // tilt from the cell, so a replay looks the same
     Strip.out([b]);
-    if (i < 3) wait(stampMs * .7).then(() => Sfx.stamp());   // the thud lands with the stamp; more than three at once is one noise
-    await wait(stampMs + hold);
+    if (i < 3) wait(stampMs * .7).then(() => { Sfx.stamp(); if (big) { Sfx.reelStop(true); FX.shake(big.shake); trace('timesUpBig', { v: b.value, scale: big.scale }); } });   // the thud lands with the stamp; more than three at once is one noise
+    await wait(stampMs + hold + (big ? big.hold : 0));
     if (i === 0) Sfx.vanish();
     Board.vanish(b, { race: 70, onBreak: () => { if (!broke) { broke = true; trace('timesUpBreak', n); } } });
     await wait(70);
@@ -2061,35 +2366,6 @@ function lineSymbolName(w) { if (SYMBOL_NAME[w.symbol]) return SYMBOL_NAME[w.sym
 const paysHtml = x => ` pays <em>${dollars(x)}</em>`;
 function lineLabelHtml(w, hidePay) { return `<b>Line ${(+w.line) + 1}:</b> ${+w.count} ${esc(lineSymbolName(w))}${hidePay || !showsCents(w.pay) ? '' : paysHtml(w.pay)}`; }
 function linesLabelHtml(spin, hidePay) { return `<b>${spin.lines.length} lines</b>${hidePay || !showsCents(spin.pay) ? '' : paysHtml(spin.pay)}`; }
-// a line's payout rises off one of its symbols and bursts: small figures for small lines, bigger for big ones (Oz 2026-11-13)
-// one number in the air at a time: the next line's number bursts the one still rising, so 25 lines never stack
-let floatLive = null;
-function burstFloat(f, early) {
-  if (!f || f.done) return; f.done = true; if (floatLive === f) floatLive = null;
-  const n = f.n, r = n.getBoundingClientRect(), tf = getComputedStyle(n).transform; f.a.cancel();
-  if (early) { n.style.transform = tf === 'none' ? 'translate(-50%,-50%)' : tf; n.animate([{ opacity: 1 }, { opacity: 0, transform: n.style.transform + ' scale(1.4)' }], { duration: 110, fill: 'forwards' }).finished.then(() => n.remove(), () => n.remove()); }
-  else n.remove();
-  FX.burst(r.left + r.width / 2, r.top + r.height / 2, 'spark', f.sparks);
-}
-// center: the spin's whole win rises from the middle of the board (all lines at once), not from one line's cell in the top row
-function floatPay(w, hidePay, center) {
-  burstFloat(floatLive, true);
-  if (hidePay || !showsCents(w.pay)) return;
-  const [r, h] = w.cells[Math.floor((w.cells.length - 1) / 2)], p = center ? (q => ({ ...q, y: q.y + q.h / 2 }))(Board.cellCenter(2, 1)) : Board.cellCenter(r, h);
-  const k = Math.max(0, Math.min(5, Math.log10(Math.max(0.1, w.pay)) + 1));   // 0.1x .. 10,000x+
-  const size = p.h * (0.30 + 0.075 * k), tier = w.pay >= 100 ? 'huge' : w.pay >= 20 ? 'big' : w.pay >= 2 ? 'mid' : 'small';
-  const n = el('div', 'lpay lpay-' + tier); n.textContent = dollars(w.pay); n.style.fontSize = size + 'px';
-  n.style.left = p.x + 'px'; n.style.top = p.y + 'px'; $('fly').appendChild(n);
-  const rise = p.h * 0.6, dur = 950 / Math.max(rate(), .5);   // up for about 0.75 s before it bursts (Oz 2026-11-13)
-  const f = { n, sparks: tier === 'huge' ? 18 : tier === 'big' ? 12 : 7 }; floatLive = f;
-  f.a = n.animate([
-    { transform: 'translate(-50%,-50%) scale(.55)', opacity: 0 },
-    { transform: `translate(-50%,calc(-50% - ${rise * .2}px)) scale(1.06)`, opacity: 1, offset: .14 },
-    { transform: `translate(-50%,calc(-50% - ${rise}px)) scale(1)`, opacity: 1, offset: .77 },
-    { transform: `translate(-50%,calc(-50% - ${rise * 1.1}px)) scale(1.55)`, opacity: 0 },
-  ], { duration: dur, easing: 'ease-out', fill: 'forwards' });
-  wait(730).then(() => burstFloat(f, true));
-}
 // one line's symbols pop out a little while their clip plays; the clip canvas (over the board, not in the cell) pops with them
 function popCells(w, k = .2) {
   const dur = 560 / Math.max(rate(), .5), kf = [{ transform: 'scale(1)' }, { transform: `scale(${1 + k})`, offset: .3 }, { transform: `scale(${1 + k / 2})`, offset: .7 }, { transform: 'scale(1)' }];
@@ -2102,45 +2378,57 @@ function popCells(w, k = .2) {
     if (!b) { const img = Board.reels[r].img(h); img.classList.remove('s-pop'); void img.offsetWidth; img.classList.add('s-pop'); }
   }
 }
-// Art pass 2 (win readability): every winning line is drawn as a gold ink stroke through its cells' centres, in #lines over the
-// clips. All lines draw on together; once the money shows, a single line keeps its win at its end, and several lines take turns:
-// one bright with its win, the rest faint, until the next spin clears the board (resetFx empties #lines, which ends the turns).
-const WinLines = {
-  NS: 'http://www.w3.org/2000/svg',
-  mk(tag, at, kids) { const n = document.createElementNS(this.NS, tag); for (const k in at) n.setAttribute(k, at[k]); (kids || []).forEach(c => n.appendChild(c)); return n; },
-  draw(order) {
-    const svg = $('lines'), bd = $('board'), W = bd ? bd.clientWidth : 0, Ht = bd ? bd.clientHeight : 0; if (!svg || !W || !Ht) return null;
-    const cw = W / R, ch = Ht / H, sw = Math.max(2.5, Math.min(cw, ch) * .065), fs = Math.max(12, Math.min(cw, ch) * .24);
-    svg.innerHTML = ''; svg.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
-    const root = this.mk('g', { class: 'wl' }); svg.appendChild(root);
-    const lines = order.map((w, i) => {
-      const pts = w.cells.slice().sort((a, b) => a[0] - b[0]).map(([r, h]) => [(r + .5) * cw, (h + .5) * ch]), a = pts[0], z = pts[pts.length - 1];
-      pts.unshift([Math.max(sw, a[0] - cw * .42), a[1]]); pts.push([Math.min(W - sw, z[0] + cw * .36), z[1]]);
-      const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L'), del = Math.min(i, 12) * 12;
-      const strokes = [['wl-glow', 3.4], ['wl-ink', 1.9], ['wl-gold', 1], ['wl-core', .34]].map(([c, k]) => this.mk('path', { d, class: c, 'stroke-width': (sw * k).toFixed(1), pathLength: 1, style: `animation-delay:${del}ms` }));
-      const tx = Math.max(cw * .5, Math.min(W - cw * .5, z[0] + cw * .2)), ty = Math.max(fs * .9, z[1] - ch * .3);
-      const t = this.mk('text', { x: tx.toFixed(1), y: ty.toFixed(1), class: 'wl-amt', 'font-size': fs.toFixed(1), 'stroke-width': (fs * .2).toFixed(1) });
-      const g = this.mk('g', { class: 'wl-line' }, [...strokes, t]); root.appendChild(g);
-      return { w, g, t };
-    });
-    trace('winLines', { n: lines.length });
-    return { root, lines, t: 0 };
+// Round 4 (Oz: "win count ups remove the line that shows the lines, then make the money pop up like fries but let it sit longer").
+// No line strokes. Each winning line's money pops up over its own winning symbols the FRIES way (pops in big, settles, rises a
+// little) and then sits there for about 2 s before it fades; the lines go one after another, biggest first, a quarter of a second
+// apart, and the line whose money just popped gives its symbols a small bounce. A pop never lands on another: it takes the cell of
+// its line whose spot is clear, and if every spot of its line is taken the oldest pop in its way bows out first. Gold Time's Up
+// numerals with an ink outline, at the currency's decimals. They live on #pops in the board (under the watches' timer badges) and
+// are cleared the moment the next spin starts (Board.resetFx), so they never hold up play.
+const POP = { life: 2400, gap: 260, gapMany: 170, max: 8, wait: 110 };   // wait: a pop holds back that long (invisible) so one it replaces has gone first
+const LinePops = {
+  live: [], tok: 0,
+  layer() { let L = $('pops'); if (!L) { L = el('div', ''); L.id = 'pops'; L.setAttribute('aria-hidden', 'true'); $('board').appendChild(L); } return L; },
+  clear() { this.tok++; for (const p of this.live) { p.a && p.a.cancel(); p.n.remove(); } this.live = []; const L = $('pops'); if (L) L.innerHTML = ''; },
+  async show(order, hidePay) {
+    const tok = ++this.tok; if (hidePay) return;
+    const list = order.filter(w => showsCents(w.pay)).slice(0, POP.max); trace('pops', { n: list.length });
+    for (let i = 0; i < list.length; i++) {
+      if (tok !== this.tok) return;
+      this.one(list[i], list.length);
+      if (i < list.length - 1) await wait(list.length > 6 ? POP.gapMany : POP.gap);
+    }
   },
-  // the money is out: label the lines (unless a win card owns the figure) and start the turns
-  money(st, hidePay) {
-    if (!st) return;
-    for (const L of st.lines) if (!hidePay && showsCents(L.w.pay)) L.t.textContent = dollars(L.w.pay);
-    if (st.lines.length === 1) { st.lines[0].g.classList.add('cur'); return; }
-    st.root.classList.add('cyc'); let k = -1;
-    const step = () => {
-      if (!st.root.isConnected) return;
-      if (document.documentElement.classList.contains('moment')) { st.t = setTimeout(step, 400); return; }   // a full-screen card is up: the turns wait under it (card frame budget)
-      const prev = st.lines[k]; if (prev) prev.g.classList.remove('cur');
-      k = (k + 1) % st.lines.length; const L = st.lines[k]; L.g.classList.add('cur'); st.root.appendChild(L.g);   // the bright line on top
-      if (!RM && st.lines.length <= 8) popCells(L.w, .08);   // a big board of lines takes turns without the pop: it keeps the max-win frame budget
-      st.t = setTimeout(step, (st.lines.length > 8 ? 520 : 680) / Math.max(rate(), .5));
-    };
-    st.t = setTimeout(step, 260 / Math.max(rate(), .5));   // all lines together a moment more, then one at a time
+  _retire(p) { const i = this.live.indexOf(p); if (i < 0) return; this.live.splice(i, 1); p.n.dataset.retired = '1'; p.a && p.a.pause(); p.n.animate([{ opacity: getComputedStyle(p.n).opacity }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).finished.then(() => p.n.remove(), () => p.n.remove()); },
+  one(w, many) {
+    const L = this.layer(), bd = $('board'), W = bd.clientWidth, Ht = bd.clientHeight; if (!W || !Ht) return;
+    const cw = W / R, ch = Ht / H, k = Math.max(0, Math.min(5, Math.log10(Math.max(0.1, w.pay)) + 1));   // 0.1x .. 10,000x+
+    const size = Math.min(cw, ch) * (0.27 + 0.06 * k) * (many > 4 ? .82 : 1), tier = w.pay >= 100 ? 'huge' : w.pay >= 20 ? 'big' : w.pay >= 2 ? 'mid' : 'small';
+    const n = el('div', 'lpay lpay-' + tier); n.textContent = dollars(w.pay); n.style.fontSize = size + 'px'; n.style.visibility = 'hidden'; L.appendChild(n);
+    if (typeof Numerals !== 'undefined') Numerals.paint(n);
+    const bw = n.offsetWidth, bh = n.offsetHeight, rise = ch * .16;
+    // each of the line's cells is a spot (the pop sits a little above the cell's middle, inside the board); clear spots first,
+    // then the one whose overlap with the pops on screen is smallest
+    const rectAt = ([r, h]) => { const x = Math.max(bw / 2 + 2, Math.min(W - bw / 2 - 2, (r + .5) * cw)), y = Math.max(bh / 2 + 2, Math.min(Ht - bh / 2 - 2, (h + .5) * ch - rise)); return { x, y, l: x - bw / 2, t: y - bh / 2, r: x + bw / 2, b: y + bh / 2 }; };
+    const over = (q, o) => Math.max(0, Math.min(q.r, o.r) - Math.max(q.l, o.l)) * Math.max(0, Math.min(q.b, o.b) - Math.max(q.t, o.t));
+    const mid = Math.floor((w.cells.length - 1) / 2), cells = w.cells.slice().sort((a, b) => Math.abs(w.cells.indexOf(a) - mid) - Math.abs(w.cells.indexOf(b) - mid));
+    let best = null; for (const c of cells) { const q = rectAt(c), o = this.live.reduce((s, p) => s + over(q, p.q), 0); if (!best || o < best.o) best = { q, o }; if (!o) break; }
+    for (const p of this.live.slice()) if (over(best.q, p.q) > 0) this._retire(p);   // never two amounts on top of each other
+    n.style.left = best.q.x + 'px'; n.style.top = (best.q.y + rise) + 'px'; n.style.visibility = '';
+    const life = POP.life / Math.max(rate(), .5), pin = { n, q: best.q }, w0 = POP.wait / POP.life;
+    pin.a = n.animate([
+      { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0, offset: w0 },
+      { transform: `translate(-50%,calc(-50% - ${rise * .35}px)) scale(1.14)`, opacity: 1, offset: w0 + .06 },
+      { transform: `translate(-50%,calc(-50% - ${rise * .8}px)) scale(.97)`, opacity: 1, offset: w0 + .11 },
+      { transform: `translate(-50%,calc(-50% - ${rise}px)) scale(1)`, opacity: 1, offset: w0 + .17 },
+      { transform: `translate(-50%,calc(-50% - ${rise * 1.25}px)) scale(1)`, opacity: 1, offset: .86 },
+      { transform: `translate(-50%,calc(-50% - ${rise * 1.5}px)) scale(1.04)`, opacity: 0 }], { duration: life, easing: 'ease-out', fill: 'forwards' });
+    this.live.push(pin);
+    pin.a.finished.then(() => { const i = this.live.indexOf(pin); if (i >= 0) this.live.splice(i, 1); n.remove(); }, () => {});
+    if (many > 1 && !RM && many <= 5) popCells(w, .08);   // a big board of lines pops its money without the bounce (frame budget at CPU 4x)
+    if (!RM && (tier === 'big' || tier === 'huge')) { const r = bd.getBoundingClientRect(); FX.burst(r.left + best.q.x, r.top + best.q.y, 'spark', tier === 'huge' ? 14 : 9); }
+    trace('pop', { line: w.line, text: n.textContent });
   },
 };
 
@@ -2162,19 +2450,21 @@ async function showWins(spin, isFree) {
   const hidePay = spoils(spin, isFree), base = spin.total - spin.pay;
   const big = spin.pay >= 2;
   if (spin.pay < 1) Sfx.winTiny(); else Sfx.winSmall();
-  if (spin.pay >= 5 && !Show.tier) Hank.play('bigwin');   // the win is known: he cheers anything worth 5x the bet or more (a tier win gets its own moment)
+  if (spin.pay >= 5 && !Show.tier) Hank.play(Hank.winClip(spin.pay));   // the win is known: he cheers anything worth 5x the bet or more, 10x or more with the jump for joy or the big win in turn (a tier win gets its own moment)
   const clips = [], groups = new Map(), add = (k, t) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }, cells = [];
   for (const key of hitCells) { const [r, h] = key.split(':').map(Number), c = Board.cell(r, h), b = Board.baskets.get(key); cells.push([r, h]);
     if (b) add('watch', { host: b.el, canvas: b.cv, hide: b.img });
     else { Board.reels[r].img(h).classList.add('s-hit'); add(SYM[spin.grid[r][h]], { host: c, canvas: c._cv, hide: Board.reels[r].img(h) }); } }
   groups.forEach((targets, k) => clips.push(Clips.play(k, targets, 1.5, true)));
-  popCells({ cells }); const wl = WinLines.draw(order);
-  for (const w of order) trace('line', { line: w.line, pay: w.pay, mult: w.mult });
+  popCells({ cells });
+  for (const w of order) { trace('line', { line: w.line, pay: w.pay, mult: w.mult });
+    const vs = w.cells.map(([r, h]) => Board.baskets.get(Board.key(r, h))).filter(Boolean).map(b => +b.value), sum = vs.reduce((a, v) => a + v, 0);
+    if (vs.length && sum !== +w.mult) trace('multMismatch', { line: w.line, mult: w.mult, shown: vs }); }   // round 4 streamer: the card's Best multi must be a multiplier the board showed
   lineLabel(order.length > 1 ? linesLabelHtml(spin, true) : lineLabelHtml(order[0], true));
   await wait(300);
   await comboMulti(spin);
   const peak = isFree && spin.pay >= PEAK_X && !Time.hold;   // the bonus peak: one free spin worth 20x or more gets its tier banner (art pass)
-  Sfx.line(); if (!peak) floatPay({ cells: order[0].cells, pay: spin.pay }, hidePay, true); WinLines.money(wl, hidePay);
+  Sfx.line(); if (!peak) LinePops.show(order, hidePay);   // each line's money pops up over its own symbols and sits about 2 s (no pops under the peak banner)
   lineLabel(order.length > 1 ? linesLabelHtml(spin, hidePay) : lineLabelHtml(order[0], hidePay));
   if (peak) await Promise.all([peakBanner(spin), Meter.to(base + spin.pay, 900, true)]);
   else await Meter.to(base + spin.pay, big ? 560 : 360, isFree);
@@ -2231,7 +2521,7 @@ async function bagCelebration(spin) {
   const cells = []; for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) if (spin.grid[r][h] === 8) cells.push({ r, h });
   trace('bags', { n: cells.length, tier: spin.tier });
   say(`${holesWord(cells.length)}!`);
-  Hank.play('bigwin');
+  Hank.play(Hank.vids.joy ? 'joy' : 'bigwin');   // the bonus is won: he jumps for joy (the big win while that clip is still loading)
   const targets = cells.map(c => ({ host: Board.cell(c.r, c.h), canvas: Board.cell(c.r, c.h)._cv, hide: Board.reels[c.r].img(c.h) }));
   Sfx.bagTrigger(cells.length); FX.shake(8);
   cells.forEach(c => { const p = Board.cellCenter(c.r, c.h); FX.burst(p.x, p.y, 'spark', 18); });
@@ -2254,6 +2544,7 @@ async function rushIntro(rush) {
   // (on a cold first load the picture may still be downloading: it is near the front of the queue, give it a moment)
   { const bgName = BG_OF_TIER[rush.tier]; for (let i = 0; i < 25 && !Assets.bg(bgName); i++) await sleep(100);
     const u = Assets.bg(bgName); if (u) { if (typeof applyArt === 'function') applyArt(); const im = new Image(); im.src = u; animateRound.keep = im; await Promise.race([im.decode().catch(() => {}), sleep(700)]); } else trace('rushBgMissing', bgName); }
+  await Hank.ready(['joy']);   // the intro card's Rabbit clip is in before the card comes up (Oz 2026-11-26: the card showed his plain rest pose)
   // a clock hand sweeps the screen; under it the base game is cleared away and the bonus's forest comes in
   await Stampede.run(rush.tier, () => {
     // Hank goes to rest here, under the copy of the old screen, not before it: the copy is a picture of him as he was, and on Engine
@@ -2265,9 +2556,12 @@ async function rushIntro(rush) {
     const name = bonusName(rush), holes = (BONUS[rush.tier] || {}).holes || '';
     overlay('intro tier-' + rush.tier, `${cardRabbit('intro')}<div class="ov-kick">${holes} Rabbit Holes</div>${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}<div class="ov-num">${+rush.spins} free spins</div><div class="ov-sub">Every watch keeps its multiplier and counts down. When its time is up, it vanishes.</div><span class="ov-tap">Tap to start</span>`);
   });
-  Sfx.rush(rush.tier); Hank.play('multi');   // the bonus has started: he swings his watches, here we go (art pass: a pose per event)
+  // the bonus has started: he jumps for joy (Oz 2026-11-26), and keeps at it while the card waits for the tap: one pass and then the
+  // rest pose left the card on his plain frightened pose
+  let introDone; const introClosed = new Promise(r => { introDone = r; });
+  Sfx.rush(rush.tier); Hank.playUntil('joy', introClosed);
   await holdForStart(1900);
-  overlayOff();
+  introDone(); overlayOff();
 }
 
 async function freeSpin(spin, rush, runningX) {
@@ -2351,13 +2645,13 @@ async function animateRound(round) {
   const st = round.state, modeDef = GAME.modes.find(m => m.name === round.mode);
   trace('round', { betID: round.betID, mode: round.mode, branch: st.branch, spins: st.spins.length, total: st.total, capped: st.capped, active: round.active });
   Show = { bet: round.amount, finalX: st.total, tier: round.payout > 0 ? tierOf(st.total, st.capped) : null, paidX: modeDef && modeDef.cost >= 100 ? modeDef.cost : 0 };   // a bought Rush shows its ticket next to the running total (Degen Dave: 62% of bought Late Nights pay back less than the ticket)
-  { const lv = Show.tier ? Show.tier.lv : -1; for (let i = 0; i <= lv; i++) Scenes.load(SCENE_LV[i]); if (st.rush) { Scenes.load('intro-' + st.rush.tier); Scenes.load('end'); } }   // this round's card scenes jump the queue
+  { const lv = Show.tier ? Show.tier.lv : -1; if (st.rush) { Scenes.load('intro-' + st.rush.tier, undefined, true); Scenes.load('end', undefined, true); } for (let i = 0; i <= lv; i++) Scenes.load(SCENE_LV[i], undefined, true); }   // this round's card scenes jump the queue
   if (st.rush) { const u = Assets.bg(BG_OF_TIER[st.rush.tier]); if (u) { const im = new Image(); im.src = u; (animateRound.keep = im).decode().catch(() => {}); } }   // the Rush backdrop decodes while the trigger spin plays, not on the frame it fades in (Olly fix 7)
   // sprites: a rare Hank clip this round will play is decoded now, before anything moves; decoded mid-takeover it froze the screen for 267 ms (Olly fix 4)
   if (SPRITES) { const need = []; if (st.spins.some(isBigOrder)) need.push('bigorder'); if (st.capped) need.push('max');
     const vs = need.map(n => Hank.vids[n]).filter(Boolean); vs.forEach(v => { v.used = performance.now(); });   // marked as just used, or the budget trim releases one while the other decodes
     if (vs.length) await Promise.race([Promise.all(vs.map(v => v.load())), sleep(600)]); }
-  for (const [c, need] of [['bigwin', !!Show.tier || !!st.rush || st.total >= 5], ['max', !!st.capped], ['flinch', !!st.rush], ['bait', st.spins.some(s => s.bags >= 2)]]) if (need) Hank.lazy(c);
+  for (const [c, need] of [['joy', !!Show.tier || !!st.rush || st.total >= 10], ['bigwin', !!Show.tier || !!st.rush || st.total >= 5], ['max', !!st.capped], ['flinch', !!st.rush], ['bait', st.spins.some(s => s.bags >= 2)]]) if (need) Hank.lazy(c);
   setStage(0); rushbar(null); overlayOff(); Meter.reset();
   LottoMode = LOTTERY.has(round.mode) ? round.mode : null;
   // the "What's in the bag?" card comes up when the mode is first played and again after a Rush, not on every spin of a run
@@ -2395,13 +2689,14 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
   if (lv === 4) steps.push({ lv: 4, name: tier.name, min: Math.min(total, GAME.maxWin) });
   if (!steps.length) steps.push({ lv, name: tier.name, min: 0 });
   const segMs = [1300, 1500, 1900, 2300, 3000];   // counting time spent inside each tier
+  await Hank.ready(lv === 4 ? ['joy', 'max'] : ['joy']);   // the card's Rabbit clips are in before it comes up
   overlay('tierwin lv' + steps[0].lv, `${cardRabbit(lv === 4 ? 'max' : 'std')}<div class="ov-tierart" id="tierArt">${tierArt(steps[0].lv) ? `<img id="tierFrame" src="${tierArt(steps[0].lv)}" alt="">` : ''}<div class="ov-big" id="tierName">${Letters.html(steps[0].name)}</div></div><div class="ov-num" id="tierNum">$0.00</div><div class="ov-sub" id="tierSub"></div>`);
   Sfx.fanfare(steps[0].lv); FX.shake(6 + steps[0].lv * 3);
   const stopBed = () => {};   // Time's Up: the big win sting carries the moment, no bed under it
   let closed; const whenClosed = new Promise(r => { closed = r; });
   // a clip starts only once its event has happened: on a max win he cheers while the count climbs and faints only when it reaches Time's Up
   let fainted = false; const faint = () => { if (fainted) return; fainted = true; Hank.playUntil('max', whenClosed, { tail: 2 }); };
-  Hank.playUntil('bigwin', whenClosed);
+  Hank.playUntil('joy', whenClosed);   // he jumps for joy while the count climbs (Oz 2026-11-26)
   const num = $('tierNum'), ov = momentEl();
   // the count runs in x-bet: from 0 to the first tier, then tier to tier, then to the round total
   const marks = steps.map(t => t.min).concat([total]).filter((x, i, a) => i === 0 || x > a[i - 1]);
@@ -2445,6 +2740,7 @@ async function showReceipt(round, modeDef, ms, count) {
   if (best <= 1) for (const s of free) for (const b of s.baskets || []) best = Math.max(best, +b.value || 0);
   const art = titleArt(tier), name = st.rush ? bonusName(st.rush) : modeDef.label, bg = Assets.bg(BG_OF_TIER[tier] || 'base');
   const cheer = round.payout >= round.amount * modeDef.cost;
+  if (cheer) await Hank.ready(['joy']);   // the end card's cheer is in before the card comes up
   const o = overlay('endcard tier-' + tier, `${cardRabbit('std')}<div class="ec-body">
     <div class="ec-head">${Letters.html("Time's Up!")}</div>
     ${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}
@@ -2454,7 +2750,10 @@ async function showReceipt(round, modeDef, ms, count) {
     <div class="ec-stats"><div><b>${free.length || st.spins.length}</b><span>Spins played</span></div><div><b>${best > 0 ? 'x' + fmtPlain(best) : '-'}</b><span>Best multi</span></div><div><b>${thrown}</b><span>Watches thrown</span></div></div>
     <span class="ov-tap">Tap to continue</span></div>`);
   if (bg) o.style.setProperty('--ecbg', `url("${bg}")`);
-  if (cheer) Hank.play('bigwin'); else Hank.idle(true);   // the total is in: he cheers once, then rests (idle) on the card
+  // the total is in: he cheers for as long as the card is up (one cheer and then the rest pose read as a still Rabbit on the card,
+  // Oz 2026-11-26); a total under the ticket gets his rest pose
+  let rcDone; const rcClosed = new Promise(r => { rcDone = r; });
+  if (cheer) Hank.playUntil('joy', rcClosed); else Hank.idle(true);
   const num = $('rcpWin'); Numerals.paint(num); let jumped = false;
   if (round.payout > 0 && count) {
     const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
@@ -2468,7 +2767,7 @@ async function showReceipt(round, modeDef, ms, count) {
   if (num.isConnected) { num.textContent = fmtMoney(round.payout); Numerals.paint(num); num.classList.add('landed'); if (round.payout > 0) { Sfx.countHit(0); FX.shake(6); } }
   trace('receiptCounted', { text: fmtMoney(round.payout), jumped });
   await holdForTap(ms);
-  overlayOff();
+  rcDone(); overlayOff();
 }
 
 // Round end: settle first, then celebrate, so a reload after this point has nothing left to replay.
@@ -2609,21 +2908,26 @@ setTimeout(() => Letters.init(), 0);
 // Each card has a fixed box in the 1168 x 960 clip frame, the union of what its clips cover, so he never jumps or leaves the screen.
 // box: what the layout fits on screen; draw: what the sprite canvas covers (the intro's swing goes past his body, over the card).
 const CARD_FIG = {
-  intro: { box: [256, 32, 843, 835], draw: [256, 32, 1168, 835], still: 'multi' },
-  std: { box: [256, 32, 843, 835], still: 'bigwin' },
-  max: { box: [13, 32, 976, 944], still: 'max' },   // he cheers (big win) while the count climbs, faints (max) once it reaches the max win: both fit
+  intro: { box: [251, 30, 916, 840], still: 'joy' },   // art pass 3: the jump for joy on every card (its frames reach x 251 to 916, y 35)
+  std: { box: [251, 30, 916, 840], still: 'joy' },
+  max: { box: [13, 30, 976, 944], still: 'max' },   // he jumps for joy while the count climbs, faints (max) once it reaches the max win: both fit
 };
 const pct = (a, w) => (a / w * 100).toFixed(3) + '%';
 function cardRabbit(kind) {
   const f = CARD_FIG[kind] || CARD_FIG.std;
   if (STILLS) return rabbitFig(f.still);
   const [x0, y0, x1, y1] = f.box, w = x1 - x0, h = y1 - y0, [d0, e0, d1, e1] = SPRITES || PACKED ? f.draw || f.box : [0, 0, 1168, 960];
-  return `<div class="ov-rabbit cr fig-${kind}" style="aspect-ratio:${w}/${h}"><div class="cr-stage" data-kind="${kind}" style="left:${pct(d0 - x0, w)};top:${pct(e0 - y0, h)};width:${pct(d1 - d0, w)};height:${pct(e1 - e0, h)}"></div></div>`;
+  // --fx/--fy: his soles at rest (x 490, y 831 of the clip frame) inside the box: the ground shadow sits there (art pass 3)
+  return `<div class="ov-rabbit cr fig-${kind}" style="aspect-ratio:${w}/${h};--fx:${pct(490 - x0, w)};--fy:${pct(831 - y0, h)}"><div class="cr-stage" data-kind="${kind}" style="left:${pct(d0 - x0, w)};top:${pct(e0 - y0, h)};width:${pct(d1 - d0, w)};height:${pct(e1 - e0, h)}"></div></div>`;
 }
 const CardRabbit = {
-  stage: null, vs: {}, cur: null, z: 0, cv: null, x: null, raf: 0, key: '', stills: {},
+  stage: null, vs: {}, cur: null, z: 0, ft: 0, cv: null, x: null, raf: 0, key: '', stills: {},
   mount(o) {
-    this.stop(); const st = o.querySelector('.cr-stage'); if (!st) return;
+    this.stop();
+    // art pass 3: his figure stands at the bottom left of the screen, so it is taken out of the card (which is centred and animates in)
+    const fig = o.querySelector('.ov-rabbit'); if (fig && fig.parentNode !== o) o.appendChild(fig);
+    const st = o.querySelector('.cr-stage'); if (!st) return;
+    this.fig = fig; this._lift();
     const f = CARD_FIG[st.dataset.kind] || CARD_FIG.std; this.stage = st; this.d = f.draw || f.box;
     trace('cardRabbit', { kind: st.dataset.kind, path: SPRITES ? 'sprites' : PACKED ? 'packed' : 'video' });
     if (SPRITES || PACKED) {
@@ -2635,7 +2939,7 @@ const CardRabbit = {
   // video path: the board Rabbit has started a clip (or gone to rest); the card plays the same one from its first frame
   follow(name) {
     const st = this.stage; if (!st || SPRITES || PACKED) return; if (!st.isConnected) { this.stop(); return; }
-    const url = Assets.hank(name), now = this.cur;
+    const url = Assets.hank(name), now = this.cur, ft = ++this.ft;   // ft: only the newest follow may take the card
     if (!url) { this._show(this._img(name)); return; }   // not loaded yet: its still stands in (E9)
     if (name === 'idle' && now && now.tagName === 'VIDEO' && now.dataset.clip === 'idle' && !now.paused) return;
     let v = this.vs[name];
@@ -2644,13 +2948,17 @@ const CardRabbit = {
       v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.className = 'cr-v'; v.dataset.clip = name; v.src = url; st.appendChild(v);
       v.addEventListener('ended', () => {
         if (this.cur !== v) return; const hv = Hank.vids[name];
-        if (hv && hv._loop && Hank.name === name) { try { v.currentTime = hv._loop.tail ? Math.max(0, v.duration - hv._loop.tail) : 0; } catch (e) { /* not ready */ } const p = v.play(); if (p) p.catch(() => {}); }
+        if (hv && hv._loop && Hank.name === name) { try { v.currentTime = hv._loop.tail ? Math.max(0, v.duration - hv._loop.tail) : (LOOP_WIN[name] || [0])[0]; } catch (e) { /* not ready */ } const p = v.play(); if (p) p.catch(() => {}); }
         else if (name !== 'idle') this.follow('idle');   // played once: back to rest, as the board Rabbit does
       });
+      loopWin(v, name, () => { const hv = Hank.vids[name]; return !!(hv && hv._loop) && Hank.name === name && this.cur === v; });   // loops only the part where he moves, as the board does
     }
     try { if (v.currentTime > 0) v.currentTime = 0; } catch (e) { /* not ready yet */ }
+    v.playbackRate = CLIP_RATE[name] || 1;   // the same pace as the board Rabbit's clip (the resting loop runs slower)
     const p = v.play(); if (p) p.catch(() => {});
-    const go = () => { if (this.stage !== st || this.cur === v) return; this._show(v); };
+    // an older clip whose first frame came in late must not take the card back: on the end card the board's last clip (flinch) drew
+    // after the cheer, went on top and paused it; the cheer then came back frozen on its first frame, the rest pose (Oz 2026-11-26)
+    const go = () => { if (this.stage !== st || this.cur === v || ft !== this.ft) return; this._show(v); if (v.paused && !v.ended) { const q = v.play(); if (q) q.catch(() => {}); } };
     if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(go); else v.addEventListener('playing', go, { once: true });
     setTimeout(go, 400);   // never wait for ever: a clip that will not draw still takes over
   },
@@ -2667,8 +2975,17 @@ const CardRabbit = {
     const w = Math.max(2, Math.min(d[2] - d[0], Math.round(r.width * k))), h = Math.max(2, Math.round(w * (d[3] - d[1]) / (d[2] - d[0])));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; this.key = ''; }
   },
+  // the ground shadow follows his feet: --lift is how far the clip on the card has him off the ground (CLIP_LIFT), 0 to 1
+  _lift() {
+    cancelAnimationFrame(this.lraf); let last = -1;
+    const tick = () => { if (!this.fig || !this.fig.isConnected) return; this.lraf = requestAnimationFrame(tick);
+      const v = SPRITES || PACKED ? Hank.cur : this.cur, name = v && v.dataset ? v.dataset.clip : '', L = CLIP_LIFT[name];
+      const x = L && v.currentTime >= 0 ? L[Math.min(L.length - 1, Math.round(v.currentTime * 12))] / 100 : 0;
+      if (x !== last) { last = x; this.fig.style.setProperty('--lift', x); } };
+    tick();
+  },
   stop() {
-    cancelAnimationFrame(this.raf); this.raf = 0; this.cv = null; this.x = null; this.stage = null; this.cur = null;
+    cancelAnimationFrame(this.raf); this.raf = 0; cancelAnimationFrame(this.lraf); this.fig = null; this.cv = null; this.x = null; this.stage = null; this.cur = null;
     for (const v of Object.values(this.vs)) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) { /* gone */ } v.remove(); }
     this.vs = {};
   },
@@ -2706,9 +3023,10 @@ const Scenes = {
   ready: {}, wait: {}, host: null, name: null,
   portrait: () => innerWidth < innerHeight * .9,
   addr(n, por = this.portrait()) { const f = `assets/scenes/${n}${por ? '-p' : ''}.webp`, e = MANIFEST.find(x => x.p === f); return e ? `${f}?v=${e.v}` : ''; },
-  load(n, por) {
+  // urgent: this round's own cards (round 4, Oz: an end card came up before its scene was in): fetched at high priority
+  load(n, por, urgent) {
     const u = this.addr(n, por); if (!u) return Promise.resolve(null); if (this.wait[u]) return this.wait[u];
-    const im = new Image(); im.decoding = 'async';
+    const im = new Image(); im.decoding = 'async'; if (urgent) { im.fetchPriority = 'high'; trace('sceneUrgent', n); }
     // loaded is what counts; decode() is only a head start (Chrome can reject it on a busy page for a picture that loaded fine)
     const p = new Promise((ok, no) => { im.onload = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(ok); im.onerror = no; });
     im.src = u;
@@ -2716,7 +3034,14 @@ const Scenes = {
   },
   async prefetch() { for (const n of SCENE_ORDER) await this.load(n); trace('scenes', { portrait: this.portrait() }); },
   html() { return '<div class="mo-scene" aria-hidden="true"><b class="sc-gold"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div>'; },
-  mount(o, n) { this.host = o.querySelector('.mo-scene'); this.name = null; this.show(n); },
+  // fb: a picture that is already loaded (the bonus or base background) shown darkened behind the card while its scene is still on
+  // its way, so a card never stands over the board or a bare backdrop (round 4); the scene fades in over it when it lands
+  mount(o, n, fb) {
+    const host = this.host = o.querySelector('.mo-scene'); this.name = null;
+    const u = n && this.addr(n);
+    if (host && u && !this.ready[u] && fb) { const i = el('i', 'sc sc-fb on'); i.style.backgroundImage = `url("${fb}")`; host.insertBefore(i, host.querySelector('.sc-gold')); document.documentElement.classList.add('scened'); trace('sceneFallback', { n }); }
+    this.show(n);
+  },
   // the scene for this card (or the tier it has climbed to); the new one fades in over the old one
   show(n) {
     const host = this.host; if (!host || !n || n === this.name) return; this.name = n;
@@ -2724,13 +3049,14 @@ const Scenes = {
     const put = () => {
       if (this.host !== host || this.name !== n || !host.isConnected) return;
       const i = el('i', 'sc sc-' + n); i.style.backgroundImage = `url("${u}")`; host.insertBefore(i, host.querySelector('.sc-gold'));
-      requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on')));
+      if ($('stampede') && !host.querySelector('.sc-fb')) { i.style.transition = 'none'; i.classList.add('on'); }   // under the hole wipe: up at once, the wipe crossfades into it
+      else requestAnimationFrame(() => requestAnimationFrame(() => i.classList.add('on')));
       Promise.resolve(this.wait[u]).then(() => setTimeout(() => { if (!i.isConnected) return; for (const o of host.querySelectorAll('.sc')) { if (o === i) break; o.remove(); } }, 900));   // the older ones under it go once it has painted (never a newer one: a fast climb stacks them)
       document.documentElement.classList.add('scened'); trace('scene', { n });
     };
     // the first scene on a card waits until it is in (until then the card shows over the dimmed board); a climb to the next tier's
     // scene goes up at once, so the scene never trails the title: the old one stays under it until the new picture paints
-    if (this.ready[u] || host.querySelector('.sc')) { this.load(n); put(); } else this.load(n).then(im => { if (im) put(); });
+    if (this.ready[u] || host.querySelector('.sc:not(.sc-fb)')) { this.load(n, undefined, true); put(); } else this.load(n, undefined, true).then(im => { if (im) put(); });   // over the stand-in it waits for its picture, then fades in
   },
   // the card is closing: its scene is lifted out and fades away over whatever comes next (the board, or the next card's scene)
   off() {
@@ -2744,20 +3070,28 @@ const Scenes = {
 };
 
 // ---- The bonus peak: one free spin that pays 20x the bet or more gets a short tier banner over the board (about 1.5 s, a tap
-// skips it), not the full card.
+// skips it), not the full card. Round 4 (mock Engine review: "the bigger moment gets the cheaper look"): the banner is the tier
+// card scaled down over the board, the painted vine and watch frame of that tier with the tier's painted scene inside it, the drawn
+// tier lettering and the drawn numerals. Same timing as before. Without the frame art it falls back to the dark plaque.
 const PEAK_X = 20;
 async function peakBanner(spin) {
   let lv = 0; WIN_TIERS.forEach(([min], i) => { if (spin.pay >= min) lv = i; });
   const name = WIN_TIERS[lv][1], to = Math.round(spin.pay * Show.bet), money = fmtMoney(to);
   trace('peak', { pay: spin.pay, name });
-  const fr = $('boardFrame').getBoundingClientRect(), b = el('div', 'peak lv' + lv, `<div class="pk-gear"></div><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div>`);
-  b.style.left = fr.left + fr.width / 2 + 'px'; b.style.top = fr.top + fr.height / 2 + 'px'; b.style.fontSize = Math.min(fr.width * .11, fr.height * .16) + 'px';
+  const fr = $('boardFrame').getBoundingClientRect(), art = typeof tierArt === 'function' ? tierArt(lv) : '', scene = Scenes.addr(SCENE_LV[lv], false);
+  const b = el('div', 'peak lv' + lv + (art ? ' painted' : ''), art
+    ? `<div class="pk-gear"></div><div class="pk-scene"></div><img class="pk-frame" src="${art}" alt="" draggable="false"><div class="pk-in"><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div></div>`
+    : `<div class="pk-gear"></div><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div>`);
+  b.style.left = fr.left + fr.width / 2 + 'px'; b.style.top = fr.top + fr.height / 2 + 'px';
+  if (art) { const w = Math.min(fr.width * .9, fr.height * .94 * 1400 / 940, innerWidth - 8); b.style.width = w + 'px'; b.style.fontSize = w * .085 + 'px';
+    if (scene) { const sc = b.querySelector('.pk-scene'); sc.style.backgroundImage = `url("${scene}")`; Scenes.load(SCENE_LV[lv], false); } }
+  else b.style.fontSize = Math.min(fr.width * .11, fr.height * .16) + 'px';
   document.body.appendChild(b);
   const num = b.querySelector('.pk-num'); Numerals.set(num, fmtMoney(0));
   let skip = false, done; const skipped = new Promise(r => { done = r; });
   const prev = tapResolve; tapResolve = () => { skip = true; done(); }; b.addEventListener('click', () => { skip = true; done(); });
   b.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.12)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 260 / Math.max(rate(), .5), easing: 'ease-out', fill: 'forwards' });
-  Hank.play('bigwin'); Sfx.fanfare(Math.min(lv, 1));
+  Hank.play(Hank.winClip(spin.pay)); Sfx.fanfare(Math.min(lv, 1));
   FX.burst(fr.left + fr.width / 2, fr.top + fr.height / 2, 'spark', 22);
   const D = 900 / rate();
   await Promise.race([skipped, new Promise(res => { const t0 = performance.now(); let nt = t0;
@@ -2801,12 +3135,14 @@ async function holeWipe(tier, swap, img) {
         x.fillStyle = '#05080B'; x.fillRect(0, 0, W, H);
         x.translate(cx, cy); x.rotate(ang); x.drawImage(img, -side / 2, -side / 2, side, side); x.restore();
         if (rIris < diag * .5) { x.strokeStyle = '#0D1218'; x.lineWidth = Math.max(6, diag * .012); x.beginPath(); x.arc(cx, cy, rIris, 0, Math.PI * 2); x.stroke(); }
-        const dark = Math.max(0, (u - .7) / .3); if (dark > 0) { x.fillStyle = `rgba(5,8,11,${dark.toFixed(3)})`; x.fillRect(0, 0, W, H); }
+        const dark = Math.max(0, (u - .7) / .3) * .35; if (dark > 0) { x.fillStyle = `rgba(5,8,11,${dark.toFixed(3)})`; x.fillRect(0, 0, W, H); }
       } else {
-        const u = (q - .55) / .45, r = diag * .62 * io(u);
-        x.fillStyle = '#05080B'; x.fillRect(0, 0, W, H);
-        if (r > 1) { x.globalCompositeOperation = 'destination-out'; const g = x.createRadialGradient(cx, cy, r * .55, cx, cy, r); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
-          x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, Math.PI * 2); x.fill(); x.globalCompositeOperation = 'source-over'; }
+        // round 4 (art director: a 0.16 s fully black frame between the tunnel and the intro card): no black hold. The tunnel keeps
+        // turning and zooming and crossfades straight out over the bonus intro, which is already up under it (its scene, or the
+        // bonus forest darkened until the scene lands)
+        const u = (q - .55) / .45, side = diag * (6.1 + 3 * u), ang = Math.PI * 1.6 + u * Math.PI * .6;
+        x.save(); x.globalAlpha = Math.max(0, 1 - io(u)); x.fillStyle = 'rgba(5,8,11,.35)'; x.fillRect(0, 0, W, H);
+        x.translate(cx, cy); x.rotate(ang); x.drawImage(img, -side / 2, -side / 2, side, side); x.restore();
       }
       const tn = Math.floor(q * 6); if (tn > ticks) { ticks = tn; Sfx.tick(); }
       if (!swapped && q >= .55) { swapped = true; try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
@@ -2834,17 +3170,17 @@ const Auto = {
 };
 const UI = {
   balance: 0, config: null, betI: 0, armed: null, rushing: false,
-  setBalance(b) { this.balance = b.amount; const e = $('balance'); fitText(e, fmtMoney(b.amount), 9); e.dataset.amount = b.amount; this.refresh(); },
+  setBalance(b) { this.balance = b.amount; const e = $('balance'); fitText(e, fmtMoney(b.amount), 9); e.dataset.amount = b.amount; this.refresh(); hudFit(); },
   bet() { return this.config.betLevels[this.betI]; },
   costOf(mode) { return GAME.modes.find(m => m.name === mode).cost; },
   stakeOf(mode) { return this.bet() * this.costOf(mode); },
-  setRushing(on) { this.rushing = on; this.refresh(); },
-  setBusy(b) { if (!b) this.rushing = false; const lock = b || Auto.left > 0; document.body.classList.toggle('busy', lock); if (typeof Board !== 'undefined' && Board.reels.length) Board.idleFx(!lock); ['betDown', 'betUp', 'btnBuy', 'btnAdd'].forEach(id => { $(id).disabled = lock; }); $('spin').classList.toggle('active', b); this.refresh(); },
+  setRushing(on) { this.rushing = on; document.body.classList.toggle('in-bonus', !!on); if (on) ['betDown', 'betUp', 'btnBuy'].forEach(id => { const e = $(id); if (e) e.disabled = true; }); this.refresh(); },   // round 4: dimmed and off for the whole bonus
+  setBusy(b) { if (!b) { this.rushing = false; document.body.classList.remove('in-bonus'); } const lock = b || Auto.left > 0; document.body.classList.toggle('busy', lock); if (typeof Board !== 'undefined' && Board.reels.length) Board.idleFx(!lock); ['betDown', 'betUp', 'btnBuy', 'btnAdd'].forEach(id => { $(id).disabled = lock; }); $('spin').classList.toggle('active', b); this.refresh(); },
   refresh() {
     if (!this.config || !GAME) return;
     const mode = this.armed || 'BASE', def = GAME.modes.find(m => m.name === mode);
-    // a stay-on buy lights the bet box in its own colour and shows what each spin costs while it is on (Oz 2026-11-18)
-    const bb = $('bet').closest('.betbox'); bb.dataset.mode = this.armed || ''; bb.querySelector('.lbl').textContent = this.armed ? 'Per Spin' : 'BET';
+    // a stay-on buy: the BET label becomes the mode's name and the number its price per spin, all the time it is on (Void-style HUD 2026-11-26)
+    const bb = $('bet').closest('.betbox'); bb.dataset.mode = this.armed || ''; bb.querySelector('.lbl').textContent = this.armed ? def.label : 'BET';
     $('bet').textContent = fmtMoney(this.armed ? this.stakeOf(mode) : this.bet());
     const running = Auto.left > 0, word = this.rushing ? 'Skip' : running ? 'Stop' : 'Spin';   // always Spin, a stay-on buy shows its name on the Drive-Thru sign and its price under Spin (Oz 2026-11-18)
     $('spinT').textContent = word;
@@ -2852,13 +3188,24 @@ const UI = {
     $('spin').classList.toggle('plain', word === 'Spin');
     $('spin').setAttribute('aria-label', this.rushing ? 'Skip this spin' : running ? 'Stop autoplay' : 'Spin');
     const ab = $('btnAuto'); ab.classList.toggle('on', running); ab.classList.toggle('count', running); ab.setAttribute('aria-pressed', running); $('autoN').textContent = running ? Auto.left : ''; ab.disabled = busy && !running;
-    $('btnBuy').classList.toggle('armed', !!this.armed);
-    $('btnBuy').querySelector('span').textContent = this.armed ? def.label : 'Bonus Buy';   // the sign names the buy that is on; no running bill (Oz 2026-11-18)
+    // the bonus slab carries only its icon; while a stay-on mode is on it is the DEACTIVATE slab (the mode's name is on the bet label)
+    const bt = $('btnBuy'); bt.classList.toggle('armed', !!this.armed);
+    bt.querySelector('span').textContent = this.armed ? 'Deactivate' : '';
+    bt.setAttribute('aria-label', this.armed ? 'Deactivate ' + def.label : 'Bonus Buy');
     $('btnTurbo').classList.toggle('on', Time._turbo); $('btnTurbo').classList.toggle('sup', Time._sup); $('btnTurbo').setAttribute('aria-pressed', Time._turbo); $('btnTurbo').setAttribute('aria-label', Time.sup ? 'Super Turbo' : 'Turbo');
     if ($('modalBuy').classList.contains('on')) this.renderCards();
+    hudFit();
   },
   stepBet(d) { const n = this.betI + d; if (n < 0 || n >= this.config.betLevels.length) return; this.betI = n; store.set(BET_KEY, this.bet()); this.refresh(); },   // silent: a bet change needs no sound (Oz 2026-11-18)
   open(id) { $(id).classList.add('on'); },
+  // the info panel (the i stone): Rules, Settings and Menu as three tabs of one panel; each tab is one of the old panels, opened in place
+  openInfo(id) {
+    const tabs = ['modalRules', 'modalSet', 'modalMenu'], was = tabs.some(m => $(m).classList.contains('on'));
+    tabs.forEach(m => { $(m).classList.remove('on'); $(m).classList.toggle('swap', was); });   // a tab change swaps the page in place (no pop-in)
+    if (id === 'modalSet') { this.syncSettings(); this.open('modalSet'); }
+    else if (id === 'modalMenu') this.openMenu();
+    else { this.renderRules(); this.open('modalRules'); }
+  },
   closeAll() { document.querySelectorAll('.modal').forEach(m => m.classList.remove('on')); $('confirm').innerHTML = ''; },
 
   // a mode's title plaque: the bonus it leads to (Drink Me holes and Down The Rabbit Hole on the hole plaque, Running Late and Mad Tea Party
@@ -2876,7 +3223,7 @@ const UI = {
       ORDER: 'Stays on until you switch it off. Every spin the Rabbit throws 7 to 9 watches. They can still miss the lines.',
       LUNCH: `Straight into ${+r1.spins} free spins of ${BONUS[1].name}. It opens with one watch on the board.`,
       DINNER: `Straight into ${+r2.spins} free spins of ${BONUS[2].name}. It opens with two watches, one of them on a long timer.`,
-      BON: `Stays on until you switch it off. Every spin: 85% two Rabbit Holes and nothing, 15% five Rabbit Holes and ${BONUS[3].name}, 1 in 2,500 a straight max win spin, and in all 1 in 1,546 buys hit the max win. One real spin decides.`,
+      BON: `Stays on until you switch it off. Every spin: 85% two Rabbit Holes and nothing, 15% five Rabbit Holes and ${BONUS[3].name}, 1 in 2,500 a straight max win spin, and in all 1 in 1,591 buys hit the max win. One real spin decides.`,
     };
     this._copy = copy; this._art = art;
     // the bet can be changed right here on the menu board (Oz 2026-11-23), not only inside a mode's confirm: every price follows
@@ -2886,17 +3233,21 @@ const UI = {
     // the drive-thru menu board (Oz 2026-11-13): three sections like a real fast-food sign, one row per buy with its picture, a one-line pitch and a big price.
     // Sides and the Secret Menu stay on spin after spin (a switch); Combos go straight into a Rush and sit last (Oz 2026-11-18). The full copy shows in the confirm popup and on hover.
     const pitch = { SALT: 'More Rabbit Holes. A bonus about 1 in 35', ORDER: '7 to 9 watches every spin', LUNCH: `${+r1.spins} free spins, opens with 1 watch`, DINNER: `${+r2.spins} free spins, opens with 2 watches`,
-      BON: '85% nothing, 15% Off With Their Heads, max win 1 in 1,546' };   // the max-win odds on the card too (Engine WARN, Gate 5): every book at 33,333x in the out-v1 table, 0.0647%
-    const SECTIONS = [['sides', 'Every Spin', 'Stays on until you switch it off', ['SALT', 'ORDER', 'BON']], ['combos', 'Bonus Buys', 'Straight into the free spins', ['LUNCH', 'DINNER']]];
-    // Gate 5 (Carved Slab): each buy is a stone plate wearing its bonus's title plaque (Stage 5 art) with the name printed on it, the pitch, the price and a gold Buy slab
-    const row = m => { const def = GAME.modes.find(x => x.name === m); if (!def) return ''; const stake = this.stakeOf(m), broke = stake > this.balance, on = this.armed === m;
-      const act = on ? 'Switch Off' : ARMABLE.has(m) ? 'Switch On' : 'Buy';
-      return `<button class="card${on ? ' armed' : ''}${m === 'BON' ? ' hot' : ''}" data-mode="${m}"${broke && !on ? ' data-broke="1"' : ''} title="${esc(copy[m])}">
-        ${this.plaque(m, def.label)}<span class="cm"><span class="cd">${esc(pitch[m])}</span>
-        ${on ? '<span class="cf">On every spin. Tap to switch off</span>' : broke ? '<span class="cf broke">Not enough balance</span>' : ''}</span>
-        <span class="cp"><span class="cs">${fmtMoney(stake)}</span><b>${fmtPrice(def.cost)}</b><span class="cbuy${on ? ' on' : ''}" aria-hidden="true">${act}</span></span>
+      BON: '85% nothing, 15% Off With Their Heads, max win 1 in 1,591' };   // the max-win odds on the card too (Engine WARN, Gate 5): every book at 33,333x in the out-v2 table, 0.0629%
+    // Void-style buy menu (2026-11-26): one row of themed cards, cheapest first. Each card is the bonus's title plaque on its bonus
+    // backdrop (Stage 5 art), five volatility dots, one line of text, the price big in gold and one button. Stay-on modes say Switch On.
+    const ORDER_BY_PRICE = ['SALT', 'LUNCH', 'ORDER', 'DINNER', 'BON'];
+    const VOL = { SALT: 3, ORDER: 2, LUNCH: 3, DINNER: 4, BON: 5 };   // how swingy each buy plays (a design read of the modes, not a measured figure)
+    const card = m => { const def = GAME.modes.find(x => x.name === m); if (!def) return ''; const stake = this.stakeOf(m), broke = stake > this.balance, on = this.armed === m;
+      const act = on ? 'Switch Off' : ARMABLE.has(m) ? 'Switch On' : 'Buy', n = { SALT: 1, ORDER: 2, LUNCH: 1, DINNER: 2, BON: 3 }[m], face = Assets.art('bg-' + n);
+      return `<button class="card vc vc-${m.toLowerCase()}${on ? ' armed' : ''}${m === 'BON' ? ' hot' : ''}" data-mode="${m}"${broke && !on ? ' data-broke="1"' : ''} title="${esc(copy[m])}">
+        <span class="cface"${face ? ` style="background-image:url('${face}')"` : ''}>${this.plaque(m, def.label)}</span>
+        <span class="vdots" role="img" aria-label="Volatility ${VOL[m]} of 5">${[1, 2, 3, 4, 5].map(i => `<i${i <= VOL[m] ? ' class="on"' : ''}></i>`).join('')}</span>
+        <span class="cm"><span class="cd">${esc(pitch[m])}</span>${on ? '<span class="cf">On every spin</span>' : broke ? '<span class="cf broke">Not enough balance</span>' : ''}</span>
+        <span class="cp"><span class="cs">${fmtMoney(stake)}</span></span>
+        <span class="cbuy${on ? ' on' : ''}" aria-hidden="true">${act}</span>
       </button>`; };
-    $('cards').innerHTML = SECTIONS.map(([k, name, sub, ms]) => `<section class="dts dts-${k}"><h3><span>${name}</span><small>${sub}</small></h3>${ms.filter(m => BUY_ORDER.includes(m)).map(row).join('')}</section>`).join('');
+    $('cards').innerHTML = ORDER_BY_PRICE.filter(m => BUY_ORDER.includes(m)).map(card).join('');
     document.querySelectorAll('.card').forEach(c => { c.onclick = () => this.pickCard(c.dataset.mode, c.dataset.broke); });
   },
   pickCard(mode, broke) {
@@ -2996,7 +3347,7 @@ const UI = {
 
   renderRules() {
     const G = GAME, cal = TU_RULES;
-    const sym = (id, n) => `<img src="${n}" alt="" loading="lazy">`;
+    const sym = (id, n) => `<img class="${id < PREMIUM ? 'pt-prem' : id < 8 ? 'pt-low' : 'pt-spec'}" src="${n}" alt="" loading="lazy">`;   // the paytable wears the board's low / premium look (A4)
     const payRows = G.pays.map((p, i) => `<tr><td class="s">${sym(i, Assets.sym(i))}<span>${esc(SYMBOL_NAME[i] || G.symbols[i].name)}</span></td><td>${fmtPlain(p[0])}x</td><td>${fmtPlain(p[1])}x</td><td>${fmtPlain(p[2])}x</td></tr>`).join('');
     const tierWord = { S: 'Small', M: 'Medium', L: 'Large' };
     const tierRows = Object.entries(cal.values).map(([t, vals]) => `<tr><td class="s"><span>${tierWord[t]}</span></td><td class="vals">${vals.map(v => `<i class="mt t${esc(t)}">${+v === 1 ? 'Plain' : 'x' + (+v)}</i>`).join('')}</td></tr>`).join('');
@@ -3036,19 +3387,22 @@ const UI = {
 
 $('betDown').onclick = () => UI.stepBet(-1);
 $('betUp').onclick = () => UI.stepBet(1);
-$('btnBuy').onclick = () => { if (document.body.classList.contains('busy')) return; Sfx.click(); UI.renderCards(); UI.open('modalBuy'); };
+// the bonus slab: the buy menu; while a stay-on mode is on it is DEACTIVATE and switches the mode off at once (nothing is charged)
+$('btnBuy').onclick = () => { if (document.body.classList.contains('busy')) return;
+  if (UI.armed) { const mode = UI.armed; UI.armed = null; UI.streak = 0; Sfx.buyCancel(); UI.refresh(); trace('disarmed', { mode }); return; }
+  Sfx.click(); UI.renderCards(); UI.open('modalBuy'); };
 // the sound stone on the bar: every sound on or off (the same switch as Sound in the settings)
 $('btnSound').onclick = () => { Sfx.init(); Sfx.setSound(!Sfx.soundOn); UI.syncSettings(); Sfx.click(); $('btnSound').classList.toggle('off', !Sfx.soundOn); $('btnSound').setAttribute('aria-pressed', String(!Sfx.soundOn)); };
 $('btnAutoSet').onclick = () => { UI.closeAll(); $('btnAuto').onclick(); };
 $('btnAdd').onclick = () => { Sfx.click(); UI.showDeposit(); };
-$('btnRules').onclick = () => { Sfx.click(); UI.renderRules(); UI.open('modalRules'); };
+$('btnRules').onclick = () => { Sfx.init(); Sfx.click(); UI.openInfo('modalRules'); };
+// the info panel's tabs (Rules, Settings, Menu: #btnSettings and #btnMenu are the tabs on the Rules page)
+document.querySelectorAll('.itabs button').forEach(b => { b.onclick = () => { Sfx.init(); Sfx.click(); UI.openInfo(b.dataset.go); }; });
 // spin speed: 0 normal, 1 turbo (reels stop one by one, quicker), 2 super turbo (all reels land at once). The bolt button steps through them.
 const speedLevel = () => (Time._sup ? 2 : Time._turbo ? 1 : 0);   // the player's own setting, not the temporary speed of a held Spin
 function setSpeed(n) { Time.turbo = n > 0; Time.sup = n === 2; store.set(TURBO_KEY, String(n)); }
 $('btnTurbo').onclick = () => { Sfx.click(); setSpeed((speedLevel() + 1) % 3); UI.syncSettings(); UI.refresh(); };
-$('btnMenu').onclick = () => { Sfx.init(); Sfx.click(); UI.openMenu(); };
 $('btnHistory').onclick = () => { Sfx.click(); UI.openHistory(); };
-$('btnSettings').onclick = () => { Sfx.init(); Sfx.click(); UI.syncSettings(); UI.open('modalSet'); };
 $('setSfx').onclick = () => { Sfx.init(); Sfx.setMuted(!Sfx.muted); UI.syncSettings(); Sfx.click(); };
 $('setVol').oninput = e => { Sfx.init(); Sfx.setVolume(+e.target.value); };
 $('setVol').onchange = () => Sfx.click();
@@ -3063,6 +3417,21 @@ document.querySelectorAll('#autoPick button').forEach(b => { b.onclick = () => {
 document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => { Sfx.click(); UI.closeAll(); }; });
 document.querySelectorAll('.modal').forEach(m => { m.addEventListener('click', e => { if (e.target === m) UI.closeAll(); }); });
 $('boardOverlay').addEventListener('click', tapped);
+
+// ---- Void-style HUD (2026-11-26) ----
+// The bare numbers shrink to the room Layout gave their block (a long CA$ balance on a 320 px phone), measured, never by guess.
+function hudFit() {
+  for (const id of ['balance', 'bet', 'win']) {
+    const e = $(id); if (!e || !e.parentElement) continue;
+    e.style.setProperty('--fk', '1'); const room = e.parentElement.clientWidth, need = e.scrollWidth;
+    if (room > 0 && need > room) e.style.setProperty('--fk', (room / need * 0.97).toFixed(3));
+  }
+}
+// WIN shows only when there is a win: hidden at zero, it pops up the moment the figure leaves zero (the director only paints the text)
+{ const w = $('win'), root = document.documentElement; let had = false;
+  const look = () => { const has = /[1-9]/.test(w.textContent); if (has === had) { if (has) hudFit(); return; } had = has; root.classList.toggle('haswin', has);
+    if (has) { const t = $('winTicket'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); hudFit(); } };
+  new MutationObserver(look).observe(w, { childList: true, characterData: true, subtree: true }); look(); }
 
 // ---- 85-preview.js
 // A real Bag Or Nothing max-win round, drawn by the game engine and stored here. Playing it asks the server for nothing and moves no money.
@@ -3095,41 +3464,50 @@ if (Q.has('diag')) window.addEventListener('load', () => {
 });
 
 // ---- 88-intro.js
-// After the loading screen (the Hooligans Studios ident in index.html, TuLoader), the feature splash: three rules with the
-// game's own art, the max win, and one big Click Any Button To Continue. The splash is drawn once the assets and the server are both ready,
-// under the loading screen, and plays in as that fades; the tap that leaves it is the one that unlocks audio.
+// After the loading screen (the Hooligans Studios ident in index.html, TuLoader), the feature splash. Since the splash pass
+// (2026-11-27, Oz: "make it transparent so u can see the game behind it also less words"): the live board shows through a dark,
+// blurred scrim; the logo, three Carved Slab stone panels (the game's own art, a two to four word title each, at most one short line)
+// and the max win in the drawn numerals settle in, and a stone Click To Play slab waits. The splash is drawn once the assets and the
+// server are both ready, under the loading screen, and plays in as that fades; the tap that leaves it is the one that unlocks audio.
 const INTRO_KEY = 'timesup.nointro';
 const Intro = {
   shown: false,
   skipped: () => store.get(INTRO_KEY) === '1',
-  // the baskets in the picture show two real token values from the math, so the art never promises a number the game cannot pay
+  // the watches in the picture show two real values from the math, so the art never promises a number the game cannot pay
   tokens() {
     const vals = [].concat(...Object.values((GAME && GAME.tiers) || {})).map(Number).filter(v => v > 1).sort((a, b) => a - b);
     const u = [...new Set(vals)];
     return u.length >= 2 ? [u[0], u[1]] : [2, 3];
   },
+  label: () => (matchMedia('(hover:none) and (pointer:coarse)').matches ? 'Tap' : 'Click') + ' To Play',
   render() {
     const G = GAME || {}, lines = (G.lines && G.lines.length) || 25;
-    const img = (src, cls) => src ? `<img class="${cls || ''}" src="${src}" alt="">` : '';
-    const rush = [1, 2, 3].map(k => ({ name: BONUS[k].name, bags: BONUS[k].holes }));
-    const bagsMin = Math.min(...rush.map(r => +r.bags)), bagWords = rush.map(r => +r.bags).join(', ').replace(/, (\d+)$/, ' or $1');
-    const rushWords = rush.map(r => esc(r.name)).join(', ').replace(/, ([^,]+)$/, ' or $1');
-    const [a, b] = this.tokens(), food = Assets.sym(0), bag = Assets.sym(8), watch = Assets.sym(9);
+    const img = (src, cls) => src ? `<img class="${cls || ''}" src="${src}" alt="" draggable="false">` : '';
+    const n = t => `<span class="nn">${esc(String(t))}</span>`;   // drawn numerals (Numerals.paint), the font until the sheet is in
+    const bagsMin = Math.min(...[1, 2, 3].map(k => +BONUS[k].holes));
+    const [a, b] = this.tokens(), hat = Assets.sym(0), hole = Assets.sym(8), watch = Assets.sym(9);
+    const trio = (src, cls) => `<div class="ia ${cls}"><span class="ip">${img(src)}</span><span class="ip">${img(src)}</span><span class="ip">${img(src)}</span></div>`;
     const panels = [
-      { art: `<div class="ia ia-food">${img(food)}${img(food)}${img(food)}</div>`,
-        h: `Line up ${bagsMin}+`, s: `Same symbol from the left reel on any of ${lines} lines.`, c: `${bagsMin}+ same from the left` },
-      { art: `<div class="ia ia-hank">${img(Assets.pose('idle'), 'hk')}<span class="ib ib1">${img(watch)}<i>x${a}</i></span><span class="ib ib2">${img(watch)}<i>x${b}</i></span></div>`,
-        h: 'Watches multiply', s: 'The Rabbit throws Stopwatch wilds. A line win is multiplied by the sum of its watches.', c: 'Watches multiply wins' },
-      { art: `<div class="ia ia-bag">${img(bag)}${img(bag)}${img(bag)}</div>`,
-        h: `${bagsMin}+ Holes = Bonus`, s: `${bagWords} Rabbit Holes start ${rushWords}. Watches stick and count down.`, c: `${bagsMin}+ Holes start a bonus` },
+      { art: trio(hat, 'ia-trio'), h: `Line up ${n(bagsMin + '+')}`, s: `${lines} lines, from the left` },
+      { art: `<div class="ia ia-pk"><span class="pk">${img(Assets.pose('idle'))}</span><span class="iw iw1">${img(watch)}<b>${n('x' + a)}</b></span><span class="iw iw2">${img(watch)}<b>${n('x' + b)}</b></span></div>`,
+        h: 'Watches multiply', s: 'Petrik throws them in' },
+      { art: trio(hole, 'ia-trio ia-holes'), h: `${n(bagsMin + '+')} Holes = Bonus`, s: 'Watches stick and tick down' },
     ];
-    $('introRules').innerHTML = panels.map((p, i) => `<div class="ir" style="--i:${i}">${p.art}<div class="it"><b>${p.h}</b><span class="full">${p.s}</span><span class="cmp">${p.c}</span></div></div>`).join('');
+    $('introRules').innerHTML = panels.map((p, i) => `<div class="ir" style="--i:${i}"><div class="iw-in">${p.art}<div class="it"><b>${p.h}</b><span>${esc(p.s)}</span></div></div></div>`).join('');
     $('introMax').textContent = fmtPlain(G.maxWin || 33333) + 'x';
+    this.paint();
+  },
+  // the drawn numerals: the sheet loads on its own (Numerals.init); until it is in, the TimesUp font stands in
+  paint() {
+    const all = () => [$('introMax'), ...document.querySelectorAll('#introRules .nn')];
+    const go = () => all().forEach(e => Numerals.paint(e));
+    if (Numerals.ok) return go();
+    let k = 0; const t = setInterval(() => { if (Numerals.ok || ++k > 50) { clearInterval(t); go(); } }, 100);
   },
   // ready: open the splash under the loading screen (its pop-ins wait for the fade), or, if the player turned it off, hand the
   // button to the loading screen, where it waits under the bar
   async open(go) {
-    go.textContent = 'Click Any Button To Continue';
+    go.textContent = this.label();
     if (this.skipped()) return this.hold(go);
     try { this.render(); } catch (e) { trace('introError', String(e && e.message)); return this.hold(go); }
     $('introGoSlot').appendChild(go); go.hidden = false;
@@ -3141,7 +3519,7 @@ const Intro = {
     if (LD) LD.done();
     trace('intro');
   },
-  // a button the player has to press before the game opens (Click Any Button To Continue, Try Again), with an optional line above it
+  // a button the player has to press before the game opens (Click To Play, Try Again), with an optional line above it
   hold(go, text) {
     go.hidden = false;
     const LD = window.TuLoader;
@@ -3298,7 +3676,7 @@ function applyArt() {
   document.querySelectorAll('.bg').forEach(b => { const n = bgOf[b.dataset.bg], u = Assets.bg(n) || Assets.bg('base'); if (u) b.style.backgroundImage = `url("${u}")`; b.classList.toggle('standin', n !== 'base' && !Assets.bg(n)); });
   if (!$('frameImg').getAttribute('src') && Assets.ui('frame')) $('frameImg').src = Assets.ui('frame');
   const root = document.documentElement.style;
-  for (const n of ['btn-menu', 'btn-sound', 'btn-info', 'btn-settings', 'btn-turbo', 'btn-minus', 'btn-plus', 'btn-spin', 'plate-1', 'plate-2', 'plate-3', 'slab', 'btn-auto']) { const u = Assets.ui(n); if (u) root.setProperty('--' + n, `url("${u}")`); }
+  for (const n of ['btn-menu', 'btn-sound', 'btn-info', 'btn-settings', 'btn-turbo', 'btn-minus', 'btn-plus', 'btn-spin', 'plate-1', 'plate-2', 'plate-3', 'slab', 'btn-auto', 'btn-bonus', 'tier-rim', 'tier-well']) { const u = Assets.ui(n); if (u) root.setProperty('--' + n, `url("${u}")`); }
   $('buyArt').src = Assets.sym(8);
   { const lg = Assets.art('logo'), sl = $('sideLogo'); if (lg && sl && !sl.getAttribute('src')) { sl.onload = () => Layout.apply(); sl.src = lg; } }
   Layout.apply();
@@ -3373,7 +3751,7 @@ const demoRush = async t => { if (!LOCAL_PAGE || busy) return; t = Math.max(1, M
 // local pages only: play a made-up round (no server, no money), so a board such as a near trigger can be shown on demand
 const demoRound = async round => { if (!LOCAL_PAGE || busy) return; busy = true; UI.setBusy(true);
   try { await runRound(round); } finally { Sfx.stopBeds(); busy = false; Time.slam = false; UI.setBusy(false); say(''); setStage(0); } };
-window.__fries = { demoRush, demoRound, demoStampede: t => LOCAL_PAGE && Stampede.run(t, () => setStage(t)).then(() => setStage(0)), demoWins, demoStop: () => { if (LOCAL_PAGE) Board.resetFx(); }, showReceipt,   /* for tests/receipt-count.js */ trace: TRACE, get balance() { return UI.balance; }, get busy() { return busy; }, get stills() { return STILLS; }, get packed() { return PACKED; }, get sprites() { return SPRITES; }, get hankPaints() { return Hank.paints || 0; }, get hankResting() { return Hank.resting; }, get spriteMB() { return Math.round(Sprites.bytes / 1048576); }, get hankLive() { return Hank.live; }, get sid() { return Server.sid; }, get armed() { return UI.armed; }, get hank() { return Hank.name; }, get _hank() { return LOCAL_PAGE ? Hank : null; }, get _time() { return LOCAL_PAGE ? Time : null; }, get motes() { return { cost: Motes.cost, count: Motes.count }; }, get baskets() { return Array.from(Board.baskets.values()).map(b => ({ r: b.r, h: b.h, tier: b.tier, value: b.value })); } };
+window.__fries = { demoRush, demoRound, demoStampede: t => LOCAL_PAGE && Stampede.run(t, () => setStage(t)).then(() => setStage(0)), demoWins, demoStop: () => { if (LOCAL_PAGE) Board.resetFx(); }, showReceipt,   /* for tests/receipt-count.js */ trace: TRACE, get balance() { return UI.balance; }, get busy() { return busy; }, get stills() { return STILLS; }, get packed() { return PACKED; }, get sprites() { return SPRITES; }, get hankPaints() { return Hank.paints || 0; }, get hankResting() { return Hank.resting; }, get spriteMB() { return Math.round(Sprites.bytes / 1048576); }, get hankLive() { return Hank.live; }, get sid() { return Server.sid; }, get armed() { return UI.armed; }, get hank() { return Hank.name; }, get _hank() { return LOCAL_PAGE ? Hank : null; }, get _time() { return LOCAL_PAGE ? Time : null; }, get _t() { return LOCAL_PAGE ? { Board, Clips, SYM, SymIdle, IDLE_ART } : null; }, get motes() { return { cost: Motes.cost, count: Motes.count }; }, get baskets() { return Array.from(Board.baskets.values()).map(b => ({ r: b.r, h: b.h, tier: b.tier, value: b.value })); } };
 boot();
 
 if (LOCAL_PAGE || Q.has('admin')) $('btnBackend').hidden = false;   // the casino admin link is for Oz only: ?admin=1

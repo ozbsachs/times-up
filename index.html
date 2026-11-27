@@ -145,7 +145,7 @@
 /* the ident plays the same on every device: it no longer follows the Reduce Motion setting (see 00-config.js) */
 @keyframes hldFade{from{opacity:0}to{opacity:1}}
 
-/* the #loaderFun line (the Stake build drops it), and the slot Click Any Button To Continue (or Try Again) waits in when the splash is turned off or the loading failed */
+/* the #loaderFun line (the Stake build drops it), and the slot Click To Play (or Try Again) waits in when the splash is turned off or the loading failed */
 /* hung under the column, so the logo, sign and bar sit exactly where they do in the studio's other games */
 #hld .hld-in{position:relative}
 #hld .hld-more{position:absolute;left:50%;top:100%;width:max-content;max-width:100vw;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
@@ -327,7 +327,7 @@
 })();
 </script>
 <!-- game.css comes after the loading screen, so it does not hold up the screen's first paint (an in-body stylesheet only holds what follows it) -->
-<link rel="stylesheet" href="game.css?v=3c9d461a">
+<link rel="stylesheet" href="game.css?v=d031fd87">
 <div id="bgs" aria-hidden="true"><div class="bg on" data-bg="base"></div><div class="bg" data-bg="hole"></div><div class="bg" data-bg="tea"></div><div class="bg" data-bg="heads"></div><img id="sideLogo" alt="" hidden><div id="bgfx"><i class="fx-fog fx-fog1"></i><i class="fx-fog fx-fog2"></i><i class="fx-moon"></i><b class="fx-motes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></b></div><div id="heat"></div></div>
 
 <div id="app">
@@ -345,7 +345,6 @@
             <div id="reels"></div>
             <div id="cells"></div>
             <div id="baskets"></div>
-            <svg id="lines" viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div id="boardOverlay" aria-live="polite"></div>
           </div>
           <img id="frameImg" alt="" draggable="false">
@@ -361,22 +360,20 @@
     </section>
 
     <aside id="side">
-      <button id="btnBuy" class="buysign"><img id="buyArt" alt=""><span>Bonus Buy</span></button>
+      <button id="btnBuy" class="buysign" aria-label="Bonus Buy"><img id="buyArt" alt=""><span></span></button>
     </aside>
   </div></div>
 
   <footer id="hud" aria-label="Game controls">
-    <button id="btnMenu" class="hb stone" aria-label="Menu"></button>
+    <button id="btnRules" class="hb stone" aria-label="Info: rules, settings and menu"></button>
     <button id="btnSound" class="hb stone" aria-label="Sound" aria-pressed="false"></button>
-    <button id="btnRules" class="hb stone" aria-label="Rules and paytable"><svg viewBox="-60 -40 120 80" aria-hidden="true"><path d="M-6 -22Q-28 -32 -50 -24L-50 26Q-28 18 -6 28Z M6 -22Q28 -32 50 -24L50 26Q28 18 6 28Z" fill="#F0B429" stroke="#0D1218" stroke-width="7" stroke-linejoin="round"/><path d="M-6 28Q0 33 6 28" fill="none" stroke="#0D1218" stroke-width="7"/><path d="M-40 -14Q-26 -19 -14 -14M14 -14Q26 -19 40 -14M-40 -4Q-26 -9 -14 -4M14 -4Q26 -9 40 -4M-40 6Q-26 1 -14 6M14 6Q26 1 40 6" fill="none" stroke="#B8841A" stroke-width="4" stroke-linecap="round"/><path d="M-44 -16L-44 14" stroke="#FFE6A0" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <button id="btnSettings" class="hb stone" aria-label="Settings"></button>
     <div id="balTicket">
       <div class="lbl">BALANCE</div><div class="val" id="balance" data-amount="0">...</div>
       <button id="btnAdd" class="addbtn" aria-label="Add play money">+</button>
     </div>
     <div id="betTicket">
       <div class="betbox"><div class="lbl">BET</div><div class="val" id="bet">...</div></div>
-      <div class="betstack"><button id="betUp" aria-label="Raise bet"></button><button id="betDown" aria-label="Lower bet"></button></div>
+      <div class="betstack"><button id="betDown" aria-label="Lower bet"></button><button id="betUp" aria-label="Raise bet"></button></div>
     </div>
     <div id="spinWrap"><button id="spin" aria-label="Spin"><span id="spinT">Spin</span><small id="spinS"></small></button></div>
     <button id="btnAuto" class="hb ic-auto" aria-label="Autoplay" aria-pressed="false"><span id="autoN"></span></button>
@@ -404,11 +401,13 @@
 
 <div id="modalRules" class="modal" role="dialog" aria-modal="true" aria-label="Rules"><div class="sheet wide">
   <div class="sheethd"><h2>How It Works</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules" class="on" aria-current="page">Rules</button><button id="btnSettings" data-go="modalSet">Settings</button><button id="btnMenu" data-go="modalMenu">Menu</button></nav>
   <div id="rules"></div>
 </div></div>
 
-<div id="modalMenu" class="modal left" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet drawer">
+<div id="modalMenu" class="modal" role="dialog" aria-modal="true" aria-label="Menu"><div class="sheet">
   <div class="sheethd"><h2>Menu</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules">Rules</button><button data-go="modalSet">Settings</button><button data-go="modalMenu" class="on" aria-current="page">Menu</button></nav>
   <button id="btnHistory" class="mrow"><span>My History</span><i aria-hidden="true"></i></button>
   <section class="mcard"><h3>Wallet</h3><p class="mnote">Play money only.</p><div id="menuDeps"></div><p class="mnote" id="menuSid"></p></section>
   <section class="mcard"><h3>This Spin</h3><p id="menuLast">Pick a bet and spin.</p></section>
@@ -422,6 +421,7 @@
 
 <div id="modalSet" class="modal" role="dialog" aria-modal="true" aria-label="Settings"><div class="sheet">
   <div class="sheethd"><h2>Settings</h2><button class="close" data-close>Close</button></div>
+  <nav class="itabs" aria-label="Info"><button data-go="modalRules">Rules</button><button data-go="modalSet" class="on" aria-current="page">Settings</button><button data-go="modalMenu">Menu</button></nav>
   <div class="st-row"><span class="st-l ic-sfx">Sound effects</span><button id="setSfx" class="st-tog" aria-label="Sound effects" aria-pressed="false"><span id="setSfxW">OFF</span></button>
     <input id="setVol" class="st-vol" type="range" min="0" max="100" aria-label="Sound effects volume"></div>
   <div class="st-row st-auto"><span class="st-l ic-auto"><span>Autoplay<small>10, 25, 50 or 100 spins</small></span></span><button id="btnAutoSet" class="autostone" aria-label="Start autoplay"><i aria-hidden="true"></i><span>Start</span></button></div>
@@ -448,12 +448,12 @@
       <div id="introRules"></div>
       <div id="introWin"><span>Win up to</span> <b id="introMax">33,333x</b></div>
       <div id="introFoot">
-        <div id="introGoSlot"><button id="loaderGo" class="chunk go" hidden>Click Any Button To Continue</button></div>
+        <div id="introGoSlot"><button id="loaderGo" class="chunk go" hidden>Click To Play</button></div>
         <label id="introSkip"><input type="checkbox" id="introSkipBox"><span>Don't show again</span></label>
       </div>
     </div>
   </div>
 </div>
-<script src="game.js?v=ec08f5a3"></script>
+<script src="game.js?v=dc86e756"></script>
 </body>
 </html>
