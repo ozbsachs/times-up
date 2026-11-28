@@ -2330,3 +2330,123 @@ html body #modalRules .rs-count{font:400 clamp(11px,1.5vmin,14px)/1 TUD,sans-ser
 @media (max-height:300px){.sndpop{gap:5px;width:min(270px,calc(100vw - 16px))}.sndpop .sp-row{padding:.25em .4em;gap:7px}.sndpop .sp-ic{width:30px;height:30px}.sndpop .sp-t{font-size:16px}.sndpop .sp-tog{height:26px;width:60px}.sndpop .sp-tog::after{width:18px;height:18px}.sndpop .sp-tog.on::after{transform:translateX(32px)}}
 html body #hud #btnSound.open{filter:drop-shadow(0 0 6px #F0B429cc) brightness(1.1)}
 /* ==== end A5-INFO ==== */
+
+/* ==== A6-IVORY (Oz 2026-11-27: "the disgusting yellow font"). Every word and number that was still mustard or pale gold is ivory
+   with the ink edge, like the HUD (A5-UI). The drawn numeral sprites keep their hand-drawn shape and outline but lose the yellow
+   (greyscaled and lifted to ivory). Gold stays only on art: watches, frames, icons, the logo and the painted lettering. ==== */
+html body #moment .ec-stats b,html body #moment .ec-num,html body #moment .ec-max,html body #moment .ec-head,
+html body .ov-num,html body #tierNum,html body .ov-big,html body .ov-kick,html body #moment .mo-head,html body #moment .ov-plate-name,
+html body #moment .tk-t span:last-child,html body #moment #rcpWin,html body .peak .pk-num,html body .peak .pk-word,
+html body #rushbar b,html body #rushbar .rn,html body #rushbar .wc em,html body .lpay,html body #lineLabel em,html body .combo b,html body .combo-chip,
+html body #introWin b,html body #intro .ia-pk .iw b,html body .ia .ib i,html body #loaderPlate:not(.plated) #loaderTitle,
+html body .sheet h3,html body #rules h3,html body #modalRules #rules h3,html body #modalRules #rules .rs-kick,html body #modalRules .rs-stats .st b,
+html body #modalRules .rs-bt .pr,html body #modalRules .rs-bt em,html body #modalRules #rules .rs-modes th,html body #modalRules #rules .rs-wn td,
+html body #modalBuy #cards .cf,html body .sndpop .sp-t,html body .sndpop output,html body .itabs button.on,html body #app #winTicket .val,html body #winTicket .lbl,
+html body :is(#boardOverlay,#moment).tierwin .ov-sub,html body .cfwin .cfp{color:var(--ivory)!important}
+html body #moment .ov-tap,html body .ov-tap{color:var(--ivory2)!important;-webkit-text-stroke:0!important;text-shadow:0 .08em 0 var(--ink),0 0 .6em #0D1218!important}
+html body #moment .ec-stats b,html body .ov-num,html body #tierNum,html body #moment .ec-num,html body .peak .pk-num{-webkit-text-stroke:.07em var(--ink)!important;text-shadow:0 .06em 0 var(--ink),0 0 .5em #0D121899!important}
+html body .nums>i{filter:grayscale(1) brightness(1.55) sepia(.12)}
+/* ==== end A6-IVORY ==== */
+
+/* ==== A6-HOVER (Oz 2026-11-27: "the three squares aren't interactive, they need to pop up a little when I hover or do something
+   cool"). The splash panels and the end card's three stat stones: under the mouse they jump up, grow, tilt a touch and light a gold
+   rim, and what is inside them acts (hats hop one after another, Petrik bounces and his watches spin, the holes pulse). Touch screens
+   and Reduce Motion keep the plain look. ==== */
+@media (hover:hover){
+  html body #intro .ir:hover{scale:1.1!important;z-index:3;filter:drop-shadow(0 2.4vmin 2.2vmin #0D1218f0) drop-shadow(0 0 1.4vmin #F0B42966) brightness(1.1)!important;
+    animation:spPanel .5s calc(.16s + var(--i) * .11s) cubic-bezier(.25,1.3,.4,1) both,a6Pop .55s cubic-bezier(.3,1.6,.5,1) both!important}
+  html body #intro .ir:nth-child(1):hover{rotate:-1.5deg}html body #intro .ir:nth-child(3):hover{rotate:1.5deg}
+  html body #intro .ir:hover .ia .ip{animation:a6Hop .5s cubic-bezier(.3,1.6,.5,1) both}
+  html body #intro .ir:hover .ia .ip:nth-child(2){animation-delay:.08s}html body #intro .ir:hover .ia .ip:nth-child(3){animation-delay:.16s}
+  html body #intro .ir:hover .ia-pk .pk{animation:a6Hop .5s cubic-bezier(.3,1.6,.5,1) both}
+  html body #intro .ir:hover .ia-pk .iw img{animation:a6Spin .7s cubic-bezier(.3,1.3,.5,1) both}
+  html body #intro .ir:hover .ia-pk .iw2 img{animation-delay:.1s}
+  html body #intro .ir:hover .ia .ip img{filter:brightness(1.2) drop-shadow(0 0 .8vmin #F0B42999)}
+  html body #moment .ec-stats>div{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .2s,filter .2s;cursor:default}
+  html body #moment .ec-stats>div:hover{transform:translateY(-10px) scale(1.1) rotate(-1.5deg);filter:brightness(1.12);box-shadow:0 0 0 2px #F0B429,0 0 18px #F0B42988,0 12px 0 #0D1218!important}
+  html body #moment .ec-stats>div:nth-child(2):hover{transform:translateY(-10px) scale(1.1) rotate(1.5deg)}
+  html body #moment .ec-stats>div:hover b{animation:a6Hop .45s cubic-bezier(.3,1.6,.5,1) both}
+}
+@keyframes a6Pop{0%{translate:0 0}45%{translate:0 -26px}70%{translate:0 -12px}100%{translate:0 -16px}}
+@keyframes a6Hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-14%) scale(1.06)}70%{transform:translateY(3%)}}
+@keyframes a6Spin{0%{transform:rotate(0) scale(1)}60%{transform:rotate(380deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+.rm #intro .ir:hover,.rm #intro .ir:hover *,.rm #moment .ec-stats>div:hover,.rm #moment .ec-stats>div:hover b{animation:none!important;transform:none!important;scale:none!important;translate:none!important;rotate:none!important}
+@media (prefers-reduced-motion:reduce){html body #intro .ir:hover,html body #intro .ir:hover *,html body #moment .ec-stats>div:hover,html body #moment .ec-stats>div:hover b{animation:none!important;transform:none!important;scale:none!important;translate:none!important;rotate:none!important}}
+/* ==== end A6-HOVER ==== */
+
+/* ==== A6-BUYSPLIT (Oz 2026-11-27: "make the bonus buy screen a little bigger, split it into spins and buys"). #cards holds two
+   groups: Spins (the stay-on modes, priced each spin) and Buys (one bonus, straight in), each with its own heading and row of
+   cards. Desktop: side by side, the panel up to 1320 px wide; phone portrait: stacked. ==== */
+html body #modalBuy .sheet.dtboard{max-width:min(98vw,1320px)!important;width:min(98vw,1320px)}
+html body #modalBuy #cards{display:flex!important;flex-direction:row;gap:clamp(10px,2vmin,22px)!important;align-items:stretch!important}
+html body #modalBuy #cards .cgrp{display:flex;flex-direction:column;gap:clamp(5px,.9vmin,9px);min-width:0;padding:clamp(6px,1vmin,10px);border-radius:14px;
+  background:#0D121866;box-shadow:inset 0 0 0 1.5px #3D556099}
+html body #modalBuy #cards .cg-spins{flex:3 1 0}
+html body #modalBuy #cards .cg-buys{flex:2 1 0}
+html body #modalBuy #cards .cg-h{display:flex;align-items:baseline;gap:.6em;margin:0 .2em;font-weight:400}
+html body #modalBuy #cards .cg-h b{font:400 clamp(17px,2.6vmin,26px)/1 TUD,sans-serif;color:var(--ivory);text-shadow:0 .07em 0 var(--ink);letter-spacing:.03em}
+html body #modalBuy #cards .cg-h span{font:700 clamp(9.5px,1.2vmin,12px)/1 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--ivory2)}
+html body #modalBuy #cards .crow{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(6px,1.2vmin,14px);align-items:stretch;flex:1}
+@media (max-width:899px) and (orientation:portrait){
+  html body #modalBuy #cards{flex-direction:column}
+  html body #modalBuy #cards .crow{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body #modalBuy #cards .cg-spins .crow{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:899px) and (orientation:portrait) and (max-width:480px){html body #modalBuy #cards .cg-spins .crow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-height:300px){html body #modalBuy #cards .cg-h{display:none}html body #modalBuy #cards .cgrp{padding:3px}}
+/* ==== end A6-BUYSPLIT ==== */
+/* A6-IVORY fix: the drawn numeral sprites must not inherit the ivory text stroke or shadow (they painted a dark outline over the
+   sprites on the tier and end cards). Sprites keep only their own drop shadow. */
+html body .nums.nums,html body #moment .nums.nums,html body #tierNum.nums,html body #moment #tierNum.nums{-webkit-text-stroke:0!important;text-shadow:none!important;color:transparent!important}
+html body .nums.nums>i,html body #moment .nums.nums>i,html body #tierNum.nums>i{-webkit-text-stroke:0!important;text-shadow:none!important;color:transparent!important}
+/* ==== A6-WIN (Oz 2026-11-27: the win ring "looks too ai gen'd, make it better and match the art style"; "the symbols go dark when
+   they land they dont look good") ====
+   1. The soft blurred, endlessly pulsing gold ring and the gold glow halos on winners are gone. A winning tile gets a drawn frame
+      instead (70-director.js WinFrames, art from tools/win-frame-svg.js): a gold band in thick ink with corner scrolls, a Breguet
+      clock medallion on each corner and hour marks at 12, 3 and 9 (a watch gets the corners only, so its dial and plate stay clear). It stamps on once (overshoot
+      and settle, staggered left to right), two ink-outlined twinkles and a puff of ink dust come off its corners, one moonlight
+      glint crosses the tile (clipped to it), then everything holds still. Only the overlay scales; the tile never moves.
+      Transform and opacity only, pre-drawn WebP art (the SVG sources are rasterised once, a scaling SVG re-rasterises every frame), one layer for the whole board, no filters, no :has(), no per-frame JS.
+   2. Symbols keep their colour when they land: the rest vignette over each reel is only a faint edge now, the losers of a win dim
+      only a little and keep their colour, and the near-trigger tease dims the landed reels much less. */
+html body .cell.hit::after{content:none;animation:none}
+html body .bk.winning>img,html body .bk.wiggle>img{filter:none}
+html body .sym.s-wig,html body .stills .sym.s-hit{filter:none!important}
+#hitFrames{position:absolute;left:7.753%;top:8.125%;width:85.284%;height:85.625%;z-index:4;pointer-events:none}
+html.moment #hitFrames{opacity:.2}
+.hf{position:absolute;width:20%;height:25%;--fi:2%;--gi:4%;--hd:0ms}
+.hf.t-low{--fi:9.5%;--gi:12.5%}
+.hf.t-w{--fi:1%;--gi:3%}
+.hf.t-w .hf-f{background-image:url(assets/ui/win-frame-corners.webp)}   /* a watch keeps its own rim, dial and plate clear: corner work only */
+.hf>i,.hf-g{position:absolute;display:block;pointer-events:none}
+/* the band's square is 200 of the art's 232: the art hangs 6% of the band's size past it on each side for the corner work */
+.hf-f{inset:calc(var(--fi) - (100% - 2 * var(--fi)) * .06);background:url(assets/ui/win-frame.webp) center/100% 100% no-repeat;
+  animation:hfStamp .4s cubic-bezier(.2,.9,.3,1) var(--hd) backwards}
+@keyframes hfStamp{0%{transform:scale(1.3);opacity:0}38%{transform:scale(.93);opacity:1}62%{transform:scale(1.035)}84%{transform:scale(.995)}100%{transform:none;opacity:1}}
+.hf-g{inset:var(--gi);overflow:hidden}   /* a square clip: a rounded one costs a mask layer per tile */
+.hf-g>i{position:absolute;top:-25%;bottom:-25%;left:0;width:46%;transform:translateX(-170%) skewX(-20deg);
+  background:linear-gradient(90deg,#EAF4F800 0 14%,#EAF4F84d 14% 56%,#EAF4F800 56% 68%,#F4FAFC80 68% 80%,#EAF4F800 80%);
+  animation:hfGlint .62s cubic-bezier(.45,0,.35,1) calc(var(--hd) + .34s) backwards}
+@keyframes hfGlint{0%{transform:translateX(-170%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}
+.hf-k{width:23%;aspect-ratio:1;background:url(assets/ui/win-twinkle.webp) center/contain no-repeat;transform:scale(0);
+  animation:hfTwink .66s cubic-bezier(.3,1.4,.5,1) calc(var(--hd) + .12s) backwards}
+.hf-k.k1{left:-6%;top:-6%}
+.hf-k.k2{right:-6%;bottom:-6%;width:17%;animation-delay:calc(var(--hd) + .2s)}
+.hf.p1 .hf-k.k1{left:auto;right:-6%}
+.hf.p1 .hf-k.k2{right:auto;left:-6%}
+@keyframes hfTwink{0%{transform:scale(0) rotate(-40deg)}34%{transform:scale(1.15) rotate(0)}58%{transform:scale(.92) rotate(8deg)}100%{transform:scale(0) rotate(30deg)}}
+.hf-d{width:26%;aspect-ratio:1;left:-9%;bottom:-9%;background:url(assets/ui/win-dust.webp) center/contain no-repeat;opacity:0;transform:rotate(-90deg);
+  animation:hfDust .5s ease-out calc(var(--hd) + .1s) backwards}
+.hf.p1 .hf-d{left:auto;top:-9%;bottom:auto;right:-9%;--dr:90deg;transform:rotate(90deg)}
+@keyframes hfDust{0%{opacity:1;transform:rotate(var(--dr,-90deg)) translate(14%,14%) scale(.5)}60%{opacity:1}100%{opacity:0;transform:rotate(var(--dr,-90deg)) translate(-10%,-10%) scale(1.15)}}
+/* a big board (more than 10 winning tiles) only stamps its frames: no glint, twinkles or dust, so the max win keeps its frame rate
+   at CPU 4x (tu-wins); the tier card follows straight away there anyway */
+#hitFrames.many .hf-g,#hitFrames.many .hf-k,#hitFrames.many .hf-d{display:none}
+.rm .hf *,.rm .hf-g>i{animation:none!important}
+@media (prefers-reduced-motion:reduce){.hf *,.hf-g>i{animation:none!important}}
+/* 2. landing and resting colour */
+html body .reel::before,html body .sia::after{background-image:radial-gradient(ellipse farthest-corner,#0D121800 74%,#0D121824 90%,#0D121852 100%)}
+html body .sym.s-shade{filter:brightness(.86)}
+html body .bk.dimmed>img{filter:brightness(.86)}
+html body #boardFrame.antic .reel.rest .sym:not(.s-bag){filter:brightness(.8)}
+/* ==== end A6-WIN ==== */
