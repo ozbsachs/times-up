@@ -2235,6 +2235,16 @@ const Layout = (() => {
         const Lc = cluster(fx, bottom - ph - g - fw, fw, s, g, 1, null, balW0);
         if (buy) sq('btnBuy', Lc.cx, Lc.cy, F);
         sq('btnRules', Lc.s1[0], Lc.s1[1], s); sq('btnSound', Lc.s2[0], Lc.s2[1], s);
+        // Oz 2026-11-29: "move petrik over a little bit so he stands over the bonus buy symbol": his feet's middle (from his
+        // drawn rows just above the sole) slides onto the Features stone's centre, as far as the board leaves him room
+        { const r0 = B.Rb, i1 = Math.min(99, Math.floor(SOLE * 100)), rows = [];
+          for (let i = Math.max(0, i1 - 6); i <= i1; i++) if (RP.right[i] > RP.left[i]) rows.push((RP.left[i] + RP.right[i]) / 2);
+          const fc = rows.length ? rows.reduce((p, v) => p + v, 0) / rows.length : 0.42;
+          const sh = d => ({ ...r0, tx: r0.tx + d });
+          let dx = Lc.cx - (r0.tx + fc * r0.tw);
+          dx = Math.max(dx, Math.round(m * 0.3) - (r0.tx + leftMost * r0.tw));
+          while (dx > 0 && minFrameX(sh(dx), B.Fy, B.Fw, B.Fh) > B.Fx + 0.5) dx -= 1;
+          B.Rb = sh(dx); }
         const win = [B.Fx + B.Fw / 2 - winW / 2, winTop, winW, ph];
         plates(L, N, Lc.plate, win, R.plate, bin);
         const bet = R.plate; sq('betDown', bet[0] + bin / 2 + 1, bet[1] + bet[3] / 2, a); sq('betUp', bet[0] + bet[2] - bin / 2 - 1, bet[1] + bet[3] / 2, a);
@@ -2703,8 +2713,20 @@ function overlay(cls, html) {
     const fb = Assets.bg(t ? BG_OF_TIER[+t[1]] : on && on.dataset.bg || 'base') || onUrl || Assets.bg('base');   // the scene's stand-in until it lands: this card's own backdrop (or whatever forest is up), darkened
     // Oz 2026-11-29: "make the win screen pop up transparent": a big-win card gets no scene, the board stays in view under it
     if (!/\btierwin\b/.test(cls)) Scenes.mount(o, m ? SCENE_LV[+m[1]] : /^intro/.test(cls) ? 'intro-' + (t ? t[1] : 1) : /^endcard/.test(cls) ? 'end' : null, fb); CardRabbit.mount(o); Clips.hush(true); }
+  fitTierCard(o);
   return o;
 }
+// Oz 2026-11-29: "never made win count ups background transparent they just cover the slot board, they need to be centered onto whatever
+// screen they are playing": the big-win card (frame art, count, sub line) is sized to sit inside the board and centred on the board on
+// every window size; nothing dims or covers the rest of the game
+function fitTierCard(o) {
+  const c = o && o.querySelector('.mo-card'), f = $('boardFrame'); if (!c) return;
+  if (!f || !/\btierwin\b/.test(o.className)) { c.style.cssText = ''; return; }
+  const r = f.getBoundingClientRect(), w = Math.min(r.width * 0.86, r.height * 1.45);
+  c.style.cssText = `position:absolute;left:${(r.left + r.width / 2).toFixed(1)}px;top:${(r.top + r.height / 2).toFixed(1)}px;width:${w.toFixed(1)}px;transform:translate(-50%,-50%);margin:0;padding:0`;
+  o.style.setProperty('--tcw', w.toFixed(1) + 'px');
+}
+addEventListener('resize', () => { const o = $('moment'); if (o && /\btierwin\b/.test(o.className)) requestAnimationFrame(() => fitTierCard(o)); });
 function overlayOff() { CardRabbit.stop(); Scenes.off(); Clips.hush(false); for (const o of [$('boardOverlay'), $('moment')]) if (o) { o.className = ''; o.innerHTML = ''; } document.documentElement.classList.remove('moment'); }
 // a held moment the player can tap through
 const BAG_WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five'];

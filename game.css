@@ -2647,3 +2647,13 @@ html body #btnTurbo.on.sup,html body #btnTurbo.sup{background-image:var(--btn-tu
 /* ==== A10-WINCARD (Oz 2026-11-29: "make the win screen pop up transparent"): the big-win card floats over the board, a light dim only ==== */
 html body #moment.tierwin.on{background:radial-gradient(circle at 50% 50%,#0D121826,#0D121866 80%)!important}
 html body #moment.tierwin .mo-scene{display:none!important}
+
+/* A11-WINCARD (Oz 2026-11-29: "never made win count ups background transparent ... centered onto whatever screen they are playing"):
+   no dim and no rays behind the big-win card; the card sits inside the board, centred on it (placed by fitTierCard) */
+html body #moment.tierwin.on,html body #moment.tierwin{background:none!important}
+html body #moment.tierwin::before,html body #moment.tierwin .mo-rays{display:none!important}
+html body #moment.tierwin .mo-card{animation:none}
+html body #moment.tierwin .ov-tierart{width:100%!important;max-width:none!important}
+html body #moment.tierwin .ov-tierart img{width:100%!important;max-height:none!important}
+html body #moment.tierwin .ov-num{font-size:min(9vmin,calc(var(--tcw,600px) * .11))!important;margin:.1em 0 .15em}
+html body #moment.tierwin .ov-sub{font-size:min(2.6vmin,calc(var(--tcw,600px) * .032))!important}
