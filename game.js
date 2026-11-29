@@ -2071,6 +2071,10 @@ const FrameChecks = { draw() {} };
 // [left, right] it reaches, in hundredths of the canvas width. The logo is kept out of it (round 4: the jump's ears covered the logo).
 const RABBIT_REACH = [[0,0],[30,34],[29,35],[29,40],[29,50],[29,50],[30,53],[18,54],[17,54],[17,54],[17,53],[17,56],[18,56],[18,57],[19,57],[19,57],[20,56],[20,56],[19,55],[19,55],[19,57],[19,57],[19,57],[13,64],[12,65],[12,66],[12,66],[12,66],[12,67],[12,67],[12,67],[11,72],[11,73],[11,74],[11,75],[11,96],[11,98],[11,99],[11,99],[12,100],[12,100],[12,100],[13,100],[13,100],[14,99],[15,99],[6,98],[6,96],[6,88],[6,88],[6,89],[7,89],[7,89],[8,89],[8,88],[8,88],[8,87],[10,86],[4,83],[4,83],[5,82],[5,82],[6,81],[6,81],[3,80],[3,82],[3,83],[3,83],[3,84],[2,84],[0,84],[0,85],[1,85],[1,85],[3,85],[2,85],[0,84],[0,83],[0,83],[1,83],[0,84],[0,84],[1,85],[1,85],[2,85],[28,84],[28,84],[27,83],[27,82],[27,77],[27,52],[27,54],[32,54],[33,54],[35,54],[35,54],[40,53],[42,52],[44,51],[0,0]];
 const REACH_TOP = RABBIT_REACH.findIndex(([a, b]) => b > a) / 100;   // the highest row any clip draws in, share of the canvas
+// A9-HUD (2026-11-28): the HUD is the two-cluster layout (hudVariant 'f', Oz's pick of direction: The Foundry as the reference);
+// ?hud=a|b|c shows the three earlier options, ?hud=void the Void-style HUD of round 4 (the code below that hudVariant replaces)
+const HV = (() => { const v = String((typeof Q !== 'undefined' && Q.get('hud')) || '').toLowerCase(); return v === 'void' ? '' : /^[abcf]$/.test(v) ? v : 'f'; })();
+if (HV) document.documentElement.dataset.hud = HV;
 const Layout = (() => {
   const D = LAYOUT_DATA, IM = D.images, RP = D.rabbitProfile, OPEN = D.frameOpening;
   const FRW = IM.frame[0], FRH = IM.frame[1], FR = FRW / FRH, SIDE = OPEN[0] / FRW, TOPB = OPEN[1] / FRH;
@@ -2112,6 +2116,288 @@ const Layout = (() => {
     const rs = document.documentElement.style; rs.setProperty('--hl', px(L)); rs.setProperty('--hn', px(N));
   }
   const textH = (L, N) => Math.ceil(L * 1.2 + N * 1.15);
+  // ==== A9-HUD (2026-11-28, player feedback via Oz: "UI is ugly", "stuff just doesn't seem placed right", the HUD and buttons) ====
+  // Three HUD options behind ?hud=a|b|c; no param keeps the Void-style HUD above. The Features menu itself is unchanged.
+  //   a  carved HUD bar: one Carved Slab bar along the bottom, the numbers in inset wells, the buttons seated in it, Spin raised on
+  //      a stone crown at its right end
+  //   b  controls by the board: Spin on the board's right side with turbo/autoplay over it and the bet arrows under it, the Features
+  //      stone with info/sound under Petrik's feet, a row of small plates under the board (balance, WIN centred, bet)
+  //   c  refined minimal: no bar; one row under the board on one centre line, its ends on the board's edges, two button sizes,
+  //      dark glass plates behind the numbers
+  // Every rect is in stage pixels (box() adds the stage offset). Decorations (the bar, wells, crown) are divs in #a9hud, under the HUD.
+  const decoUsed = new Set();
+  function deco(name, x, y, w, h) {
+    let host = $('a9hud');
+    if (!host) { host = document.createElement('div'); host.id = 'a9hud'; host.setAttribute('aria-hidden', 'true'); const hud = $('hud'); (hud ? hud.parentNode : document.body).insertBefore(host, hud || null); }
+    let e = host.querySelector('.a9-' + name);
+    if (!e) { e = document.createElement('div'); e.className = 'a9d a9-' + name; host.appendChild(e); }
+    e.style.cssText = `left:${px(x + OX)};top:${px(y)};width:${px(w)};height:${px(h)}`; e.hidden = false; decoUsed.add(name);
+  }
+  function decoEnd() { const host = $('a9hud'); if (host) host.querySelectorAll('.a9d').forEach(e => { const n = e.className.split(' ')[1].slice(3); if (!decoUsed.has(n)) e.hidden = true; }); decoUsed.clear(); }
+  // the three numbers on plates: each ticket is its plate rect; bet: [x, y, w, h] plus the room kept for arrows inside it (bin px each side)
+  function plates(L, N, bal, win, bet, bin) {
+    box('balTicket', ...bal); box('winTicket', ...win); box('betTicket', ...bet);
+    const bb = document.querySelector('#betTicket .betbox'); if (bb) { bb.style.left = px(bin || 0); bb.style.right = px(bin || 0); }
+    const rs = document.documentElement.style; rs.setProperty('--hl', px(L)); rs.setProperty('--hn', px(N));
+  }
+  // the biggest centred board in one of the regions [bottom, xMin, xMax] (top m) leaving Petrik standing on line sy; the board sits
+  // down on its region's bottom (the HUD keeps one gap to it) as far as Petrik allows
+  function boardIn(Wd, Hd, m, sy, regions) {
+    const deskLogo = Wd >= 1100 && Hd >= 560 ? (() => { const w = Math.round(Math.min(Wd * 0.17, Hd * 0.29)); return [w, Math.round(w * 837 / 1024)]; })() : null;
+    const qMax = deskLogo ? 0.9 : 1.1, qMin = deskLogo ? 0.5 : 0.72, top = m;
+    const fit = ([bottom, xMin, xMax]) => {
+      if (deskLogo) xMin = Math.max(xMin, m + deskLogo[0] + m);
+      const fhMax = Math.min(bottom - top, (xMax - xMin) / FR);
+      for (let fh = Math.floor(fhMax); fh > 30; fh -= 1) {
+        const fw = fh * FR;
+        for (let q = qMax; q >= qMin - 1e-6; q -= 0.02) {
+          const r = rabbitBox(q * fh, sy, m); if (r.top < m * 0.5) continue;
+          if (deskLogo && r.top + REACH_TOP * r.rh < m + deskLogo[1] + m * 0.5) continue;
+          const fx = Math.max(minFrameX(r, top, fw, fh), xMin, (Wd - fw) / 2);
+          if (fx + fw <= xMax + 0.5) return { fx, fh, fw, r, bottom, xMin, xMax };
+        }
+      }
+      return null;
+    };
+    let best = null; for (const g of regions) { const f = fit(g); if (f && (!best || f.fh > best.fh)) best = f; }
+    if (!best) { const g = regions[0], fh = Math.max(40, (g[0] - top) * 0.6); best = { fh, fw: fh * FR, fx: (Wd - fh * FR) / 2, r: rabbitBox(fh * 0.6, sy, m), bottom: g[0], xMin: g[1], xMax: g[2] }; }
+    let Fx = best.fx, Fw = best.fw, Fh = best.fh, Fy = top, centred = false;
+    for (let k = 1; k >= 0.88 - 1e-6; k -= 0.004) {
+      const fw = best.fw * k, fh = best.fh * k, fx = (Wd - fw) / 2;
+      if (fx >= best.xMin - 0.5 && fx + fw <= best.xMax + 0.5 && fx >= minFrameX(best.r, Fy, fw, fh) - 0.5) { Fx = fx; Fw = fw; Fh = fh; centred = true; break; }
+    }
+    if (!centred) Fx += Math.max(0, Math.min((Wd - Fw) / 2 - Fx, best.xMax - (Fx + Fw)));
+    for (let d = Math.floor(best.bottom - (Fy + Fh)); d > 0; d -= 1) if (minFrameX(best.r, Fy + d, Fw, Fh) <= Fx) { Fy += d; break; }
+    return { Fx, Fy, Fw, Fh, Rb: best.r };
+  }
+  // portrait: the board full width, Petrik perched on its top-left corner, the HUD (hudH tall) under it; returns the board and Petrik
+  function boardPortrait(Wd, Hd, m, hudH, gap) {
+    let fw = Wd - 2 * Math.max(2, m * 0.25), rh, sink, fh;
+    for (;;) { fh = fw / FR * PH_TALL; sink = TOPB * fh * 0.45;
+      const above = Hd - 2 * m - fh - gap - hudH; rh = Math.min(PH_RABBIT * fh, (above + sink) / SOLE);
+      if (rh >= PH_RABBIT * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
+    const total = rh * SOLE - sink + fh + gap + hudH, y0 = m + Math.max(0, (Hd - 2 * m - total) / 2);
+    const Fx = (Wd - fw) / 2, Fy = y0 + rh * SOLE - sink;
+    return { Fx, Fy, Fw: fw, Fh: fh, Rb: rabbitBox(rh, Fy + sink, Math.max(m, Fx + SIDE * fw * 0.15)) };
+  }
+  // label and number sizes that fit a plate of inner height ih
+  const fitLN = (L, N, ih) => [L, Math.max(13, Math.min(N, Math.floor((ih - L * 1.2) / 1.12)))];
+  function hudVariant(mode, Wd, Hd, m) {
+    const port = mode === 'portrait', small = Hd <= 300;
+    const L0 = port ? Math.max(12, Math.round(Wd * 0.03)) : small ? 12 : Math.max(12, Math.round(Hd * 0.0135));
+    const N0 = port ? Math.max(18, Math.round(Wd * 0.056)) : small ? 17 : Math.max(20, Math.round(Hd * 0.03));
+    const buy = buyOn();
+    // ---------------- F: two clusters by the board (Oz 2026-11-28: "move the buttons closer so they are in the same vicinity",
+    // The Foundry as the reference). Left of the board, low: the Features stone with info and sound hugging its upper-right corner,
+    // BALANCE right under it; Petrik stands on that cluster. Right of the board, low: Spin with turbo and autoplay hugging its
+    // upper-left corner, BET right under it with the arrows either side of the value. WIN on a plate under the board's centre.
+    // Portrait: WIN under the board, then the two clusters side by side. Nothing floats alone, nothing lines the bottom edge. ----
+    if (HV === 'f') {
+      const [L, N] = port ? [L0, N0] : small ? [12, 16] : [L0, N0];
+      const ph = textH(L, N) + 2 * Math.max(4, Math.round(N * 0.3)), a = Math.round(ph * 0.5), bin = a + Math.max(4, Math.round(a * 0.35));
+      const balW0 = Math.round(N * 6.2), betW0 = Math.round(N * 4.6) + 2 * bin, winW = Math.round(N * 6.8);
+      // one cluster: a big stone (size B) with two small stones (s) tucked against its upper corner on the board side (side -1: they
+      // sit on its left, +1: on its right), touching its rim, and a plate (w x ph) centred under it
+      const cluster = (bx, top, Bs, s, g, side, plate, pw) => {
+        const cx = bx + Bs / 2, cy = top + Bs / 2, tuck = 0;   // touching, not overlapping: one clean tap target each (the art's soft edge reads as tucked)
+        const sx = side < 0 ? bx - s / 2 + tuck : bx + Bs + s / 2 - tuck, sy0 = top + s / 2 - Math.round(s * 0.12);
+        const py = top + Bs + g, px0 = cx - pw / 2;
+        return { cx, cy, s1: [sx, sy0], s2: [sx, sy0 + s + g * 0.6], plate: [px0, py, pw, ph] };
+      };
+      if (!port) {
+        const SP = small ? 54 : Math.round(Math.max(60, Math.min(Hd * 0.17, 190))), F = buy ? Math.round(SP * 0.9) : 0, s = Math.round(SP * 0.38);
+        const g = Math.max(4, Math.round(SP * 0.05)), G = Math.max(8, Math.round(SP * 0.14)), tuck = 0;
+        const RW = Math.max(SP + s - tuck, betW0), LW = Math.max(F + s - tuck, balW0);
+        const bottom = Hd - Math.max(3, Math.round(m * 0.6));          // the clusters' plates sit on this line
+        const lTop = bottom - ph - g - (F || s * 2);                    // the left cluster's top: Petrik stands on it
+        const winRowH = ph + g, sy = lTop - Math.round(s * 0.14) - Math.round(g * 0.5);
+        const B = boardIn(Wd, Hd, m, sy, [[bottom - winRowH, m + LW + G, Wd - m - RW - G]]);
+        const bR = B.Fx + B.Fw, bB = B.Fy + B.Fh;
+        // right: Spin hugging the board, its plate on the bottom line
+        const rTop = bottom - ph - g - SP, spinX = Math.min(bR + G + (s - tuck), Wd - m - SP - Math.max(0, (betW0 - SP) / 2));
+        const R = cluster(spinX, rTop, SP, s, g, -1, null, betW0);
+        sq('spin', R.cx, R.cy, SP); sq('btnTurbo', R.s1[0], R.s1[1], s); sq('btnAuto', R.s2[0], R.s2[1], s);
+        // left: the Features stone under Petrik's feet, as near the board as he allows
+        const feet = B.Rb.tx + 0.42 * B.Rb.tw, fw = F || s;
+        const fx = Math.max(m + Math.max(0, (balW0 - fw) / 2), Math.min(feet - fw / 2, B.Fx - G - (s - tuck) - fw));
+        const Lc = cluster(fx, bottom - ph - g - fw, fw, s, g, 1, null, balW0);
+        if (buy) sq('btnBuy', Lc.cx, Lc.cy, F);
+        sq('btnRules', Lc.s1[0], Lc.s1[1], s); sq('btnSound', Lc.s2[0], Lc.s2[1], s);
+        const win = [B.Fx + B.Fw / 2 - winW / 2, bB + g + Math.max(0, (bottom - bB - g - ph) / 2), winW, ph];
+        plates(L, N, Lc.plate, win, R.plate, bin);
+        const bet = R.plate; sq('betDown', bet[0] + bin / 2 + 1, bet[1] + bet[3] / 2, a); sq('betUp', bet[0] + bet[2] - bin / 2 - 1, bet[1] + bet[3] / 2, a);
+        box('replayInfo', win[0], win[1], win[2], ph);
+        const q = Math.round(SP * 0.24);
+        deco('poolR', R.s1[0] - s / 2 - q, rTop - q, SP + s + 2 * q, SP + g + ph + 2 * q);
+        deco('poolL', Lc.cx - fw / 2 - q, Lc.cy - fw / 2 - q, fw + s + 2 * q, fw + g + ph + 2 * q);
+        return { ...B, spinH: SP, alt: null };
+      }
+      // portrait: WIN under the board, then the two clusters side by side, each on its board edge
+      const g = Math.max(3, Math.round(Wd * 0.012)), SP = Math.round(Math.min(Wd * 0.29, Hd * 0.14)), F = buy ? Math.round(SP * 0.86) : 0, s = Math.round(SP * 0.38);
+      const tuck = 0, hudH = ph + g * 2 + Math.max(SP, F) + g + ph;
+      const B = boardPortrait(Wd, Hd, m, hudH, Math.max(g, Math.round(m * 0.8)));
+      const wy = B.Fy + B.Fh + Math.max(g, Math.round(m * 0.8)), cTop = wy + ph + 2 * g, Bh = Math.max(SP, F);
+      const balW = Math.min(balW0, (B.Fw - g) / 2), betW = Math.min(betW0, (B.Fw - g) / 2);
+      const fw = F || s, fx = B.Fx + Math.max(0, (balW - fw) / 2);
+      const Lc = cluster(fx, cTop + Bh - fw, fw, s, g, 1, null, balW);
+      const spx = B.Fx + B.Fw - SP - Math.max(0, (betW - SP) / 2);
+      const R = cluster(spx, cTop + Bh - SP, SP, s, g, -1, null, betW);
+      Lc.plate[1] = R.plate[1] = cTop + Bh + g;
+      if (buy) sq('btnBuy', Lc.cx, Lc.cy, F);
+      sq('btnRules', Lc.s1[0], Lc.s1[1], s); sq('btnSound', Lc.s2[0], Lc.s2[1], s);
+      sq('spin', R.cx, R.cy, SP); sq('btnTurbo', R.s1[0], R.s1[1], s); sq('btnAuto', R.s2[0], R.s2[1], s);
+      const win = [Wd / 2 - Math.min(winW, B.Fw * 0.5) / 2, wy, Math.min(winW, B.Fw * 0.5), ph];
+      plates(L, N, Lc.plate, win, R.plate, bin);
+      const bet = R.plate; sq('betDown', bet[0] + bin / 2 + 1, bet[1] + ph / 2, a); sq('betUp', bet[0] + bet[2] - bin / 2 - 1, bet[1] + ph / 2, a);
+      box('replayInfo', B.Fx, wy, B.Fw, ph);
+      return { ...B, spinH: SP };
+    }
+    // ---------------- A: the carved HUD bar ----------------
+    if (HV === 'a') {
+      if (!port) {
+        const BH = small ? 42 : Math.round(Math.max(52, Math.min(Hd * 0.098, 118))), pad = Math.max(4, Math.round(BH * 0.13)), ih = BH - 2 * pad;
+        const g = Math.max(4, Math.round(BH * 0.09)), [L, N] = fitLN(L0, N0, ih * 0.92);
+        const barX = m, barW = Wd - 2 * m, barY = Hd - BH - Math.max(2, Math.round(m * 0.35)), barB = barY + BH, cyB = barY + BH / 2;
+        const SP = Math.round(BH * 1.5), cr = Math.round(pad * 0.9), crownW = SP + 2 * cr, crownX = barX + barW - crownW;
+        const spinTop = barB - pad - SP, crownTop = spinTop - cr;
+        const sy = barY + Math.round(pad * 0.3);
+        const B = boardIn(Wd, Hd, m, sy, [[crownTop - m * 0.6, m, Wd - m], [barY - m * 0.6, m, crownX - m * 0.6]]);
+        deco('bar', barX, barY, barW, BH); deco('crown', crownX, crownTop, crownW, barB - crownTop);
+        sq('spin', crownX + crownW / 2, spinTop + SP / 2, SP);
+        const F = buy ? Math.round(BH * 0.92) : 0, s = Math.round(ih * 0.86);
+        let x = barX + pad + Math.round(pad * 0.4);
+        if (buy) { sq('btnBuy', x + F / 2, cyB, F); x += F + g; }
+        sq('btnRules', x + s / 2, cyB, s); x += s + g; sq('btnSound', x + s / 2, cyB, s); x += s;
+        let xr = crownX - Math.round(pad * 0.6);
+        sq('btnAuto', xr - s / 2, cyB, s); xr -= s + g; sq('btnTurbo', xr - s / 2, cyB, s); xr -= s;
+        // the wells: balance at the left, bet (arrows inside) at the right, WIN under the board's centre
+        const G = Math.round(g * 1.6), x0 = x + G, x1 = xr - G, room = x1 - x0, wy = barY + pad, wh = ih, a = Math.round(wh * 0.7), bin = a + Math.round(g * 0.9);
+        let balW = Math.round(N * 6.6), winW = Math.round(N * 7.2), betW = Math.round(N * 5.4) + 2 * bin;
+        const need = balW + winW + betW + 2 * G; if (need > room) { const k = (room - 2 * G) / (need - 2 * G); balW *= k; winW *= k; betW = Math.max(2 * bin + N * 3, betW * k); }
+        const bal = [x0, wy, balW, wh], bet = [x1 - betW, wy, betW, wh];
+        const wcx = Math.min(Math.max(B.Fx + B.Fw / 2, x0 + balW + G + winW / 2), x1 - betW - G - winW / 2), win = [wcx - winW / 2, wy, winW, wh];
+        deco('wbal', ...bal); deco('wwin', ...win); deco('wbet', ...bet);
+        plates(L, N, bal, win, bet, bin);
+        sq('betDown', bet[0] + pad * 0.5 + a / 2, cyB, a); sq('betUp', bet[0] + betW - pad * 0.5 - a / 2, cyB, a);
+        box('replayInfo', x0, barY, x1 - x0, BH);
+        const rx = B.Fx + B.Fw + m;
+        return { ...B, spinH: SP, alt: [rx, B.Fy + B.Fh * .16, Wd - m - rx, Math.min(B.Fh * .68, crownTop - m - (B.Fy + B.Fh * .16))] };
+      }
+      // portrait: the bar under the board, two rows: the controls (Features | Spin on its crown, centred | a 2x2 of small stones)
+      // over three wells (balance, WIN, bet with its arrows)
+      const pad = Math.max(4, Math.round(Wd * 0.014)), g = Math.max(3, Math.round(Wd * 0.012)), s = Math.round(Math.min(Wd * 0.088, Hd * 0.05)), cH = 2 * s + g;
+      const SP = Math.round(Math.min(Wd * 0.28, cH * 1.5)), cr = pad, rise = SP + cr - cH - pad + Math.round(pad * 0.5);
+      const [L, N] = fitLN(L0, N0, 999), wh = textH(L, N) + 2 * Math.round(pad * 0.8), BH = 2 * pad + cH + g + wh;
+      const B = boardPortrait(Wd, Hd, m, BH + rise, Math.max(g, Math.round(m * 0.8)));
+      const barX = m, barW = Wd - 2 * m, barY = B.Fy + B.Fh + Math.max(g, Math.round(m * 0.8)) + rise, cy = barY + pad + cH / 2;
+      deco('bar', barX, barY, barW, BH);
+      const scx = Wd / 2, spinTop = barY + pad + cH - SP; deco('crown', scx - SP / 2 - cr, spinTop - cr, SP + 2 * cr, barY + pad + cH - spinTop + cr + pad);
+      sq('spin', scx, spinTop + SP / 2, SP);
+      if (buy) sq('btnBuy', barX + pad + cH / 2, cy, cH);
+      const gx = barX + barW - pad - cH, gy = barY + pad;
+      sq('btnRules', gx + s / 2, gy + s / 2, s); sq('btnSound', gx + s + g + s / 2, gy + s / 2, s);
+      sq('btnTurbo', gx + s / 2, gy + s + g + s / 2, s); sq('btnAuto', gx + s + g + s / 2, gy + s + g + s / 2, s);
+      const wy = barY + pad + cH + g, ww = (barW - 2 * pad - 2 * g) / 3, a = Math.round(wh * 0.62), bin = a + Math.round(g * 0.8);
+      const bal = [barX + pad, wy, ww, wh], win = [barX + pad + ww + g, wy, ww, wh], bet = [barX + pad + 2 * (ww + g), wy, ww, wh];
+      deco('wbal', ...bal); deco('wwin', ...win); deco('wbet', ...bet);
+      plates(L, N, bal, win, bet, bin);
+      sq('betDown', bet[0] + g * 0.6 + a / 2, wy + wh / 2, a); sq('betUp', bet[0] + ww - g * 0.6 - a / 2, wy + wh / 2, a);
+      box('replayInfo', barX + pad, wy, barW - 2 * pad, wh);
+      return { ...B, spinH: SP };
+    }
+    // ---------------- B: the controls by the board ----------------
+    if (HV === 'b') {
+      if (!port) {
+        const SP = small ? 52 : Math.round(Math.max(56, Math.min(Hd * 0.16, 176))), s = Math.round(SP * 0.42), F = buy ? Math.round(SP * 0.8) : 0;
+        const g = Math.max(4, Math.round(SP * 0.07)), G = Math.max(6, Math.round(SP * 0.12)), [L, N] = small ? [12, 16] : [L0, N0];
+        const ph = textH(L, N) + 2 * Math.max(4, Math.round(N * 0.32)), a = Math.round(ph * 0.66);
+        const balW = Math.round(N * 6.4), winW = Math.round(N * 7.2), betW = Math.round(N * 5.4);
+        const RC = Math.max(SP, 2 * s + g, betW + 2 * (a + g)), LC = Math.max(F + g + s, balW);
+        const rowY = Hd - m * 0.6 - ph, bottom = rowY - g;
+        // Petrik stands on the Features group: his line is its top, the group sits on the board's bottom line
+        const sy = bottom - Math.max(F, 2 * s + g) - Math.round(g * 0.5);
+        const B = boardIn(Wd, Hd, m, sy, [[bottom, m + LC + G, Wd - m - RC - G]]);
+        const bB = B.Fy + B.Fh, rcx = B.Fx + B.Fw + G + RC / 2, mid = B.Fy + B.Fh / 2;
+        const ch = s + g + SP + g + s, ct = Math.min(Math.max(mid - ch / 2, m), bB - ch);
+        sq('btnTurbo', rcx - g / 2 - s / 2, ct + s / 2, s); sq('btnAuto', rcx + g / 2 + s / 2, ct + s / 2, s);
+        sq('spin', rcx, ct + s + g + SP / 2, SP);
+        const ay = ct + s + g + SP + g + s / 2; sq('betDown', rcx - g / 2 - s / 2, ay, s); sq('betUp', rcx + g / 2 + s / 2, ay, s);
+        // the Features group under his feet (as near his feet's middle as the board allows), info and sound stacked at its left
+        const feet = B.Rb.tx + 0.42 * B.Rb.tw, gw = F + (F ? g : 0) + s, gh = Math.max(F, 2 * s + g);
+        const gx = Math.max(m, Math.min(feet - gw / 2, B.Fx - G - gw)), gyB = bottom;
+        sq('btnRules', gx + s / 2, gyB - gh / 2 - g / 2 - s / 2, s); sq('btnSound', gx + s / 2, gyB - gh / 2 + g / 2 + s / 2, s);
+        if (buy) sq('btnBuy', gx + s + g + F / 2, gyB - gh / 2, F);
+        // the plates row under the board: balance under the Features group, WIN under the board's centre, bet under Spin
+        const ry = bB + g + Math.round((Hd - m * 0.6 - bB - g - ph) / 2);
+        const bal = [Math.max(m, gx + gw / 2 - balW / 2), ry, balW, ph], win = [B.Fx + B.Fw / 2 - winW / 2, ry, winW, ph], bet = [rcx - betW / 2, ry, betW, ph];
+        plates(L, N, bal, win, bet, 0);
+        box('replayInfo', bal[0], ry, bet[0] + betW - bal[0], ph);
+        // the betDown/betUp under Spin step the bet; the plate shows it
+        return { ...B, spinH: SP, alt: null };
+      }
+      // portrait: small plates (balance, WIN, bet) right under the board, then one row: Features, info/sound | Spin (centred) |
+      // turbo/autoplay, bet down/up
+      const g = Math.max(3, Math.round(Wd * 0.014)), [L, N] = [L0, N0], ph = textH(L, N) + 2 * Math.max(3, Math.round(N * 0.26));
+      const SP = Math.round(Math.min(Wd * 0.26, Hd * 0.13)), s = Math.round(SP * 0.46), F = buy ? Math.round(SP * 0.82) : 0;
+      const hudH = ph + g * 2 + SP;
+      const B = boardPortrait(Wd, Hd, m, hudH, Math.max(g, Math.round(m * 0.8)));
+      // the row is centred as a whole (Features is wider than the bet arrows' column)
+      const ry = B.Fy + B.Fh + Math.max(g, Math.round(m * 0.8)), cy = ry + ph + 2 * g + SP / 2, cx = B.Fx + B.Fw / 2 + (F ? (F - s) / 2 : -(g + s) / 2);
+      const pw0 = (B.Fw - 2 * g) / 3;
+      plates(L, N, [B.Fx, ry, pw0, ph], [B.Fx + pw0 + g, ry, pw0, ph], [B.Fx + 2 * (pw0 + g), ry, pw0, ph], 0);
+      sq('spin', cx, cy, SP);
+      let xl = cx - SP / 2 - g * 1.5;
+      sq('btnRules', xl - s / 2, cy - g / 2 - s / 2, s); sq('btnSound', xl - s / 2, cy + g / 2 + s / 2, s); xl -= s + g;
+      if (buy) sq('btnBuy', xl - F / 2, cy, F);
+      let xr = cx + SP / 2 + g * 1.5;
+      sq('btnTurbo', xr + s / 2, cy - g / 2 - s / 2, s); sq('btnAuto', xr + s / 2, cy + g / 2 + s / 2, s); xr += s + g;
+      sq('betUp', xr + s / 2, cy - g / 2 - s / 2, s); sq('betDown', xr + s / 2, cy + g / 2 + s / 2, s);
+      box('replayInfo', B.Fx, ry, B.Fw, ph);
+      return { ...B, spinH: SP };
+    }
+    // ---------------- C: refined minimal ----------------
+    {
+      const P0 = port ? Math.round(Math.min(Wd * 0.19, Hd * 0.1)) : small ? 40 : Math.round(Math.max(44, Math.min(Hd * 0.088, 100)));
+      const g = Math.max(4, Math.round(P0 * 0.1)), G = Math.max(8, Math.round(P0 * 0.3));
+      // portrait: four small stones between Features and Spin, kept a clear gap apart
+      const s = Math.round(port ? Math.min(P0 * 0.62, (Wd - 2 * m - 2 * P0 - 6 * g * 1.5 - G) / 4) : P0 * 0.62);
+      const [L, N] = port ? [L0, N0] : small ? [12, 16] : [L0, N0];
+      const ph = Math.max(s, textH(L, N) + 2 * Math.max(3, Math.round(N * 0.22))), P = Math.max(P0, ph), a = Math.round(ph * 0.56), bin = a + Math.round(g * 1.2);
+      const balW = Math.round(N * 6.2), winW = Math.round(N * 6.8), betW = Math.round(N * 5.2) + 2 * bin;
+      const F = buy ? P : 0, lw = F + (F ? g : 0) + 2 * s + g, rw = P + g + 2 * s + g;
+      if (!port) {
+        const rowH = P, rowY = Hd - Math.max(3, m * 0.6) - rowH, sy = rowY - Math.round(m * 0.3);
+        const B = boardIn(Wd, Hd, m, sy, [[rowY - G * 0.7, m, Wd - m]]);
+        const cy = rowY + rowH / 2;
+        // the row spans the board's width, or wider (centred on the board) when it needs more room
+        const need = lw + rw + balW + winW + betW + 2 * g + 2 * G;
+        let x0 = B.Fx, x1 = B.Fx + B.Fw; if (x1 - x0 < need) { const c = B.Fx + B.Fw / 2; x0 = Math.max(m, c - need / 2); x1 = Math.min(Wd - m, x0 + need); x0 = Math.max(m, x1 - need); }
+        let x = x0; if (buy) { sq('btnBuy', x + F / 2, cy, F); x += F + g; }
+        sq('btnRules', x + s / 2, cy, s); x += s + g; sq('btnSound', x + s / 2, cy, s); x += s;
+        let xr = x1; sq('spin', xr - P / 2, cy, P); xr -= P + g; sq('btnAuto', xr - s / 2, cy, s); xr -= s + g; sq('btnTurbo', xr - s / 2, cy, s); xr -= s;
+        const k = Math.min(1, (xr - x - 2 * G - 2 * g) / (balW + winW + betW)), bw = balW * k, ww = winW * k, tw = Math.max(betW * k, 2 * bin + N * 3);
+        const py = cy - ph / 2, bal = [x + G, py, bw, ph], bet = [xr - G - tw, py, tw, ph];
+        const wcx = Math.min(Math.max(B.Fx + B.Fw / 2, bal[0] + bw + g + ww / 2), bet[0] - g - ww / 2), win = [wcx - ww / 2, py, ww, ph];
+        plates(L, N, bal, win, bet, bin);
+        sq('betDown', bet[0] + g * 0.7 + a / 2, cy, a); sq('betUp', bet[0] + tw - g * 0.7 - a / 2, cy, a);
+        box('replayInfo', bal[0], py, bet[0] + tw - bal[0], ph);
+        return { ...B, spinH: P, alt: null };
+      }
+      // portrait: three equal plates spanning the board, then the controls row with its ends on the board's edges
+      const hudH = ph + G * 0.6 + P;
+      const B = boardPortrait(Wd, Hd, m, hudH, Math.max(g, Math.round(m * 0.8)));
+      const ry = B.Fy + B.Fh + Math.max(g, Math.round(m * 0.8)), pw0 = (B.Fw - 2 * g) / 3, bin2 = Math.min(bin, pw0 * 0.24);
+      const bet = [B.Fx + 2 * (pw0 + g), ry, pw0, ph];
+      plates(L, N, [B.Fx, ry, pw0, ph], [B.Fx + pw0 + g, ry, pw0, ph], bet, bin2);
+      const ac = Math.min(a, bin2 - 2); sq('betDown', bet[0] + bin2 / 2 + 1, ry + ph / 2, ac); sq('betUp', bet[0] + pw0 - bin2 / 2 - 1, ry + ph / 2, ac);
+      const cy = ry + ph + G * 0.6 + P / 2;
+      let x = B.Fx; if (buy) { sq('btnBuy', x + F / 2, cy, F); x += F + g * 1.5; }
+      sq('btnRules', x + s / 2, cy, s); x += s + g * 1.5; sq('btnSound', x + s / 2, cy, s);
+      let xr = B.Fx + B.Fw; sq('spin', xr - P / 2, cy, P); xr -= P + g * 1.5; sq('btnAuto', xr - s / 2, cy, s); xr -= s + g * 1.5; sq('btnTurbo', xr - s / 2, cy, s);
+      box('replayInfo', B.Fx, ry, B.Fw, ph);
+      return { ...B, spinH: P };
+    }
+  }
   let last = null;
   function apply() {
     const W0 = innerWidth, Hd = innerHeight; if (!W0 || !Hd) return;
@@ -2119,7 +2405,9 @@ const Layout = (() => {
     const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
     const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
     let Fx, Fy, Fw, Fh, Rb, spinH;
-    if (mode !== 'portrait') {
+    let logoAlt = null;
+    if (HV) { const V = hudVariant(mode, Wd, Hd, m); ({ Fx, Fy, Fw, Fh, Rb, spinH } = V); logoAlt = V.alt || null; }   // A9-HUD: ?hud=a|b|c
+    else if (mode !== 'portrait') {
       const L = Hd <= 300 ? 12 : Math.max(12, Math.round(Hd * 0.0135)), N = Hd <= 300 ? 17 : Math.max(20, Math.round(Hd * 0.03)), tH = textH(L, N);
       const S = Math.round(Math.max(44, Math.min(Hd * (mode === 'tall' ? 0.13 : 0.15), 170))), s = Math.round(S * 0.44), g = Math.max(3, Math.round(m * 0.5));
       // A5-UI: Spin a step bigger than the Features stone (SP), both groups centred on one line, the small stones stacked level with it
@@ -2202,7 +2490,7 @@ const Layout = (() => {
     // portrait: right of him, above the small stones on the frame.
     { const lg = $('sideLogo'), LA = 1024 / 837, figTop = Rb.top + (SOLE - FIG) * Rb.rh, fx0 = Rb.tx + Rb.tw * 0.62;
       let r = null, alt = null;
-      if (mode === 'landscape') { r = [m, m, Fx - 2 * m, figTop - 2 * m]; const rx = Fx + Fw + m; if (!(Wd >= 1100 && Hd >= 560)) alt = [rx, Fy + Fh * .16, Wd - m - rx, Fh * .68]; }   // alt: beside the board on the right, under the bonus bar
+      if (mode === 'landscape') { r = [m, m, Fx - 2 * m, figTop - 2 * m]; const rx = Fx + Fw + m; if (!(Wd >= 1100 && Hd >= 560)) alt = HV ? logoAlt : [rx, Fy + Fh * .16, Wd - m - rx, Fh * .68]; }   // alt: beside the board on the right, under the bonus bar
       else if (mode === 'tall') r = [fx0, Fy + Fh + m, Wd - m - fx0, Hd - Fy - Fh - 2 * m - (spinH || 0) * 1.05];
       else { const sY = Fy + Fh * TOPB * 0.4; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }
       // the biggest logo in its spot that no pose of the Rabbit draws over (centred, else pushed to the spot's far side or top);
@@ -2220,6 +2508,7 @@ const Layout = (() => {
       if (lg) { const on = !!lg.getAttribute('src') && !!best; lg.hidden = !on; document.documentElement.classList.toggle('sidelogo', on);
         if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(best.x + OX)};top:${px(best.y)};width:${px(lw)};height:${px(lh)}`; } } }
     box('hank', Rb.tx, Rb.top, Rb.tw, Rb.rh);
+    if (HV) decoEnd();
     // the background covers the window; the forest's clearing sits behind the board
     const bs = Math.max(W0 / IM.background[0], Hd / IM.background[1]), bw = IM.background[0] * bs, bh = IM.background[1] * bs;
     const bx = (W0 - bw) * (mode === 'landscape' ? 0.5 : 0.42), by = (Hd - bh) / 2;
@@ -3669,7 +3958,7 @@ const UI = {
       ORDER: 'Stays on until you switch it off. Every spin the Rabbit throws 7 to 9 watches. They can still miss the lines.',
       LUNCH: `Straight into ${+r1.spins} free spins of ${BONUS[1].name}. It opens with one watch on the board.`,
       DINNER: `Straight into ${+r2.spins} free spins of ${BONUS[2].name}. It opens with two watches, one of them on a long timer.`,
-      BON: `Stays on until you switch it off. Every spin: 93.1% two Rabbit Holes and nothing, 4.9% (1 in 20) five Rabbit Holes and ${BONUS[3].name}, which always pays 2,000x or more, 2% (1 in 50) a straight max win spin, and in all 1 in 50 buys hit the max win. One real spin decides.`,
+      BON: `Stays on until you switch it off. Every spin: 93% two Rabbit Holes and nothing, 5% (1 in 20) five Rabbit Holes and ${BONUS[3].name}, which always pays 2,000x or more, 2% (1 in 50) a straight max win spin, and in all 1 in 50 buys hit the max win. One real spin decides.`,
     };
     this._copy = copy; this._art = art;
     // the bet can be changed right here on the menu board (Oz 2026-11-23), not only inside a mode's confirm: every price follows
@@ -3957,7 +4246,7 @@ $('boardOverlay').addEventListener('click', tapped);
 function hudFit() {
   for (const id of ['balance', 'bet', 'win']) {
     const e = $(id); if (!e || !e.parentElement) continue;
-    e.style.setProperty('--fk', '1'); const room = e.parentElement.clientWidth, need = e.scrollWidth;
+    e.style.setProperty('--fk', '1'); const pc = getComputedStyle(e.parentElement), room = e.parentElement.clientWidth - (parseFloat(pc.paddingLeft) || 0) - (parseFloat(pc.paddingRight) || 0), need = e.scrollWidth;   // A9-HUD: plates have padding
     if (room > 0 && need > room) e.style.setProperty('--fk', (room / need * 0.97).toFixed(3));
   }
 }

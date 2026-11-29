@@ -2565,3 +2565,77 @@ html body .bk .token{bottom:5%}
   background:#0D1218e0;border:2px solid #3D5560;border-radius:.7em;box-shadow:0 .2em 0 #0D121899,0 0 1.4em .5em #0D1218b3;text-shadow:none}
 #moment.intro .ov-tap{position:relative;z-index:2}
 /* ==== end A8-END ==== */
+/* ==== A9-HUD (2026-11-28, player feedback via Oz: "UI is ugly", "stuff just doesn't seem placed right": the HUD and buttons).
+   Three options behind ?hud=a|b|c (63-layout.js hudVariant places every piece; html[data-hud] carries the pick). No param keeps the
+   Void-style HUD above untouched. The Features menu is unchanged. #a9hud holds the decorations (bar, crown, wells, shadow pools). ==== */
+#a9hud{display:contents}
+#a9hud .a9d{position:fixed;z-index:3;pointer-events:none;box-sizing:border-box}
+#a9hud .a9d[hidden],html:not([data-hud]) #a9hud{display:none}
+/* every option: the numbers sit centred on their plate (the ticket is the plate's rect) */
+html[data-hud] body #hud #balTicket,html[data-hud] body #hud #betTicket,html[data-hud] body #app #winTicket{display:flex!important;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box;padding:0 max(4px,calc(var(--hn,24px) * .3))!important}
+html[data-hud] body #hud #betTicket .betbox{display:flex!important;flex-direction:column;justify-content:center;align-items:center;padding:0 2%}
+html[data-hud] body #hud #balTicket .lbl,html[data-hud] body #hud #balTicket .val,html[data-hud] body #hud #betTicket .lbl,html[data-hud] body #hud #betTicket .val,html[data-hud] body #app #winTicket .lbl,html[data-hud] body #app #winTicket .val{text-align:center!important;max-width:100%}
+html[data-hud] body #hud #betTicket .betbox .lbl{margin-inline:0!important}
+html[data-hud] body #hud #balTicket .lbl,html[data-hud] body #hud #betTicket .lbl,html[data-hud] body #app #winTicket .lbl{letter-spacing:.14em;line-height:1.15!important;margin-bottom:.12em}
+html[data-hud] body #hud #balTicket .val,html[data-hud] body #hud #betTicket .val,html[data-hud] body #app #winTicket .val{line-height:1.02!important}
+html[data-hud] body #app #winTicket .val{color:#FFE6A0!important}
+/* every option: stones lift and glow under the mouse, press down when held */
+@media (hover:hover){
+  html[data-hud] body #hud .hb:not(:disabled):hover,html[data-hud] body #betUp:not(:disabled):hover,html[data-hud] body #betDown:not(:disabled):hover{transform:translateY(-6%) scale(1.05);filter:brightness(1.12) drop-shadow(0 0 .7vmin #F0B42988)}
+  html[data-hud] body #spin:not(:disabled):not(.active):hover{transform:translateY(-3%) scale(1.03) rotate(-2deg);filter:brightness(1.1) drop-shadow(0 0 1.2vmin #F0B429aa)}
+}
+html[data-hud] body #hud .hb:not(:disabled):active,html[data-hud] body #betUp:not(:disabled):active,html[data-hud] body #betDown:not(:disabled):active,html[data-hud] body #spin:not(:disabled):active{transform:scale(.92);filter:brightness(.92)}
+html[data-hud] body #hud .hb,html[data-hud] body #spin,html[data-hud] body #betUp,html[data-hud] body #betDown{transition:transform .14s cubic-bezier(.3,1.5,.5,1),filter .15s}
+.rm[data-hud] #hud .hb:hover,.rm[data-hud] #spin:hover,.rm[data-hud] #betUp:hover,.rm[data-hud] #betDown:hover{transform:none!important}
+
+/* ---- A: the carved HUD bar ---- */
+/* the bar and Spin's crown: the kit's blank stone as a 9-slice (its carved rim, its stone face tiled), darkened toward the bottom,
+   with one gold inlay along the top */
+html[data-hud=a] #a9hud .a9-bar,html[data-hud=a] #a9hud .a9-crown{border-style:solid;border-width:clamp(7px,1.3vmin,15px);border-image:var(--btn-bonus) 64 fill / clamp(7px,1.3vmin,15px) round;
+  filter:drop-shadow(0 .5vmin 0 #0D1218) drop-shadow(0 0 1.6vmin #0D1218cc)}
+html[data-hud=a] #a9hud .a9-bar::before,html[data-hud=a] #a9hud .a9-crown::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0D121800 0%,#0D121833 55%,#0D121873 100%)}
+html[data-hud=a] #a9hud .a9-bar::after,html[data-hud=a] #a9hud .a9-crown::after{content:"";position:absolute;left:1.2%;right:1.2%;top:-.2vmin;height:max(3px,.38vmin);border-radius:9px;
+  background:linear-gradient(90deg,#B8841A00,#B8841A 6%,#F0B429 30%,#FFE6A0 50%,#F0B429 70%,#B8841A 94%,#B8841A00);box-shadow:0 1px 0 #0D1218,0 -1px 0 #0D121899}
+html[data-hud=a] #a9hud .a9-crown::after{left:10%;right:10%}
+/* the wells: the dark inset plate of the kit, sunk into the bar */
+html[data-hud=a] #a9hud .a9-wbal,html[data-hud=a] #a9hud .a9-wwin,html[data-hud=a] #a9hud .a9-wbet{border-style:solid;border-width:clamp(6px,1vmin,12px);
+  border-image:var(--plate-1) 46 fill / clamp(6px,1vmin,12px) stretch;box-shadow:inset 0 .4vmin .8vmin #0D1218}
+html[data-hud=a] #a9hud .a9-wwin{border-image-source:var(--plate-2)}
+html[data-hud=a] #a9hud .a9-wwin::after{content:"WIN";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 var(--hl,12px)/1 Montserrat,sans-serif;letter-spacing:.3em;color:#6F879488;text-shadow:0 1px 0 #0D1218}
+html.haswin[data-hud=a] #a9hud .a9-wwin::after{content:none}
+html.haswin[data-hud=a] #a9hud .a9-wwin{filter:drop-shadow(0 0 .9vmin #F0B42999)}
+html[data-hud=a] body #hud .hb,html[data-hud=a] body #betUp,html[data-hud=a] body #betDown{filter:drop-shadow(0 2px 0 #0D1218)}
+html[data-hud=a] body #spin{filter:drop-shadow(0 .5vmin 0 #0D1218) drop-shadow(0 0 1vmin #0D1218aa)}
+
+/* ---- B: the controls by the board ---- */
+html[data-hud=b] #a9hud .a9-poolL,html[data-hud=b] #a9hud .a9-poolR,html[data-hud=f] #a9hud .a9-poolL,html[data-hud=f] #a9hud .a9-poolR{z-index:2;border-radius:50%;background:radial-gradient(closest-side,#0D1218b3,#0D121866 55%,#0D121800)}
+/* the plate art is drawn on ::before: a filter or backdrop on the ticket itself would trap the fixed bet arrows inside it */
+html[data-hud] body #hud #balTicket::before,html[data-hud] body #hud #betTicket::before,html[data-hud] body #app #winTicket::before{content:none;position:absolute;inset:0;z-index:-1;pointer-events:none;box-sizing:border-box}
+html[data-hud=b] body #hud #balTicket::before,html[data-hud=b] body #hud #betTicket::before,html[data-hud=b] body #app #winTicket::before{content:"";border-style:solid;border-width:clamp(6px,.95vmin,11px);
+  border-image:var(--plate-2) 46 fill / clamp(6px,.95vmin,11px) stretch;filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 1vmin #0D1218aa)}
+html[data-hud=b] body #app #winTicket::before{border-image-source:var(--plate-1);filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 1.1vmin #F0B42999)}
+html[data-hud=b] body #hud .hb,html[data-hud=b] body #betUp,html[data-hud=b] body #betDown{filter:drop-shadow(0 2px 0 #0D1218)}
+html[data-hud=b] body #spin{filter:drop-shadow(0 .5vmin 0 #0D1218) drop-shadow(0 0 1.4vmin #0D1218)}
+
+/* ---- C: refined minimal: dark glass plates, one row, two button sizes ---- */
+html[data-hud=c] body #hud #balTicket::before,html[data-hud=c] body #hud #betTicket::before,html[data-hud=c] body #app #winTicket::before{content:"";border-radius:clamp(8px,1.2vmin,14px);
+  background:linear-gradient(180deg,#1E2A33d9,#0D1218e0);box-shadow:inset 0 1px 0 #6F879466,inset 0 0 0 1px #3D5560aa,0 .4vmin 1.4vmin #0D1218b3;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-hud=c] body #app #winTicket::before{box-shadow:inset 0 1px 0 #FFE6A055,inset 0 0 0 1px #B8841Acc,0 0 1.4vmin #F0B42966,0 .4vmin 1.4vmin #0D1218b3}
+html[data-hud=c] body #hud .hb,html[data-hud=c] body #betUp,html[data-hud=c] body #betDown{filter:drop-shadow(0 2px 0 #0D1218) drop-shadow(0 .3vmin .8vmin #0D1218aa)}
+html[data-hud=c] body #spin{filter:drop-shadow(0 .4vmin 0 #0D1218) drop-shadow(0 0 1vmin #0D1218aa)}
+/* ---- F (the main HUD): two clusters by the board, The Foundry's layout in Carved Slab. Plates as B (the kit's plate), the stones
+   tucked against the big stone's corner sit in front of it ---- */
+html[data-hud=f] body #hud #balTicket::before,html[data-hud=f] body #hud #betTicket::before,html[data-hud=f] body #app #winTicket::before{content:"";border-style:solid;border-width:clamp(6px,.95vmin,11px);
+  border-image:var(--plate-2) 46 fill / clamp(6px,.95vmin,11px) stretch;filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 1vmin #0D1218aa)}
+html[data-hud=f] body #app #winTicket::before{border-image-source:var(--plate-1);filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 1.1vmin #F0B42999)}
+html[data-hud=f] body #hud .hb,html[data-hud=f] body #betUp,html[data-hud=f] body #betDown{z-index:6;filter:drop-shadow(0 2px 0 #0D1218) drop-shadow(0 .2vmin .5vmin #0D1218cc)}
+html[data-hud=f] body #spin,html[data-hud=f] body #btnBuy{filter:drop-shadow(0 .5vmin 0 #0D1218) drop-shadow(0 0 1.4vmin #0D1218)}
+/* every option: the states win over each option's plain shadow (on, off, open, spinning, held, locked) */
+html[data-hud] body #hud #btnTurbo.on,html[data-hud] body #hud #btnAuto.on,html[data-hud] body #hud #btnSound.open{filter:drop-shadow(0 2px 0 #0D1218) drop-shadow(0 0 .8vmin #F0B429) brightness(1.12)}
+html[data-hud] body #hud #btnTurbo.sup{filter:drop-shadow(0 0 .5vmin #F0B429) drop-shadow(0 0 1.4vmin #F0B429) brightness(1.25)}
+html[data-hud] body #hud #btnSound.off{filter:drop-shadow(0 2px 0 #0D1218) grayscale(.85) brightness(.62)}
+html[data-hud] body #hud #spin.active{filter:drop-shadow(0 .4vmin 0 #0D1218) brightness(.82)}
+html[data-hud] body #hud #spin.held{filter:drop-shadow(0 0 1.2vmin #F0B429)}
+html[data-hud] body #hud .hb:disabled,html[data-hud] body #hud #spin:disabled{filter:drop-shadow(0 2px 0 #0D1218) brightness(.62) saturate(.6)}
+/* ==== end A9-HUD ==== */
