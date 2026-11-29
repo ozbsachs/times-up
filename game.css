@@ -791,7 +791,7 @@ button:focus-visible{outline:3px solid var(--glint);outline-offset:2px}
 @keyframes moonBreath{50%{opacity:.45}}
 /* the rabbit hole in the clearing at left of the forest plate (07-background-a) leaks a faint cyan light: motes rise from it */
 #bgfx .fx-motes{left:11%;top:58%;width:16%;height:30%}
-#bgfx .fx-motes i{left:50%;bottom:0;width:.5vmin;height:.5vmin;min-width:3px;min-height:3px;border-radius:50%;background:#9FE3E8;box-shadow:0 0 6px 2px #5CC8D099;opacity:0;animation:mote 7s linear infinite}
+#bgfx .fx-motes i{left:50%;bottom:0;width:.5vmin;height:.5vmin;min-width:3px;min-height:3px;border-radius:50%;background:#6CB8BE;box-shadow:0 0 6px 2px #6CB8BE99;opacity:0;animation:mote 7s linear infinite}
 #bgfx .fx-motes i:nth-child(2){left:30%;animation-delay:-1.1s;animation-duration:8.5s}
 #bgfx .fx-motes i:nth-child(3){left:66%;animation-delay:-2.3s}
 #bgfx .fx-motes i:nth-child(4){left:42%;animation-delay:-3.6s;animation-duration:9.5s}
@@ -816,21 +816,21 @@ button:focus-visible{outline:3px solid var(--glint);outline-offset:2px}
 .sym{padding:3.5%}
 .sym.prem{padding:3.5%;background:none}
 .sym.s-shade{filter:grayscale(1) sepia(1) hue-rotate(178deg) saturate(1.7) brightness(.6)}   /* losers during a win: the blue dimmed state (STYLE-BIBLE) */
-.sym.s-bag{filter:drop-shadow(0 0 clamp(4px,1.2vmin,11px) #5CC8D0) brightness(1.1)}
+.sym.s-bag{filter:drop-shadow(0 0 clamp(4px,1.2vmin,11px) #6CB8BE) brightness(1.1)}
 .sym.s-dead{filter:grayscale(1) brightness(.6)}
 #reelGlow{background:linear-gradient(180deg,#F0B42955,#F0B42900 45%,#F0B42955);box-shadow:inset 0 0 0 3px #F0B429aa}
 /* round 4 (art director: "a flat mustard bar on an empty column"): the teased reel is a moonlit, gold-rimmed shaft of light that
    builds while the reel hangs: a brass rim and gold glow that brighten, a cold moon beam from the top, fairy motes rising through
    it and a ghost clock face whose hands race behind the hanging symbols. No flat fill, no bulbs. */
-.reel.tease::after{background:linear-gradient(180deg,#CFEFFF1f,#9FE3E808 55%,#F0B42914)!important;box-shadow:none!important;animation:none!important}
-#reelGlow,#reelGlow.big{border-radius:14px;overflow:visible;background:radial-gradient(ellipse 90% 60% at 50% 0%,#DDF4FF66,#9FE3E826 60%,#9FE3E800),linear-gradient(180deg,#F0B42900 55%,#F0B4293a);
-  box-shadow:0 0 0 3px #FFE6A0,0 0 0 5px #0D1218,0 0 24px 8px #F0B429cc,inset 0 0 30px 8px #9FE3E888}
+.reel.tease::after{background:linear-gradient(180deg,#F2EDE41f,#6CB8BE08 55%,#F0B42914)!important;box-shadow:none!important;animation:none!important}
+#reelGlow,#reelGlow.big{border-radius:14px;overflow:visible;background:radial-gradient(ellipse 90% 60% at 50% 0%,#F2EDE466,#6CB8BE26 60%,#6CB8BE00),linear-gradient(180deg,#F0B42900 55%,#F0B4293a);
+  box-shadow:0 0 0 3px #FFE6A0,0 0 0 5px #0D1218,0 0 24px 8px #F0B429cc,inset 0 0 30px 8px #6CB8BE88}
 #reelGlow.on{animation:tgBuild 1.1s ease-out both,tgBreath .55s ease-in-out 1.1s infinite alternate}
-#reelGlow.big{box-shadow:0 0 0 2px #FFF2C8,0 0 0 4px #0D1218,0 0 30px 10px #F0B429c0,inset 0 0 32px 8px #9FE3E880}
+#reelGlow.big{box-shadow:0 0 0 2px #FFF2C8,0 0 0 4px #0D1218,0 0 30px 10px #F0B429c0,inset 0 0 32px 8px #6CB8BE80}
 @keyframes tgBuild{0%{opacity:.6;filter:brightness(.95)}100%{opacity:1;filter:brightness(1.3)}}
 @keyframes tgBreath{from{filter:brightness(1.15)}to{filter:brightness(1.45)}}
 #reelGlow::before,#reelGlow.big::before{content:"";position:absolute;inset:0;left:0;width:auto;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(circle,#FFFDF0 0 2.2px,#FFF6D600 4px) 12% 0/46% 22%,radial-gradient(circle,#FFE6A0 0 2px,#FFE6A000 3.6px) 70% 30%/38% 17%,radial-gradient(circle,#CFEFFF 0 1.6px,#CFEFFF00 3px) 40% 60%/30% 13%;
+  background:radial-gradient(circle,#FFFDF0 0 2.2px,#FFF6D600 4px) 12% 0/46% 22%,radial-gradient(circle,#FFE6A0 0 2px,#FFE6A000 3.6px) 70% 30%/38% 17%,radial-gradient(circle,#F2EDE4 0 1.6px,#F2EDE400 3px) 40% 60%/30% 13%;
   animation:tgMotes 2.4s linear infinite;opacity:.9;mix-blend-mode:screen}
 @keyframes tgMotes{from{background-position:12% 0,70% 30%,40% 60%}to{background-position:18% -100%,64% -70%,44% -40%}}
 #reelGlow::after,#reelGlow.big::after{content:"";position:absolute;left:50%;top:50%;right:auto;bottom:auto;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:.5;pointer-events:none;
@@ -940,7 +940,7 @@ html body.in-bonus #betTicket{filter:saturate(.5) brightness(.8)}
 .sia-s g{opacity:0;fill:#E8E4D8;stroke:#0D1218;stroke-width:1.1;transform-box:fill-box}
 .sym.sia-hide{visibility:hidden}
 /* the still is drawn with rounded corners and sits under its reel's ink vignette (below): the overlay copies both, so the swap is exact */
-.sia img{border-radius:18%}
+.sia img{border-radius:var(--sr,18%)}
 .sia::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse farthest-corner,#0D121800 58%,#0D121866 76%,#0D1218d9 100%)}
 
 /* ---- the bonus bar and the line label: slate plates with gold type ---- */
@@ -1318,7 +1318,7 @@ html body .cfwin #confNo{font-size:clamp(12px,1.8vmin,15px)!important}
 
 /* ---- the Bonus Buy plate on the bar: lit at rest (it read as switched off), icon and name centred, a stay-on name on one line ---- */
 html body #btnBuy{justify-content:center!important;gap:5%!important;padding:0 11% 0 10%!important;color:var(--mustard)!important;filter:drop-shadow(0 0 .35vmin #F0B42999)}
-html body #btnBuy img{height:64%!important;filter:drop-shadow(0 0 .5vmin #5CC8D0) drop-shadow(0 2px 2px #0D1218aa)!important}
+html body #btnBuy img{height:64%!important;filter:drop-shadow(0 0 .5vmin #6CB8BE) drop-shadow(0 2px 2px #0D1218aa)!important}
 html body #btnBuy span{color:var(--mustard)!important;font-size:20cqh!important;max-width:58%!important;line-height:1!important;-webkit-text-stroke:.12em var(--ink)!important;text-shadow:0 .08em 0 var(--ink)}
 html body #btnBuy.armed{filter:drop-shadow(0 0 .5vmin #F0B429) drop-shadow(0 0 1.4vmin #F0B429aa)}
 html body #btnBuy.armed span{color:var(--glint)!important;font-size:12.5cqh!important;white-space:nowrap!important;max-width:none!important}
@@ -1407,7 +1407,7 @@ html.moment #app *,html.moment #app *::before,html.moment #app *::after{animatio
 .lcell.expiring .lefts{display:none}
 /* the stamp: the drawn TIME'S UP lettering on a small red-rimmed plate, slammed on at a tilt */
 .tu-stamp{position:fixed;z-index:2;pointer-events:none;box-sizing:border-box;padding:.1em .16em .06em;border:max(2px,.09em) solid #E0352B;border-radius:.22em;
-  background:#0D1218e0;box-shadow:0 0 0 max(1.5px,.05em) #0D1218,inset 0 0 0 max(1px,.04em) #FF9A8A66,0 .12em .3em #0D1218cc;line-height:0;will-change:transform,opacity}
+  background:#0D1218e0;box-shadow:0 0 0 max(1.5px,.05em) #0D1218,inset 0 0 0 max(1px,.04em) #F0574A66,0 .12em .3em #0D1218cc;line-height:0;will-change:transform,opacity}
 .tu-stamp img{display:block;width:100%;height:auto}
 .tu-stamp span{display:block;font:400 1em/1 Hank,TUD,sans-serif;color:#FFE6A0;text-align:center;white-space:nowrap}
 .rm .tu-stamp{animation:none!important}
@@ -1607,7 +1607,7 @@ html body #btnBuy{background:var(--btn-bonus,var(--btn-spin)) center/100% 100% n
   align-items:center!important;justify-content:center!important;container-type:size;filter:drop-shadow(0 0 .3vmin #F0B42966)}
 html body #btnBuy[hidden]{display:none!important}
 html body #btnBuy img{display:block!important;width:64%!important;height:64%!important;max-width:none!important;object-fit:cover;clip-path:inset(11% round 22%);transform:scale(1.18);
-  filter:drop-shadow(0 0 .6vmin #5CC8D0) saturate(1.1)!important}
+  filter:drop-shadow(0 0 .6vmin #6CB8BE) saturate(1.1)!important}
 html body #btnBuy span{display:none!important}
 /* a stay-on mode is on: DEACTIVATE (a carved cross over the word); the mode's name and price are on the bet */
 html body #btnBuy.armed{filter:drop-shadow(0 0 .5vmin #F0B429) drop-shadow(0 0 1.2vmin #F0B42988)!important}
@@ -1719,7 +1719,7 @@ html body #rushbar .rn{border-bottom-color:#0D121899!important}
 html body #rushbar .wstrip:not(.empty){border-left-color:#0D121899!important}
 [data-layout=portrait] html body #rushbar .wstrip,html[data-layout=portrait] body #rushbar .wstrip{border-top-color:#0D121899!important}
 html body #rushbar .wc .wi b{border-color:#6F8794!important}
-html body #rushbar .wc.last .wi b{border-color:#FFB4A8!important}
+html body #rushbar .wc.last .wi b{border-color:#F0574A!important}
 html body :is(#boardOverlay,#moment).tierwin .ov-num{border-color:#3D5560!important}
 
 /* ==== A4 tiers: low and premium symbols told apart at a glance (Oz 2026-11-27: "all the symbols look like premiums so we need a way
@@ -2515,14 +2515,18 @@ html body #modalRules .rs-hero .rs-in{height:100%;min-height:0;justify-content:c
 html body #modalRules .rs-hero .rs-in>*{flex:none}
 html body #modalRules .rs-hero .rs-logo{flex:0 1 auto;min-height:56px;max-height:min(300px,100%);width:auto;max-width:min(380px,62%);height:auto;object-fit:contain;align-self:center}
 @media (max-height:520px){html body #modalRules .rs-hero .rs-note{display:none}}
-/* line 5: the crown's own parts (61-idle-fx CROWN_PARTS): the body with its finial notch, the finial, the jewel sparkles, all on a square
-   box exactly where the still is drawn (contain), so at rest they ARE the still */
+/* line 5: the crown's own layers (61-idle-fx CROWN_PARTS, cut by tools/tu-crown-parts.py): body, jewel shine (one clip per stone) and
+   finial, each drawn exactly like the char picture (.sia img: same padding, contain), so at rest they ARE the still */
 .sia[data-k=crown] .sia-c{visibility:hidden}
-.sia .sia-f{position:absolute;inset:var(--sp,3.5%);container-type:size;pointer-events:none}
-.sia .sia-f>b{position:absolute;left:50%;top:50%;width:100cqmin;height:100cqmin;transform:translate(-50%,-50%);display:block}
-.sia .sia-f img{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0;object-fit:fill;display:block;max-width:none}
-.sia .sia-j{position:absolute;width:13%;aspect-ratio:1;opacity:0;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none;
-  background:radial-gradient(circle,#FFFFFF 0 6%,#FFE6A0cc 14%,#FFE6A000 34%),linear-gradient(0deg,#FFE6A000 44%,#FFF4D8 50%,#FFE6A000 56%),linear-gradient(90deg,#FFE6A000 44%,#FFF4D8 50%,#FFE6A000 56%)}
+.sia .sia-j{opacity:var(--jo);border-radius:0}
+/* the crown's moves run on these registered properties, not on transform or opacity (61-idle-fx IDLE_MOVES.crown): at rest the finial
+   and the shines are plain pictures, drawn exactly like the still */
+@property --cfy{syntax:'<number>';inherits:false;initial-value:0}
+@property --cfr{syntax:'<number>';inherits:false;initial-value:0}
+@property --cfx{syntax:'<number>';inherits:false;initial-value:1}
+@property --cfs{syntax:'<number>';inherits:false;initial-value:1}
+@property --jo{syntax:'<number>';inherits:false;initial-value:0}
+.sia .sia-cf{translate:0 calc(var(--cfy) * 1%);rotate:calc(var(--cfr) * 1deg);scale:var(--cfx) var(--cfs)}
 
 /* ==== A8-WINS (2026-11-28, branch tu-a8-wins; three mock reviews scored 2/3, top shared cost: "you cannot read a win").
    1. The paying line is drawn (70-director.js WinPaths): an ink-outlined gold stroke through the centres of its winning tiles,
@@ -2666,3 +2670,76 @@ html body #moment.tierwin .mo-card{z-index:1}
 html body #moment:not(.tierwin) .tw-veil{display:none}
 html body #moment.tierwin.lv4 .ov-tierart #tierName,html body #moment.tierwin.lv4 .ov-tierart #tierName.has-lw,html body #moment.tierwin.lv4 .ov-tierart #tierName:has(>img.lw){width:27%!important;max-width:27%!important;font-size:7cqw!important;transform:translateY(4.4cqw)}
 html body #moment.tierwin.lv4 .ov-tierart #tierName img.lw{width:100%;height:auto;max-height:none}
+
+/* ==== B1-MENUS (2026-11-29, polish bar lines 3 and 10): the Features, Rules and Settings panels are painted like the plaques.
+   1. The panel's face is painted slate (ui/slab-face.webp, a seamless tile from a Gemini still drawn to frame-A-1) under a night
+      wash, inside the kit's carved rim.
+   2. The three panel titles are drawn lettering (letters/features, how-it-works, settings) on a small carved plaque (the kit's plate-2).
+   3. Every pill button is a small carved stone (the kit's blank stone, btn-bonus, as a 9-slice): the tabs, the spin speeds, the
+      Features buy and switch buttons (each stone tinted with its card's palette colour), the confirm Buy and the autoplay Start.
+   4. The bonus intro's "3 Rabbit Holes" and "10 Free Spins" are drawn: numerals from the numeral sheet, words from their own plates. ==== */
+html body .sheet,html body #modalBuy .sheet.dtboard,html body .cfwin{
+  background:linear-gradient(180deg,#121B24b8,#0D1218d1),var(--slab-face,linear-gradient(#1E2A33,#121B24)) 0 0/clamp(220px,32vmin,340px) repeat,#1E2A33!important;
+  background-attachment:local,local,scroll!important}
+/* the title plaque */
+html body :is(#modalBuy,#modalRules,#modalSet,#modalMenu,.modal) .sheethd h2.b1t{display:inline-flex;align-items:center;justify-content:center;line-height:0;
+  padding:clamp(4px,.7vmin,8px) clamp(10px,1.8vmin,20px)!important;background:none!important;box-shadow:none!important;text-shadow:none!important;
+  border-style:solid!important;border-color:#3D5560!important;border-width:clamp(7px,1.15vmin,12px)!important;border-radius:0!important;
+  border-image:var(--plate-2) 46 fill / clamp(7px,1.15vmin,12px) stretch!important;filter:drop-shadow(0 .3vmin 0 #0D1218) drop-shadow(0 0 .8vmin #0D1218aa)!important}
+html body :is(#modalBuy,#modalRules,#modalSet,#modalMenu,.modal) .sheethd h2.b1t img.lw{display:block;width:auto;max-width:none;height:clamp(20px,3.5vmin,38px);max-height:none;margin:0;
+  filter:drop-shadow(0 .06em 0 #0D1218)!important}
+/* the carved stones */
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button),
+html body #modalSet .st-seg :is(#setSfx,button),
+html body #modalBuy #cards .cbuy,
+html body :is(#modalBuy,.modal) .cfwin :is(#confYes,#confNo),html body :is(#modalAuto,.modal) .sheet .chunk.go{
+  position:relative!important;isolation:isolate;-webkit-appearance:none;appearance:none;
+  border-style:solid!important;border-color:#3D5560!important;border-width:clamp(6px,.95vmin,10px)!important;border-radius:0!important;
+  border-image:var(--btn-bonus) 64 fill / clamp(6px,.95vmin,10px) round!important;background:none!important;box-shadow:none!important;
+  color:var(--ivory)!important;-webkit-text-stroke:0!important;text-shadow:0 .08em 0 #0D1218,0 0 .3em #0D1218,0 0 .12em #0D1218!important;
+  filter:drop-shadow(0 .35vmin 0 #0D1218)!important;transition:transform .14s cubic-bezier(.3,1.5,.5,1),filter .15s}
+/* a dark face over the stone so the words read; the buy stones carry their card's colour in it */
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button)::before,
+html body #modalSet .st-seg :is(#setSfx,button)::before,html body #modalBuy #cards .cbuy::before,
+html body :is(#modalBuy,.modal) .cfwin :is(#confYes,#confNo)::before,html body :is(#modalAuto,.modal) .sheet .chunk.go::before{
+  content:"";position:absolute;inset:-1px;z-index:-1;pointer-events:none;border-radius:.25em;
+  background:radial-gradient(ellipse at 50% 40%,#1E2A3373,#0D1218b3)}
+html body #modalBuy #cards .cbuy::before{background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--ac,#F0B429) 55%,#0D1218),color-mix(in srgb,var(--ac,#F0B429) 30%,#0D1218));opacity:.9}
+html body :is(#modalBuy,.modal) .cfwin #confYes::before,html body :is(#modalAuto,.modal) .sheet .chunk.go::before{background:radial-gradient(ellipse at 50% 35%,#B8841A,#0D1218);opacity:.85}
+/* off tabs and speeds sit back (darker stone), the chosen one is lit: ivory-gold words and a gold glow */
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button):not(.on),html body #modalSet .st-seg :is(#setSfx,button):not(.on){filter:drop-shadow(0 .35vmin 0 #0D1218) brightness(.62) saturate(.7)!important}
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button).on,html body #modalSet .st-seg :is(#setSfx,button).on{color:#FFE6A0!important;filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 .7vmin #F0B42999)!important}
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button).on::before,html body #modalSet .st-seg :is(#setSfx,button).on::before{background:radial-gradient(ellipse at 50% 40%,#1E2A3340,#0D121899)}
+html body :is(#modalRules,#modalSet,#modalMenu) .itabs{background:none!important;box-shadow:none!important;padding:0!important}
+html body #modalSet .st-seg{background:none!important;border:0!important;box-shadow:none!important}
+/* a switched-on spin mode: the stone is lit; a mode the balance cannot pay sits back */
+html body #modalBuy #cards .cbuy.on{color:#FFE6A0!important;filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 .8vmin #F0B429aa)!important}
+html body #modalBuy #cards .cbuy.on::before{background:radial-gradient(ellipse at 50% 35%,#3D5560,#121B24)}
+html body #modalBuy #cards .card[data-broke] .cbuy,html body :is(#modalBuy,.modal) .cfwin #confYes:disabled{filter:drop-shadow(0 .35vmin 0 #0D1218) grayscale(.8) brightness(.6)!important;color:#C9C1AE!important}
+@media (hover:hover){
+  html body :is(#modalRules,#modalSet,#modalMenu) .itabs :is(#btnSettings,#btnMenu,button):not(.on):hover,html body #modalSet .st-seg :is(#setSfx,button):not(.on):hover{filter:drop-shadow(0 .35vmin 0 #0D1218) brightness(.85)!important}
+  html body #modalBuy #cards .card:hover .cbuy:not(:disabled),html body :is(#modalBuy,.modal) .cfwin :is(#confYes,#confNo):not(:disabled):hover,html body :is(#modalAuto,.modal) .sheet .chunk.go:hover{filter:drop-shadow(0 .35vmin 0 #0D1218) drop-shadow(0 0 .8vmin #F0B42988) brightness(1.1)!important}
+}
+html body #modalBuy #cards .cbuy:active,html body #modalSet .st-seg button:active,html body .itabs button:active,html body .cfwin :is(#confYes,#confNo):active{transform:scale(.95)}
+/* the drawn card lines */
+html body #moment .b1l{display:inline-flex;align-items:center;justify-content:center;gap:.2em;white-space:nowrap;line-height:1;vertical-align:middle;max-width:100%}
+html body #moment .b1l .b1w{display:inline-block;line-height:0;flex:0 1 auto;min-width:0}
+html body #moment .b1l img.lw{display:block;width:auto;height:1.05em;max-height:none;max-width:100%;object-fit:contain;filter:drop-shadow(0 .05em 0 #0D1218)!important}
+html body #moment .ov-num .b1l img.lw{height:.9em}
+html body #moment .b1l .b1n.nums{font-size:1.1em;filter:drop-shadow(0 .05em 0 #0D1218)!important}
+html body #moment .b1l .b1n.nums>i{filter:none!important}
+html body #moment .ov-kick:has(.b1l.has-lw),html body #moment .ov-num:has(.b1l.has-lw){-webkit-text-stroke:0!important;text-shadow:none!important}
+/* a short landscape phone (844x390): the intro plate gives up a little height so the holes line above it stays on screen */
+@media (orientation:landscape) and (max-height:500px){html body #moment.intro .ov-plate{width:min(90vw,84vh)}html body #moment.intro .ov-sub{margin:.2em auto .1em;padding:.3em 1em .35em}}
+/* the panel face: a lighter wash so the painted slate shows between the rows */
+html body .sheet,html body #modalBuy .sheet.dtboard,html body .cfwin{
+  background:linear-gradient(180deg,#121B2499,#0D1218bf),var(--slab-face,linear-gradient(#1E2A33,#121B24)) 0 0/clamp(220px,32vmin,340px) repeat,#1E2A33!important;
+  background-attachment:local,local,scroll!important}
+/* a short landscape phone: a slimmer plaque and thinner stone rims, so the Features menu still fits without a scroll */
+@media (orientation:landscape) and (max-height:500px){
+  html body :is(#modalBuy,#modalRules,#modalSet,#modalMenu,.modal) .sheethd h2.b1t{padding:1px 8px!important;border-width:5px!important;border-image-width:5px!important}
+  html body :is(#modalBuy,#modalRules,#modalSet,#modalMenu,.modal) .sheethd h2.b1t img.lw{height:17px}
+  html body #modalBuy #cards .cbuy,html body #modalSet .st-seg button,html body .itabs button{border-width:5px!important;border-image-width:5px!important}}
+/* ==== end B1-MENUS ==== */
+/* B3 (2026-11-29): short landscape phones, the corner charm sat over the end of the card title ("Drink M", "Now Or Neve"). Smaller charm tucked in the corner, title nudged left of it */
+@media (orientation:landscape) and (max-height:520px){html body #modalBuy #cards .cface{justify-content:flex-start;padding-left:4%}html body #modalBuy #cards .cface .cplq{width:80%!important}html body #modalBuy #cards .ccharm{width:19%;right:2%;bottom:3%}}
