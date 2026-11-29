@@ -2639,3 +2639,11 @@ html[data-hud] body #hud #spin.active{filter:drop-shadow(0 .4vmin 0 #0D1218) bri
 html[data-hud] body #hud #spin.held{filter:drop-shadow(0 0 1.2vmin #F0B429)}
 html[data-hud] body #hud .hb:disabled,html[data-hud] body #hud #spin:disabled{filter:drop-shadow(0 2px 0 #0D1218) brightness(.62) saturate(.6)}
 /* ==== end A9-HUD ==== */
+
+/* ==== A10-TURBO (Oz 2026-11-29: "base turbo has no lightning in the bolt, basic turbo has just the lightning bolt lit up and super turbo gets two lightning bolts") ==== */
+html body #btnTurbo{background-image:var(--btn-turbo-off,var(--btn-turbo))!important}
+html body #btnTurbo.on{background-image:var(--btn-turbo)!important}
+html body #btnTurbo.on.sup,html body #btnTurbo.sup{background-image:var(--btn-turbo-2,var(--btn-turbo))!important}
+/* ==== A10-WINCARD (Oz 2026-11-29: "make the win screen pop up transparent"): the big-win card floats over the board, a light dim only ==== */
+html body #moment.tierwin.on{background:radial-gradient(circle at 50% 50%,#0D121826,#0D121866 80%)!important}
+html body #moment.tierwin .mo-scene{display:none!important}
