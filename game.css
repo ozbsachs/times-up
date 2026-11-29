@@ -935,7 +935,7 @@ html body.in-bonus #betTicket{filter:saturate(.5) brightness(.8)}
 .sia-w{padding:0}
 .sia-g,.sia-h{-webkit-mask:var(--m) center/contain no-repeat content-box;mask:var(--m) center/contain no-repeat content-box;opacity:0}
 .sia-g{background:linear-gradient(105deg,transparent 42%,#FFF4D6d9 50%,transparent 58%) 130% 0/300% 100% no-repeat content-box;mix-blend-mode:screen}
-.sia-h{background:radial-gradient(circle at var(--gx) var(--gy),#FFB7C8 0,#FF5A7A99 7%,transparent 15%) content-box;mix-blend-mode:screen}
+.sia-h{background:radial-gradient(circle at var(--gx) var(--gy),#F2EDE4 0,#E0352B99 7%,transparent 15%) content-box;mix-blend-mode:screen}
 .sia-s{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .sia-s g{opacity:0;fill:#E8E4D8;stroke:#0D1218;stroke-width:1.1;transform-box:fill-box}
 .sym.sia-hide{visibility:hidden}
@@ -1198,7 +1198,7 @@ html body .sheet .close:hover,html body .cfwin #confNo:hover,html body #autoPick
 html body .sheet .close:active,html body .cfwin #confNo:active,html body #autoPick .chunk:active{transform:scale(.95)}
 /* the gold action (Buy, Switch On; the loader's button stays as it is): a gold ingot with an ink edge */
 html body .cfwin #confYes,html body .sheet .chunk.go:not(#autoPick .chunk),.cbuy{background:linear-gradient(180deg,#FFE6A0,#F0B429 42%,#B8841A)!important;color:var(--ink)!important;
-  border:3px solid var(--ink)!important;border-radius:9px!important;box-shadow:inset 0 2px 0 #FFF4CC,inset 0 -3px 0 #8F6614,0 3px 0 var(--ink)!important;
+  border:3px solid var(--ink)!important;border-radius:9px!important;box-shadow:inset 0 2px 0 #FFF4CC,inset 0 -3px 0 #0D121866,0 3px 0 var(--ink)!important;
   font-family:TUD,sans-serif!important;letter-spacing:.03em;-webkit-text-stroke:0;text-shadow:0 1px 0 #FFE6A0aa}
 html body .cfwin #confYes:disabled{background:linear-gradient(180deg,#6F8794,#3D5560)!important;color:var(--bone)!important;box-shadow:0 3px 0 var(--ink)!important;text-shadow:none}
 /* the bet steppers in the buy menu and its confirm: the bar's own minus and plus stones */
@@ -1976,11 +1976,11 @@ html body #intro .ir:hover .ia img{filter:drop-shadow(0 .5vmin .5vmin #0D1218cc)
   80%{translate:0 0;rotate:0deg}83%{rotate:-1.3deg}86%{rotate:1.1deg}89%{rotate:-.7deg}92%{rotate:.3deg}95%{rotate:0deg}}
 @keyframes a5Hop{0%{translate:0 0;rotate:0deg}35%{translate:0 -16px;rotate:-1.4deg}62%{translate:0 -4px;rotate:.8deg}100%{translate:0 -9px;rotate:0deg}}
 /* -- the Features menu: every card its own colour, charm and beat -- */
-html body #modalBuy #cards .card.vc-salt{--ac:#5CC8D0}
-html body #modalBuy #cards .card.vc-lunch{--ac:#8FA8FF}
+html body #modalBuy #cards .card.vc-salt{--ac:#6CB8BE}
+html body #modalBuy #cards .card.vc-lunch{--ac:#DCD6C8}
 html body #modalBuy #cards .card.vc-order{--ac:#F0B429}
-html body #modalBuy #cards .card.vc-dinner{--ac:#E58FB0}
-html body #modalBuy #cards .card.vc-bon{--ac:#E2574C}
+html body #modalBuy #cards .card.vc-dinner{--ac:#78864B}
+html body #modalBuy #cards .card.vc-bon{--ac:#E0352B}
 html body #modalBuy #cards .card{position:relative;
   background:linear-gradient(180deg,color-mix(in srgb,var(--ac,#F0B429) 16%,#22313B),#16212A 62%)!important;
   box-shadow:inset 0 0 0 2px #0D1218,inset 0 0 0 3px color-mix(in srgb,var(--ac,#F0B429) 38%,transparent),0 5px 0 #0D1218!important;
@@ -2008,7 +2008,7 @@ html body #modalBuy #cards .ccharm{position:absolute;z-index:3;right:4%;bottom:5
 html body #modalBuy #cards .ccharm i{position:absolute;inset:0;display:block}
 html body #modalBuy #cards .ccharm img{display:block;width:100%;height:100%;object-fit:contain;border-radius:18%}
 html body #modalBuy #cards .vc-salt .ccharm img{animation:a5Glow 2.6s ease-in-out infinite}
-@keyframes a5Glow{50%{filter:brightness(1.3) drop-shadow(0 0 6px #5CC8D0)}}
+@keyframes a5Glow{50%{filter:brightness(1.3) drop-shadow(0 0 6px #6CB8BE)}}
 html body #modalBuy #cards .vc-lunch .ccharm i{transform-origin:50% 4%;animation:a5Swing 2.4s ease-in-out infinite}
 @keyframes a5Swing{0%,100%{rotate:-10deg}50%{rotate:10deg}}
 html body #modalBuy #cards .vc-order .ccharm i{width:70%;height:70%;inset:auto;animation:a5Tumble 3.2s ease-in-out calc(var(--j) * -1.05s) infinite}
@@ -2077,9 +2077,9 @@ html body #modalRules .rs-stats .st span{display:block;margin-top:.35em;font:800
 html body #modalRules .rs-stats .st.tm b{display:flex;gap:.2em;justify-content:center;font-size:clamp(16px,3vmin,28px)}
 /* chips: Small bone, Medium gold, Large gold with a glow */
 html body #modalRules #rules .mt{display:inline-flex;align-items:center;justify-content:center;min-width:2.2em;margin:.12em;padding:.12em .55em;border-radius:99px;font:400 1em/1.1 TUD,sans-serif;font-style:normal;
-  background:linear-gradient(180deg,#DCD6C8,#9FA7A6)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;box-shadow:0 2px 0 var(--ink)}
+  background:linear-gradient(180deg,#F2EDE4,#DCD6C8 45%,#6F8794)!important;color:var(--ink)!important;border:2px solid var(--ink)!important;box-shadow:0 2px 0 var(--ink)}
 html body #modalRules #rules .mt.tM{background:linear-gradient(180deg,#FFE6A0,#F0B429 55%,#B8841A)!important}
-html body #modalRules #rules .mt.tL{background:linear-gradient(180deg,#F0B429,#8F6614)!important;color:#FFF4CC!important;box-shadow:0 2px 0 var(--ink),0 0 10px #F0B429aa}
+html body #modalRules #rules .mt.tL{background:linear-gradient(180deg,#F0B429,#B8841A 70%,#0D1218)!important;color:#FFF4CC!important;box-shadow:0 2px 0 var(--ink),0 0 10px #F0B429aa}
 /* 1. the opening slide */
 html body #modalRules .rs-logo{width:min(380px,62%);align-self:center;filter:drop-shadow(0 6px 10px #000a);animation:rsFloat 5s ease-in-out infinite}
 html body #modalRules .rs-slide.on .rs-logo{animation:rsUp .7s cubic-bezier(.22,1,.36,1) both,rsFloat 5s ease-in-out .7s infinite}
@@ -2145,7 +2145,7 @@ html body #modalRules .rs-watch .w1{opacity:0}
 html body #modalRules .rs-watch .wx{position:absolute;left:50%;bottom:-2%;transform:translateX(-50%);padding:.05em .5em;border-radius:99px;border:2px solid var(--ink);background:linear-gradient(180deg,#FFE6A0,#F0B429 55%,#B8841A);color:var(--ink);font:400 clamp(12px,2vmin,18px)/1.1 Hank,TUD,sans-serif}
 html body #modalRules .rs-cap{position:relative;height:1.4em;width:100%;text-align:center}
 html body #modalRules .rs-cap span{position:absolute;inset:0;opacity:0;font:400 clamp(14px,2.2vmin,20px)/1.4 TUD,sans-serif;color:var(--bone)}
-html body #modalRules .rs-cap .c3{color:#FF6B57}html body #modalRules .rs-cap .c4{color:var(--mustard)}
+html body #modalRules .rs-cap .c3{color:#E0352B}html body #modalRules .rs-cap .c4{color:var(--mustard)}
 html body #modalRules .rs-slide.on .rs-watch{animation:rsLife 6s ease-in-out infinite}
 html body #modalRules .rs-slide.on .rs-watch .s3{animation:rsS3 6s step-end infinite}
 html body #modalRules .rs-slide.on .rs-watch .s2{animation:rsS2 6s step-end infinite}
@@ -2211,7 +2211,7 @@ html body #modalRules .rs-wn{width:100%;border-collapse:separate!important;borde
 html body #modalRules #rules .rs-wn td{padding:.45em .9em!important;background:#16212A!important;text-align:right;font:400 clamp(14px,2.2vmin,20px)/1 Hank,TUD,sans-serif!important;color:var(--glint)!important}
 html body #modalRules #rules .rs-wn td.s{border-radius:10px 0 0 10px;text-align:left!important}html body #modalRules #rules .rs-wn td:last-child{border-radius:0 10px 10px 0}
 html body #modalRules #rules .rs-wn td.s img.lw{display:block;margin:0!important;width:auto!important;height:clamp(26px,4.6vmin,46px)!important;max-height:none;max-width:100%;object-fit:contain}
-html body #modalRules #rules .rs-wn tr.max td{background:linear-gradient(90deg,#3a2a0c,#16212A)!important;box-shadow:inset 0 0 0 2px #B8841A}
+html body #modalRules #rules .rs-wn tr.max td{background:linear-gradient(90deg,#B8841A55,#16212A)!important;box-shadow:inset 0 0 0 2px #B8841A}
 html body #modalRules .rs-slide.on .rs-wn tr{animation:rsSlideIn .55s cubic-bezier(.22,1,.36,1) both}
 html body #modalRules .rs-slide.on .rs-wn tr:nth-child(2){animation-delay:.07s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(3){animation-delay:.14s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(4){animation-delay:.21s}html body #modalRules .rs-slide.on .rs-wn tr:nth-child(5){animation-delay:.28s}
 /* 14. the lines */
@@ -2450,3 +2450,118 @@ html body .sym.s-shade{filter:brightness(.86)}
 html body .bk.dimmed>img{filter:brightness(.86)}
 html body #boardFrame.antic .reel.rest .sym:not(.s-bag){filter:brightness(.8)}
 /* ==== end A6-WIN ==== */
+
+/* ==== A7-PHONE (Oz 2026-11-28, on his phone: "the symbols are very small on the slot"): in portrait the board is width-bound, so the
+   tiles give the art more of their cell: a low card loses most of its well inset (12.5% to 6%), a premium most of its rim inset; the
+   win frame, win ring and shine follow. The rim and well art stay, only the art inside grows. ==== */
+html[data-layout=portrait] body .reel .strip .sym.low{padding:6%;background-size:96% 96%}
+html[data-layout=portrait] body .reel .strip .sym.prem{padding:3.5%}
+html[data-layout=portrait] body .cell[data-t=low].hit::after{inset:3%}
+html[data-layout=portrait] body .cell[data-t=low] .shine.on-sym{inset:7%}
+html[data-layout=portrait] body .cell[data-t=prem] .shine.on-sym{inset:4%}
+html[data-layout=portrait] .hf.t-low{--fi:3.5%;--gi:6%}
+/* ==== A7-BAIT (2026-11-28, branch tu-a7-bait; Oz: "the bait animations dont show properly on mobile"). The pour on the held reel
+   (block 4 above) was drawn in fixed pixels for a laptop reel about 210 px wide. On a phone the reel is about 67 px, so the gold
+   edges, the halo, the inner glow and the sparks came out three times too heavy: a solid amber block with big dots. Here every one
+   of them scales by --tgk (the reel's width over 210 px, set by Glow.on in 70-director.js), so the phone shows the laptop pour,
+   only smaller. ==== */
+html body #reelGlow,html body #reelGlow.big{--tgk:1;border-radius:max(3px,calc(10px * var(--tgk)));box-shadow:0 0 calc(18px * var(--tgk)) calc(3px * var(--tgk)) #F0B42966}
+html body #reelGlow.big{box-shadow:0 0 calc(26px * var(--tgk)) calc(7px * var(--tgk)) #F0B42988}
+html body #reelGlow .tg-pour{--tge:max(1px,calc(3.8px * var(--tgk)));
+  box-shadow:inset var(--tge) 0 0 #F0B429,inset calc(var(--tge) * -1) 0 0 #F0B429,inset 0 0 calc(18px * var(--tgk)) calc(2px * var(--tgk)) #F0B42959}
+html body #reelGlow .tg-spark{
+  background:radial-gradient(circle,#FFF2C8 0 max(.5px,calc(1.6px * var(--tgk))),#FFE6A000 max(1px,calc(3.4px * var(--tgk)))) 18% 0/44% 19%,
+    radial-gradient(circle,#FFE6A0 0 max(.6px,calc(2px * var(--tgk))),#F0B42900 max(1.1px,calc(3.8px * var(--tgk)))) 74% 40%/36% 23%,
+    radial-gradient(circle,#FFF6D6 0 max(.45px,calc(1.3px * var(--tgk))),#FFF6D600 max(.9px,calc(3px * var(--tgk)))) 46% 70%/28% 15%}
+/* ==== end A7-BAIT ==== */
+/* ==== A8-UI (2026-11-28, polish bar lines 2, 5, 10, 17 and the r1 rules cut-off): buy-card accents are palette colours (Night teal,
+   Bone, Watch gold, Moss, Last-tick red: edited where they are defined above), the Settings sliders are drawn like the sound panel's,
+   no native focus ring or tap flash in the panels, panel titles at the logo's finish, drawn numerals on prices and stat chips, Rules
+   page 1 fits, the crown's finial and jewel sparkles. ==== */
+/* line 17: the two Settings volume sliders, drawn (the same track and gold thumb as .sndpop .sp-r) */
+html body .st-vol{-webkit-appearance:none;appearance:none;accent-color:auto;height:28px;background:transparent;--v:50%}
+html body .st-vol::-webkit-slider-runnable-track{height:10px;border-radius:99px;background:linear-gradient(90deg,#B8841A,#F0B429 var(--v),#0D1218 var(--v));box-shadow:inset 0 2px 3px #0D1218,0 0 0 2px #3D5560}
+html body .st-vol::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-7px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 40% 35%,#FFE6A0,#F0B429 55%,#B8841A);box-shadow:0 2px 0 #0D1218}
+html body .st-vol::-moz-range-track{height:10px;border-radius:99px;background:#0D1218;box-shadow:inset 0 2px 3px #0D1218,0 0 0 2px #3D5560}
+html body .st-vol::-moz-range-progress{height:10px;border-radius:99px;background:linear-gradient(90deg,#B8841A,#F0B429)}
+html body .st-vol::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 40% 35%,#FFE6A0,#F0B429 55%,#B8841A)}
+html body .st-vol:hover::-webkit-slider-thumb{filter:brightness(1.08)}
+html body .st-vol:focus{outline:none}
+html body .st-vol:focus-visible{outline:2px solid #FFE6A0;outline-offset:2px;border-radius:99px}
+html body .sound-off .st-vol,html body .st-row:has(.st-tog:not(.on)) .st-vol{filter:grayscale(1) brightness(.75)}
+/* every other control in Settings, Rules and Features: no native focus ring, no tap flash, the house scrollbar */
+html body .sheet,html body .sheet *,html body .sndpop,html body .sndpop *{-webkit-tap-highlight-color:transparent}
+html body .sheet :focus:not(:focus-visible),html body .sndpop :focus:not(:focus-visible){outline:none}
+html body .sheet :focus-visible:not(button):not(input){outline:2px solid #FFE6A0;outline-offset:2px}
+html body .sheet [tabindex="-1"]:focus,html body .sheet .rs-slide:focus{outline:none}
+html body .sheet,html body #modalRules .rs-slide,html body #modalBuy .dtboard{scrollbar-width:thin;scrollbar-color:#B8841A transparent}
+html body .sheet ::-webkit-scrollbar{width:6px;height:6px}html body .sheet ::-webkit-scrollbar-track{background:transparent}
+html body .sheet ::-webkit-scrollbar-thumb{background:#B8841A;border:0;border-radius:6px}html body .sheet ::-webkit-scrollbar-corner{background:transparent}
+html body .sheet button{-webkit-appearance:none;appearance:none}
+/* line 10: the panel titles at the logo's finish: TimesUp Display, gold bevel, ink edge, ink drop */
+html body .sheet .sheethd h2{font-size:clamp(17px,2.9vmin,28px)!important;background:linear-gradient(180deg,#6F8794,#3D5560 55%,#2A3A46)!important;
+  box-shadow:inset 0 0 0 2px #0D1218,inset 0 2px 0 #DCD6C855,inset 0 -3px 0 #0D121888,0 2px 0 #0D1218!important;text-shadow:none!important}
+html body .sheet .sheethd h2 .a8t{position:relative;display:inline-block;letter-spacing:.04em;padding:0 .06em;
+  color:#0D1218;-webkit-text-fill-color:#0D1218;-webkit-text-stroke:.16em #0D1218;text-shadow:0 .08em 0 #0D1218}
+html body .sheet .sheethd h2 .a8t::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;pointer-events:none;
+  color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:0;text-shadow:none;
+  background:linear-gradient(180deg,#FFE6A0 10%,#F0B429 48%,#B8841A 90%);-webkit-background-clip:text;background-clip:text}
+/* line 10: drawn numerals on the Features prices and the Rules stat chips (Numerals adds .nums; the font stays when a glyph is missing) */
+html body #modalBuy #cards .cp .cs.nums{font-size:clamp(20px,3.1vmin,34px)!important;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 .05em 0 #0D1218)}
+html body #modalRules .rs-stats .st b.nums{color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;filter:drop-shadow(0 .05em 0 #0D1218)}
+html body #modalRules .rs-stats .st b.nums>i{vertical-align:-.1em}
+/* r1 review: Rules page 1 cut its stat chips at 1200x675. The logo takes only the room the words leave (it shrinks, the chips never do). */
+html body #modalRules .rs-hero .rs-in{height:100%;min-height:0;justify-content:center}
+html body #modalRules .rs-hero .rs-in>*{flex:none}
+html body #modalRules .rs-hero .rs-logo{flex:0 1 auto;min-height:56px;max-height:min(300px,100%);width:auto;max-width:min(380px,62%);height:auto;object-fit:contain;align-self:center}
+@media (max-height:520px){html body #modalRules .rs-hero .rs-note{display:none}}
+/* line 5: the crown's own parts (61-idle-fx CROWN_PARTS): the body with its finial notch, the finial, the jewel sparkles, all on a square
+   box exactly where the still is drawn (contain), so at rest they ARE the still */
+.sia[data-k=crown] .sia-c{visibility:hidden}
+.sia .sia-f{position:absolute;inset:var(--sp,3.5%);container-type:size;pointer-events:none}
+.sia .sia-f>b{position:absolute;left:50%;top:50%;width:100cqmin;height:100cqmin;transform:translate(-50%,-50%);display:block}
+.sia .sia-f img{position:absolute;inset:0;width:100%;height:100%;padding:0;border-radius:0;object-fit:fill;display:block;max-width:none}
+.sia .sia-j{position:absolute;width:13%;aspect-ratio:1;opacity:0;transform:translate(-50%,-50%);mix-blend-mode:screen;pointer-events:none;
+  background:radial-gradient(circle,#FFFFFF 0 6%,#FFE6A0cc 14%,#FFE6A000 34%),linear-gradient(0deg,#FFE6A000 44%,#FFF4D8 50%,#FFE6A000 56%),linear-gradient(90deg,#FFE6A000 44%,#FFF4D8 50%,#FFE6A000 56%)}
+
+/* ==== A8-WINS (2026-11-28, branch tu-a8-wins; three mock reviews scored 2/3, top shared cost: "you cannot read a win").
+   1. The paying line is drawn (70-director.js WinPaths): an ink-outlined gold stroke through the centres of its winning tiles,
+      a gold rivet on each, one line at a time, drawn on with a pathLength=1 dash. Over the A6 win frames, under the money plates.
+   2. The money sits on a small ink plate with a gold rim (the watches' multiplier plaque, same family) on a seam beside its line's
+      tiles, never on a face, a spins-left badge or a plaque; at least 15 px on a phone.
+   3. The spins-left badge moves into the watch's corner and the multiplier plaque lifts off the cell's bottom edge, so a watch's
+      badge never sits on the plaque of the watch above it (r3 crop-combine-plates).
+   4. A plain watch (x1) shows no plaque (10-util.js tokenText). ==== */
+#winPaths{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible}
+html.moment #winPaths,#board:has(#boardOverlay.on) #winPaths{visibility:hidden}
+#winPaths .wp path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:wpDraw var(--wpd,260ms) cubic-bezier(.4,0,.3,1) forwards}
+#winPaths .wp-ink{stroke:#0D1218;stroke-width:calc(var(--wps) * 1.75)}
+#winPaths .wp-gold{stroke:#F0B429;stroke-width:var(--wps)}
+#winPaths .wp-shine{stroke:#FFE6A0;stroke-width:calc(var(--wps) * .3);opacity:.85}
+#winPaths .wp-dots circle{fill:#F0B429;stroke:#0D1218;stroke-width:calc(var(--wps) * .38);opacity:0;animation:wpDot .16s ease-out calc(var(--wpd,260ms) * .6) forwards}
+#winPaths .wp.out{opacity:0;transition:opacity .18s ease-out}
+@keyframes wpDraw{to{stroke-dashoffset:0}}
+@keyframes wpDot{to{opacity:1}}
+.rm #winPaths .wp path,.rm #winPaths .wp-dots circle{animation:none;stroke-dashoffset:0;opacity:1}
+@media (prefers-reduced-motion:reduce){#winPaths .wp path,#winPaths .wp-dots circle{animation:none;stroke-dashoffset:0;opacity:1}}
+html body #pops .lpay.lplate{padding:.16em .36em .1em;border-radius:.3em;line-height:1;
+  background:linear-gradient(#2A3A46,#0D1218);border:max(1.5px,.08em) solid #F0B429;
+  box-shadow:0 0 0 max(1px,.05em) #0D1218,0 .08em 0 max(1px,.05em) #0D1218,0 0 .45em #0D1218cc;
+  color:#FFE6A0!important;-webkit-text-stroke:0!important;text-shadow:0 .06em 0 #0D1218!important}
+html body #pops .lpay.lplate.nums{color:transparent!important;filter:none}
+html body #pops .lpay.lplate.lpay-big,html body #pops .lpay.lplate.lpay-huge{border-color:#FFE6A0;box-shadow:0 0 0 max(1px,.05em) #0D1218,0 .08em 0 max(1px,.05em) #0D1218,0 0 .5em #F0B429aa}
+/* the badge in the watch's own corner, a little smaller; the plaque off the cell's bottom edge */
+html body .lcell .lefts{left:2%;top:3%;width:32%}
+html body .lcell .lefts b{font-size:23cqw}
+html body .bk .token{bottom:5%}
+/* ==== end A8-WINS ==== */
+
+/* ==== A8-END (2026-11-28): tier card, bonus start and end card fixes ==== */
+/* the in-board tier banner hides every board layer under it (r1: gold win frames and cat tiles showed through the painted frame) */
+.peak.painted .pk-cover{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:-2;pointer-events:none;border-radius:2.5%/3.5%;
+  background:#0D1218f5;box-shadow:0 0 .6em .25em #0D1218d9}
+/* the bonus intro's small rules line sits on its own dark slab, clear of the painted watches behind it (r1) */
+#moment.intro .ov-sub{position:relative;z-index:2;max-width:min(30em,82%);margin:.35em auto .2em;padding:.45em 1.1em .5em;line-height:1.35;
+  background:#0D1218e0;border:2px solid #3D5560;border-radius:.7em;box-shadow:0 .2em 0 #0D121899,0 0 1.4em .5em #0D1218b3;text-shadow:none}
+#moment.intro .ov-tap{position:relative;z-index:2}
+/* ==== end A8-END ==== */

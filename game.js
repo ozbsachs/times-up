@@ -84,7 +84,7 @@ const fmtMoney = units => (units / API).toLocaleString('en-US', { style: 'curren
 const fmtX = x => (+x).toLocaleString('en-US', { minimumFractionDigits: (+x >= 100 || Number.isInteger(+x)) ? 0 : 2, maximumFractionDigits: +x >= 100 ? 0 : 2 }) + 'x';   // 25,000x and 36.05x, never 25,000.00x
 const fmtPrice = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 }) + 'x';
 const fmtPlain = n => (+n).toLocaleString('en-US', { maximumFractionDigits: 2 });
-const tokenText = v => v == null || v === '' ? '' : 'x' + v;   // round 4 (streamer): every watch shows its multiplier, x1 included, on the board and in the strip   // Time's Up: a plain watch shows no number   // a plain basket has no multiplier to show: x1 is not an allowed value
+const tokenText = v => v == null || v === '' || +v === 1 ? '' : 'x' + v;   // A8-WINS (mock reviews r1 r3, and the rules): a plain watch (x1) shows no multiplier plate, on the board or anywhere else
 
 // long numbers shrink to fit their ticket instead of being cut off
 function fitText(e, text, room) { e.textContent = text; e.style.setProperty('--k', Math.min(1, room / text.length).toFixed(3)); }
@@ -1268,7 +1268,11 @@ class Reel {
   async stop(final, onImpact) {
     this.current = final.slice(); Board.stopping(this.i); if (this.held) this.release(0, true);
     if (!this.swap || this.next !== final) this.prep(final);
-    await this.swap;   // fallen out of view, the new pictures written and decoded
+    // a9 reel guard (the FRIES stuck reel, Oz 2026-11-28): no wait in a stop may hang for ever. If the fall-out or the decode never
+    // reports back, the landing pictures are written directly after 3 s and the reel lands anyway
+    let swapped = false; await Promise.race([Promise.resolve(this.swap).then(() => { swapped = true; }), sleep(3000)]);
+    if (!swapped) { trace('reelSwapLate', { r: this.i }); this._stopAll(); for (let n = 0; n < H; n++) this.set(n, final[n]); }
+    if (LOCAL_PAGE && +Q.get('breakreel') === this.i + 1) await new Promise(() => {});   // local pages only: this reel's stop never ends, to prove the round still ends and the reel is put down (stake/qa/turbo-stuck.js)
     const hang = this.hang && this.hang.shake ? this.hang : null; this.hang = null;
     if (hang && !Time.slam) {   // a teased reel holds its breath a little longer, shaking harder and sagging in, before it lets go
       hang.shake.updatePlaybackRate(1.7); const olds = [...this.anims].filter(a => a !== hang.shake);
@@ -1306,7 +1310,8 @@ class Reel {
       if (n < H) requestAnimationFrame(watch);
     };
     clearTimeout(this._restT); requestAnimationFrame(watch);
-    await Promise.all(lands.map(l => l.a.finished.catch(() => {})));
+    const longest = Math.max(...lands.map(l => { const t = l.a.effect && l.a.effect.getComputedTiming ? l.a.effect.getComputedTiming() : null; return t ? (+t.endTime || 0) : 0; }), 400);
+    await Promise.race([Promise.all(lands.map(l => l.a.finished.catch(() => {}))), sleep(longest + 2500)]);   // a9 reel guard: a landing that never finishes does not hold the reel
     for (const l of order) if (!l.done) hitCell(l);
     this._drop([...this.anims]);   // landed: the pictures rest with no animation on them
   }
@@ -1314,6 +1319,12 @@ class Reel {
 }
 
 const Board = {
+  // a9 reel guard (FRIES stuck reel, Oz 2026-11-28): the last word after every spin. Whatever went wrong on the way, no reel may still
+  // be moving once its round's reels are done: a reel that is, is put down on its symbols at once and the trace says which one.
+  settle(grid) { this.reels.forEach((x, r) => { const live = [...x.anims].filter(a => a.pending || a.playState === 'running'), notRest = !x.el.classList.contains('rest');
+    if (!live.length && !notRest) return;
+    trace('reelForced', { r, live: live.length, rest: !notRest });
+    if (grid && grid[r]) x.paint(grid[r]); else x._stopAll(); x.el.classList.add('rest'); }); },
   // a skip: everything falling right now finishes fast, in place, so the order of the reels is kept; a hanging reel stops shaking
   slam() { for (const r of this.reels) for (const a of [...r.anims]) { if (a.effect && a.effect.getTiming().iterations === Infinity) { a.cancel(); r.anims.delete(a); } else if (a.playState === 'running') a.updatePlaybackRate(6); } },
   // the board jumps a few pixels as a reel slams down: the board only, under the painted frame (a transform on the frame would carry
@@ -1755,7 +1766,7 @@ const IDLE_SYMS = ['hat', 'cat', 'crown', 'caterpillar', 'hearts', 'spades', 'cl
 const IDLE_ART = {
   hat: { fx: .5, fy: .86, part: 'cup', ms: 2300 },
   cat: { fx: .52, fy: .78, part: 'grin', ms: 3400 },
-  crown: { fx: .5, fy: .82, glint: true, gem: [.5, .52], ms: 2600 },
+  crown: { fx: .5, fy: .82, parts: 'crown', ms: 2600 },   // A8-UI: the crown no longer rocks; its heart finial bobs and a glint walks jewel to jewel (CROWN_PARTS)
   caterpillar: { fx: .52, fy: .6, ms: 2400 },
   hearts: { fx: .52, fy: .9, ms: 1900 },
   spades: { fx: .5, fy: .9, ms: 2000 },
@@ -1763,6 +1774,19 @@ const IDLE_ART = {
   diamonds: { fx: .48, fy: .9, ms: 2000 },
   hole: { fx: .53, fy: .45, ms: 2600, top: 'plate' },   // the tunnel turns and pulls in round its mouth; the stone and roots stay; top: a still layer over it (A5: the BONUS plate, part of the tile)
 };
+// A8-UI (polish bar line 5: "frame still, art moves", no rigid rock plus shine): the crown's still is split IN CODE into two clip-path
+// regions of its own char picture, so no new art: the body with a notch where the heart finial sits, and the finial alone. Together
+// they are the still pixel for pixel. The finial springs on a pivot at its own base (the seam), and a small sparkle lands on one jewel
+// after another. Coordinates are shares of the char picture (339 x 340, drawn contain, square).
+const CROWN_PARTS = {
+  notch: [39, 61, 33.8],   // finial region: x from 39% to 61%, from the top down to y 33.8% (the seam, where the heart point meets the stem)
+  pivot: [49.6, 33.8],
+  jewels: [[16.2, 38.8], [35.1, 62.4], [32.4, 76.2], [41.3, 77.3], [50.2, 77.6], [59, 77.3], [67.8, 76.2], [64.6, 62.4], [84.1, 39.1], [50.2, 56.5], [49.6, 24.4]],   // left knob, left diamond, band left to right, right diamond, right knob, big heart, finial heart
+};
+const crownParts = u => { const [l, r, b] = CROWN_PARTS.notch;
+  return `<i class="sia-f"><b><img class="sia-cb" alt="" src="${u}" style="clip-path:polygon(0 0,${l}% 0,${l}% ${b}%,${r}% ${b}%,${r}% 0,100% 0,100% 100%,0 100%)">` +
+    `<img class="sia-cf" alt="" src="${u}" style="clip-path:polygon(${l}% 0,${r}% 0,${r}% ${b}%,${l}% ${b}%);transform-origin:${CROWN_PARTS.pivot[0]}% ${CROWN_PARTS.pivot[1]}%">` +
+    CROWN_PARTS.jewels.map(([x, y], j) => `<i class="sia-j" style="left:${x}%;top:${y}%;--j:${j}"></i>`).join('') + '</b></i>'; };
 const IDLE_FX = {};
 IDLE_SYMS.forEach((k, s) => Object.defineProperty(IDLE_FX, s, { enumerable: true, get() {
   const u = n => Assets.urls[`assets/symidle/${k}-${n}.webp`], a = IDLE_ART[k];
@@ -1770,7 +1794,7 @@ IDLE_SYMS.forEach((k, s) => Object.defineProperty(IDLE_FX, s, { enumerable: true
   SymIdle.start();
   const steam = k === 'hat' ? '<svg class="sia-s" viewBox="0 0 100 100" aria-hidden="true"><g><circle cx="47" cy="9" r="3.2"/><circle cx="51" cy="5.5" r="2.4"/></g><g><circle cx="56" cy="10" r="2.6"/><circle cx="59" cy="6.6" r="1.9"/></g></svg>' : '';
   return `<i class="sia" data-k="${k}"><img class="sia-t" alt="" src="${u('tile')}"><b class="sia-w"><img class="sia-c" alt="" src="${u('char')}">` +
-    (a.part ? `<img class="sia-p" alt="" src="${u(a.part)}">` : '') + (a.glint ? `<i class="sia-g" style="--m:url('${u('char')}')"></i><i class="sia-h" style="--m:url('${u('char')}');--gx:${a.gem[0] * 100}%;--gy:${a.gem[1] * 100}%"></i>` : '') + steam + '</b>' + (a.top ? `<img class="sia-t" alt="" src="${u(a.top)}">` : '') + '</i>';
+    (a.part ? `<img class="sia-p" alt="" src="${u(a.part)}">` : '') + (a.parts === 'crown' ? crownParts(u('char')) : '') + (a.glint ? `<i class="sia-g" style="--m:url('${u('char')}')"></i><i class="sia-h" style="--m:url('${u('char')}');--gx:${a.gem[0] * 100}%;--gy:${a.gem[1] * 100}%"></i>` : '') + steam + '</b>' + (a.top ? `<img class="sia-t" alt="" src="${u(a.top)}">` : '') + '</i>';
 } }));
 
 // each move: keyframes for the character wrapper (w), the character picture (c), its part (p), the crown's glint (g) and gem (h);
@@ -1786,10 +1810,11 @@ const IDLE_MOVES = {
     w: [{ transform: 'none' }, { transform: 'none', offset: .1 }, { transform: 'translateX(3%)', offset: .45 }, { transform: 'translateX(-2%)', offset: .7 }, { transform: 'none', offset: .9 }, { transform: 'none' }],
     c: [{ opacity: 1 }, { opacity: 1, offset: .08 }, { opacity: .2, offset: .3 }, { opacity: .15, offset: .6 }, { opacity: 1, offset: .88 }, { opacity: 1 }],
   },
-  crown: {   // rocks side to side, a glint sweeps the gold, the heart gem pulses
-    w: [{ transform: 'none' }, { transform: 'rotate(-4deg)', offset: .14 }, { transform: 'rotate(3.5deg)', offset: .3 }, { transform: 'rotate(-2.5deg)', offset: .45 }, { transform: 'rotate(1.5deg)', offset: .58 }, { transform: 'none', offset: .7 }, { transform: 'none' }],
-    g: [{ backgroundPosition: '130% 0', opacity: 0 }, { backgroundPosition: '130% 0', opacity: 1, offset: .46 }, { backgroundPosition: '-30% 0', opacity: 1, offset: .82 }, { backgroundPosition: '-30% 0', opacity: 0 }],
-    h: [{ opacity: 0 }, { opacity: 0, offset: .2 }, { opacity: .9, offset: .36 }, { opacity: .2, offset: .5 }, { opacity: .9, offset: .64 }, { opacity: 0, offset: .82 }, { opacity: 0 }],
+  crown: {   // A8-UI: the crown itself holds still; the heart finial springs on its base and a sparkle walks jewel to jewel, ending on the finial
+    w: [{ transform: 'none' }, { transform: 'none' }],   // the timeline anchor only: the crown body never moves
+    f: [{ transform: 'none' }, { transform: 'none', offset: .5 }, { transform: 'translateY(-6%) scale(1.06) rotate(-10deg)', offset: .6 }, { transform: 'translateY(-3%) scale(1.03) rotate(8deg)', offset: .69 },
+      { transform: 'translateY(-1%) rotate(-4deg)', offset: .77 }, { transform: 'rotate(2deg)', offset: .85 }, { transform: 'none', offset: .92 }, { transform: 'none' }],
+    j: CROWN_PARTS.jewels.length,   // sparkles, one after another (see play)
   },
   caterpillar: {   // rears up and wriggles side to side, settles with a squash (only where his hookah clips cannot play: see CHAR_CLIP_GAP)
     w: [{ transform: 'none' }, { transform: 'scale(.97,1.08) translateY(-2%)', offset: .18 }, { transform: 'scale(.98,1.07) translateY(-2%) skewX(-5deg)', offset: .3 }, { transform: 'scale(.98,1.07) translateY(-2%) skewX(5deg)', offset: .42 },
@@ -1825,6 +1850,11 @@ const IDLE_MOVES = {
 // GUARD_CLIP_META is written by art/guards-idle/tools/pack_guards.py: frames, and the hit / flinch frame of the fight clips (24 fps).
 const GUARD_CLIP_META = {"clubs.idle-miss":{"frames":83},"clubs.idle-yawn":{"frames":83},"clubs.idle-spit":{"frames":69},"diamonds.idle-poke":{"frames":82},"diamonds.idle-feather":{"frames":83},"hearts.idle-yawn":{"frames":83},"hearts.idle-polish":{"frames":83},"spades.idle-trip":{"frames":79},"spades.idle-sneeze":{"frames":80},"hearts.fight-L":{"frames":48,"hit":9},"hearts.fight-R":{"frames":65,"hit":14},"hearts.fight-hit":{"frames":70,"flinch":4},"spades.fight-L":{"frames":83,"hit":20},"spades.fight-R":{"frames":72,"hit":17},"spades.fight-hit":{"frames":71,"flinch":2},"clubs.fight-L":{"frames":72,"hit":18},"clubs.fight-R":{"frames":73,"hit":21},"clubs.fight-hit":{"frames":81,"flinch":5},"diamonds.fight-L":{"frames":72,"hit":26},"diamonds.fight-R":{"frames":67,"hit":23},"diamonds.fight-hit":{"frames":69,"flinch":4},"caterpillar.idle-hookah":{"frames":117},"caterpillar.idle-ring":{"frames":72}};
 const GUARD_SUITS = ['hearts', 'spades', 'clubs', 'diamonds'];
+// A8-UI (polish bar line 6, Oz agreed 2026-11-28: "lows sit still at rest"): the four guards are out of the resting idle pool, clips
+// and CSS moves alike; their win clips are not touched. Every path below stays (the acted clips cost 276 credits): set GUARD_IDLE to
+// true to bring them back. ?guardidle=1 on local pages turns it on for a test run.
+const GUARD_IDLE_ON = false;   // the flag: off
+const GUARD_IDLE = GUARD_IDLE_ON || (LOCAL_PAGE && Q.get('guardidle') === '1');
 const GUARD_GAP = [14000, 26000], FIGHT_GAP = [28000, 50000], FIGHT_ODDS = .5;   // ms between guard moves anywhere on the board; fights rarer still
 // ---- The caterpillar smokes (a6, Oz 2026-11-27: "the worm needs to smoke his square up and pull a hookah out of nowhere for his idle affect").
 // Same clip route as the guards (art/cat-idle in the Time's Up project folder): a hookah pops into his hands, he puffs and blows smoke
@@ -1880,7 +1910,7 @@ const SymIdle = {
     // only a while after the board came to rest (the overlays are made when the round ends), never the same cell twice running
     // a guard only when the board-wide guard gap has run out (the lows mostly sit still)
     const ok = all.filter(el => now - el._seen > 1800 && ![...this.playing].some(p => p.el === el) && el.parentNode !== this.lastCell && this.still(el)
-      && (!GUARD_SUITS.includes(el.dataset.k) || now >= this.guardNext) && (!CHAR_CLIP_GAP[el.dataset.k] || now >= (this.charNext[el.dataset.k] || 0)));
+      && (!GUARD_SUITS.includes(el.dataset.k) || (GUARD_IDLE && now >= this.guardNext)) && (!CHAR_CLIP_GAP[el.dataset.k] || now >= (this.charNext[el.dataset.k] || 0)));
     if (!ok.length) return;
     const fresh = ok.filter(el => el.dataset.k !== this.last), from = fresh.length ? fresh : ok;
     const pick = from[Math.floor(Math.random() * from.length)];
@@ -1994,7 +2024,11 @@ const SymIdle = {
     el.classList.add('on'); im.classList.add('sia-hide');
     trace('symIdle', { k });
     const o = { duration: a.ms, easing: 'ease-in-out', fill: 'both' }, go = (sel, kf) => { const e = el.querySelector(sel); if (e && kf) p.anims.push(e.animate(kf, o)); };
-    go('.sia-w', m.w); go('.sia-c', m.c); go('.sia-p', m.p); go('.sia-g', m.g); go('.sia-h', m.h);
+    go('.sia-w', m.w); go('.sia-c', m.c); go('.sia-p', m.p); go('.sia-g', m.g); go('.sia-h', m.h); go('.sia-cf', m.f);
+    if (m.j) el.querySelectorAll('.sia-j').forEach((e, j) => { const t = .06 + j * (.5 / m.j);   // the sparkle walks across in the first half, the finial springs after it
+      p.anims.push(e.animate([{ opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)' }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(0deg)', offset: t },
+        { opacity: 1, transform: 'translate(-50%,-50%) scale(1) rotate(45deg)', offset: t + .04 }, { opacity: 0, transform: 'translate(-50%,-50%) scale(.3) rotate(90deg)', offset: Math.min(.98, t + .1) },
+        { opacity: 0, transform: 'translate(-50%,-50%) scale(.2) rotate(90deg)' }], o)); });
     if (m.s) el.querySelectorAll('.sia-s g').forEach((g, j) => p.anims.push(g.animate([{ transform: 'translateY(0)', opacity: 0 }, { opacity: 0, offset: .52 + j * .06 }, { opacity: .9, offset: .64 + j * .06 }, { transform: 'translateY(-9%)', opacity: 0 }], o)));
     p.anims[0].finished.then(() => this.done(p), () => this.done(p));
   },
@@ -2050,7 +2084,14 @@ const Layout = (() => {
   const reachIn = (r, y0, y1) => { const f0 = (y0 - r.top) / r.rh, f1 = (y1 - r.top) / r.rh; return f1 <= 0 || f0 >= 1 ? -1e9 : r.tx + reachOf(f0, f1) * r.tw; };
   const minFrameX = (r, fy, fw, fh) => Math.max(reachIn(r, fy, fy + OPB * fh) - SIDE * fw * 0.6, reachIn(r, fy + OPB * fh, fy + fh) - (SIDE + CELLW * 0.5) * fw);
   const px = v => v.toFixed(1) + 'px';
-  function box(id, x, y, w, h) { const e = $(id); if (!e) return; const s = e.style; s.position = 'fixed'; s.left = px(x); s.top = px(y); s.width = px(w); s.height = px(h); s.margin = '0'; s.transform = ''; e.dataset.laid = '1'; }
+  // a7 (Oz: "make sure we support super widescreens"): the game is laid out in a stage no wider than MAXAR x its height, centred;
+  // OX is that stage's left edge on screen. The forest background still covers the whole window.
+  const MAXAR = 2.1; let OX = 0;
+  // a7 (Oz, phone: "the symbols are very small ... times up thing is also super tiny"): portrait Petrik a step smaller (was 1.05 of the
+  // board's height) so the logo beside him can be drawn bigger
+  // and the stone frame drawn 12% taller there, so a cell is about square (the width-bound board left its symbols height-bound)
+  const PH_RABBIT = 0.56, PH_TALL = 1.12;
+  function box(id, x, y, w, h) { const e = $(id); if (!e) return; const s = e.style; s.position = 'fixed'; s.left = px(x + OX); s.top = px(y); s.width = px(w); s.height = px(h); s.margin = '0'; s.transform = ''; e.dataset.laid = '1'; }
   // centre (cx, cy), height h, width from the art's shape
   const put = (id, art, cx, cy, h) => { const w = h * asp(art); box(id, cx - w / 2, cy - h / 2, w, h); };
   const buyOn = () => { const b = $('btnBuy'); return b && !b.hidden; };
@@ -2073,7 +2114,8 @@ const Layout = (() => {
   const textH = (L, N) => Math.ceil(L * 1.2 + N * 1.15);
   let last = null;
   function apply() {
-    const Wd = innerWidth, Hd = innerHeight; if (!Wd || !Hd) return;
+    const W0 = innerWidth, Hd = innerHeight; if (!W0 || !Hd) return;
+    const Wd = Math.min(W0, Math.round(Hd * MAXAR)); OX = Math.round((W0 - Wd) / 2);
     const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
     const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
     let Fx, Fy, Fw, Fh, Rb, spinH;
@@ -2138,9 +2180,9 @@ const Layout = (() => {
       const SP = Math.round(S0 * 1.14), S = SP, SB = S0;   // A5-UI: the row is as tall as the bigger Spin; the Features stone keeps S0
       spinH = SP;
       let fw = Wd - 2 * Math.max(2, m * 0.25), rh, sink, fh;
-      for (;;) { fh = fw / FR; sink = TOPB * fh * 0.45;
-        const above = Hd - 2 * m - fh - g - tH - g - S; rh = Math.min(1.05 * fh, (above + sink) / SOLE);
-        if (rh >= MIN_Q * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
+      for (;;) { fh = fw / FR * PH_TALL; sink = TOPB * fh * 0.45;
+        const above = Hd - 2 * m - fh - g - tH - g - S; rh = Math.min(PH_RABBIT * fh, (above + sink) / SOLE);
+        if (rh >= PH_RABBIT * fh * 0.9 || fw < Wd * 0.7) break; fw -= 2; }
       const total = rh * SOLE - sink + fh + g + tH + g + S, y0 = m + Math.max(0, (Hd - 2 * m - total) / 2);
       Fw = fw; Fh = fh; Fx = (Wd - fw) / 2; Fy = y0 + rh * SOLE - sink;
       Rb = rabbitBox(rh, Fy + sink, Math.max(m, Fx + SIDE * fw * 0.15));
@@ -2174,19 +2216,19 @@ const Layout = (() => {
         return null; };
       let best = fit(r); if (alt) { const b = fit(alt); if (b && (!best || b.h > best.h * 1.15)) best = b; }
       const lh = best ? best.h : 0;
-      if (r) { const rs = document.documentElement.style; rs.setProperty('--lx', px(r[0])); rs.setProperty('--ly', px(r[1])); rs.setProperty('--lw', px(r[2])); rs.setProperty('--lh', px(r[3])); }   // portrait: the bonus bar takes this spot
+      if (r) { const rs = document.documentElement.style; rs.setProperty('--lx', px(r[0] + OX)); rs.setProperty('--ly', px(r[1])); rs.setProperty('--lw', px(r[2])); rs.setProperty('--lh', px(r[3])); }   // portrait: the bonus bar takes this spot
       if (lg) { const on = !!lg.getAttribute('src') && !!best; lg.hidden = !on; document.documentElement.classList.toggle('sidelogo', on);
-        if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(best.x)};top:${px(best.y)};width:${px(lw)};height:${px(lh)}`; } } }
+        if (on) { const lw = lh * LA; lg.style.cssText = `position:fixed;left:${px(best.x + OX)};top:${px(best.y)};width:${px(lw)};height:${px(lh)}`; } } }
     box('hank', Rb.tx, Rb.top, Rb.tw, Rb.rh);
     // the background covers the window; the forest's clearing sits behind the board
-    const bs = Math.max(Wd / IM.background[0], Hd / IM.background[1]), bw = IM.background[0] * bs, bh = IM.background[1] * bs;
-    const bx = (Wd - bw) * (mode === 'landscape' ? 0.5 : 0.42), by = (Hd - bh) / 2;
+    const bs = Math.max(W0 / IM.background[0], Hd / IM.background[1]), bw = IM.background[0] * bs, bh = IM.background[1] * bs;
+    const bx = (W0 - bw) * (mode === 'landscape' ? 0.5 : 0.42), by = (Hd - bh) / 2;
     document.querySelectorAll('.bg').forEach(b => { b.style.backgroundSize = `${px(bw)} ${px(bh)}`; b.style.backgroundPosition = `${px(bx)} ${px(by)}`; });
     const fx = $('bgfx'); if (fx) fx.style.cssText = `left:${px(bx)};top:${px(by)};width:${px(bw)};height:${px(bh)}`;
     const R = v => Math.round(v), cw = Fw * OPEN[2] / FRW / 5, ch = Fh * OPEN[3] / FRH / 4;
     document.documentElement.dataset.layout = mode;
     document.documentElement.style.setProperty('--cell', px(Math.min(cw, ch)));
-    last = { mode, viewport: [Wd, Hd], boardRect: [Fx, Fy, Fw, Fh], symbolPx: R(Math.min(cw, ch) * 0.93), cellPx: [R(cw), R(ch)], boardPx: [R(Fw), R(Fh)], rabbitPx: R(Rb.fig), rabbitFacePx: R(Rb.fig * FACE), spinPx: R(spinH),
+    last = { mode, viewport: [W0, Hd], stage: [OX, Wd], boardRect: [Fx + OX, Fy, Fw, Fh], symbolPx: R(Math.min(cw, ch) * 0.93), cellPx: [R(cw), R(ch)], boardPx: [R(Fw), R(Fh)], rabbitPx: R(Rb.fig), rabbitFacePx: R(Rb.fig * FACE), spinPx: R(spinH),
       smallBtnPx: R(($('btnRules') || {}).offsetHeight || 0), platePx: R(($('betTicket') || {}).offsetHeight || 0) };
     if (typeof hudFit === 'function') hudFit();
     return last;
@@ -2283,6 +2325,13 @@ const showsCents = x => dollars(x) !== '$0.00';
 // on a tier win the final figure belongs to the count-up: nothing may show it first
 // a base-game tier win keeps its total for the tier card; a free spin always counts into the bar's Total and WIN, the last one too (Gate 5)
 const spoils = (spin, isFree) => !isFree && !!Show.tier && spin.total >= Show.finalX;
+// a8 (mock reviews r1, r2: "the header Total and the WIN box already show the final number before the card counts up"): in a bonus
+// that ends on a tier card, the free spin that reaches the final total does not count into the bar's Total or WIN. Its lines still
+// pop their own money; the total arrives on the tier card, which counts on from the figure the bar was showing.
+const holdsFinal = (spin, isFree) => isFree && !!Show.tier && spin.total >= Show.finalX;
+// a8 (r1: "the count jumps $10.58 to $22.19"): every count-up reads at most 50 ms of clock per frame, so a slow frame (a tier switch,
+// a decode) pauses the count for that frame instead of jumping it
+const countDt = (now, last) => Math.min(50, Math.max(0, now - last));
 
 // The WIN box and the bonus bar's Total are one figure, painted together, so they agree at every moment (Gate 5: the bar said
 // "Total 0x" while WIN already showed money).
@@ -2295,7 +2344,7 @@ const Meter = {
   // mid-count speeds this count up too (it used to fix its length when it started)
   to(x, ms = 320, always) { if ((!always && Show.tier && x >= Show.finalX) || x === this.shown) return Promise.resolve();
     const from = this.shown; this.shown = x; const tok = ++this.tok; let k = 0, last = performance.now();
-    return new Promise(done => { const step = () => { if (tok !== this.tok) return done(); const now = performance.now(); k = ms > 0 ? Math.min(1, k + (now - last) * rate() / ms) : 1; last = now; this.paint(dollars(k === 1 ? x : from + (x - from) * k * (2 - k))); if (k < 1) requestAnimationFrame(step); else done(); }; step(); }); },
+    return new Promise(done => { const step = () => { if (tok !== this.tok) return done(); const now = performance.now(); k = ms > 0 ? Math.min(1, k + countDt(now, last) * rate() / ms) : 1; last = now; this.paint(dollars(k === 1 ? x : from + (x - from) * k * (2 - k))); if (k < 1) requestAnimationFrame(step); else done(); }; step(); }); },
   reset() { this.shown = 0; this.set('$0.00'); },
 };
 
@@ -2381,6 +2430,9 @@ const Glow = {
     let g = this.el; if (!g) { g = this.el = el('div', '', '<i class="tg-pour"></i><i class="tg-sweep"></i><i class="tg-spark"></i><i class="tg-cap"></i>'); g.id = 'reelGlow'; }
     const host = reel.el.parentNode; if (g.parentNode !== host) host.appendChild(g);
     g.style.left = reel.el.offsetLeft + 'px'; g.style.width = reel.el.offsetWidth + 'px';
+    // a7 bait: the pour was drawn in fixed pixels for a laptop reel (about 210 px wide), so on a phone reel (about 67 px) the edges,
+    // halo and sparks came out three times too heavy. --tgk is this reel's width over the laptop one; the A7-BAIT block scales by it.
+    g.style.setProperty('--tgk', Math.max(.25, Math.min(1.6, reel.el.offsetWidth / 210)).toFixed(3));
     g.classList.remove('out'); void g.offsetWidth; g.classList.add('on');
     trace('glow', reel.el.offsetLeft);
   },
@@ -2395,7 +2447,15 @@ const Antic = {
   off() { const f = $('boardFrame'); if (f) f.classList.remove('antic', 'antic2'); },
 };
 const teaseOpen = (r, bags) => !LottoMode || r <= 2 || (LottoMode === 'MYSTERY' && r === 4 && bags === 4);
+// a9 reel guard (FRIES stuck reel, Oz 2026-11-28): however the spin goes, every reel ends down on its symbols, and no landing
+// that never reports back can hold the round for ever (8 real seconds, then Board.settle puts the reels down)
+const reelsDone = (stops, why) => { let late = false; return Promise.race([Promise.all(stops), sleep(8000).then(() => { late = true; })]).then(() => { if (late) trace('reelsTimeout', { n: stops.length, why }); }); };
 async function playReels(spin, isFree) {
+  try { return await playReelsRun(spin, isFree); }
+  catch (e) { trace('reelsError', String((e && e.stack) || e).slice(0, 300)); throw e; }
+  finally { Board.settle(spin.grid); }
+}
+async function playReelsRun(spin, isFree) {
   Time.slam = false;   // a skip lasts for the spin it was pressed in: the next spin of a Rush plays at its own pace again (Oz 2026-11-18)
   trace('reels', { kind: spin.kind, i: spin.i, bags: spin.bags });
   Board.resetFx();
@@ -2413,18 +2473,18 @@ async function playReels(spin, isFree) {
     const reel = Board.reels[r];
     // reels land left to right, always: a teased reel crawls in slowly, so the reels after it wait until it is down
     // (on Bag Or Nothing only reel 3 is teased, and reel 4 was landing first: Oz 2026-11-19)
-    if (crawling) { await crawling; crawling = null;
+    if (crawling) { await reelsDone([crawling], 'crawl'); crawling = null;
       // Bag Or Nothing and Mystery Bag: the glowing reel just landed without its Bag. Nothing is left to hope for, so the rest of the
       // board comes down at once and the game moves on (Oz 2026-11-20: "if it does not get it right away just make it go fast")
       if (LottoMode && !teaseOpen(r, bagsSoFar) && spin.kind === 'bait') { rushOut = true; Time.slam = true; Board.slam(); Hank.idle(); say(''); } }
     const teasedBefore = teases;
     if (r === R - 1 && isBigOrder(spin)) {
-      await Promise.all(stops);
+      await reelsDone(stops, 'takeover');
       takeover = await bigOrderTakeover();
     } else if (!isFree && bagsSoFar >= 2 && spin.i !== -1 && teaseOpen(r, bagsSoFar)) {   // a bought Lunch or Dinner spin-in (i -1) already paid for its Rush: no tease
       // two Bags showing and reels still to come: Hank holds his breath and the next reel crawls
       Board.holdAfter(r);   // the reels after the tease keep their pictures until their own stop
-      await Promise.all(stops);   // the Bag that set this off has to be on the board first
+      await reelsDone(stops, 'tease');   // the Bag that set this off has to be on the board first
       if (!teases && !Time.slam && !Time.hold) Hank.play('bait');   // the near trigger has happened: two Rabbit Holes are down   // a skipped or held spin has no time for his nervous look: he stays as he is
       trace('tease', { atReel: r, bags: bagsSoFar });
       say(`${holesWord(bagsSoFar)}. Come on...`); Sfx.tease(teases++);
@@ -2448,7 +2508,7 @@ async function playReels(spin, isFree) {
     }));
     if (teases > teasedBefore) crawling = stops[stops.length - 1];
   }
-  await Promise.all(stops);
+  await reelsDone(stops, 'end');
   stopBed();
   Board.reels.forEach(x => x.items.slice(0, 4).forEach(i => i.classList.remove('s-bag')));
   Glow.off(); Antic.off();
@@ -2639,8 +2699,8 @@ function popCells(w, k = .2) {
 const POP = { life: 2400, calmLife: 3400, gap: 260, calmGap: 380, gapMany: 170, calmGapMany: 240, max: 8, wait: 110 };   // wait: a pop holds back that long (invisible) so one it replaces has gone first
 const LinePops = {
   live: [], tok: 0,
-  layer() { let L = $('pops'); if (!L) { L = el('div', ''); L.id = 'pops'; L.setAttribute('aria-hidden', 'true'); $('board').appendChild(L); } return L; },
-  clear() { this.tok++; for (const p of this.live) { p.a && p.a.cancel(); p.n.remove(); } this.live = []; const L = $('pops'); if (L) L.innerHTML = ''; },
+  layer() { let L = $('pops'); if (!L) { L = el('div', ''); L.id = 'pops'; L.setAttribute('aria-hidden', 'true'); $('board').appendChild(L); } WinPaths.layer(); return L; },
+  clear() { this.tok++; for (const p of this.live) { p.a && p.a.cancel(); p.n.remove(); } this.live = []; const L = $('pops'); if (L) L.innerHTML = ''; WinPaths.clear(); },
   async show(order, hidePay) {
     const tok = ++this.tok; if (hidePay) return;
     const list = order.filter(w => showsCents(w.pay)).slice(0, POP.max); trace('pops', { n: list.length });
@@ -2651,35 +2711,81 @@ const LinePops = {
     }
   },
   _retire(p) { const i = this.live.indexOf(p); if (i < 0) return; this.live.splice(i, 1); p.n.dataset.retired = '1'; p.a && p.a.pause(); p.n.animate([{ opacity: getComputedStyle(p.n).opacity }, { opacity: 0 }], { duration: 90, fill: 'forwards' }).finished.then(() => p.n.remove(), () => p.n.remove()); },
+  // A8-WINS: what a money plate must keep off, in board pixels: every live spins-left badge and every multiplier plaque on show
+  _guards(bd, W) {
+    const B = bd.getBoundingClientRect(), sx = B.width / W || 1, box = e => { const r = e.getBoundingClientRect(); return { l: (r.left - B.left) / sx - 3, t: (r.top - B.top) / sx - 3, r: (r.right - B.left) / sx + 3, b: (r.bottom - B.top) / sx + 3 }; };
+    const shown = e => { const s = getComputedStyle(e); return s.display !== 'none' && s.visibility !== 'hidden' && e.getBoundingClientRect().width > 0; };
+    return [...document.querySelectorAll('#leftsLayer .lcell.timed:not(.vanish):not(.expiring) .lefts')].filter(e => e.textContent && shown(e))
+      .concat([...document.querySelectorAll('#baskets .bk:not(.vanish) .token')].filter(e => !e.classList.contains('blank') && shown(e))).map(box);
+  },
+  // A8-WINS (mock reviews r1 r2 r3: "you cannot read a win", "tiny grey $0.16 on a phone", "the amount covers the symbol", "$3.00
+  // reads 3.00 under the badge"): the money sits on a small ink plate with a gold rim at the end of its line, on the seams between
+  // tiles, never on a spins-left badge, a multiplier plaque or another plate, and as little as it can on a face (a winning face
+  // counts double). At least 15 px on a phone. It stamps on and holds still (the old rise drifted it onto the faces).
   one(w, many) {
     const L = this.layer(), bd = $('board'), W = bd.clientWidth, Ht = bd.clientHeight; if (!W || !Ht) return;
     const cw = W / R, ch = Ht / H, k = Math.max(0, Math.min(5, Math.log10(Math.max(0.1, w.pay)) + 1));   // 0.1x .. 10,000x+
-    const size = Math.min(cw, ch) * (0.27 + 0.06 * k) * (many > 4 ? .82 : 1), tier = w.pay >= 100 ? 'huge' : w.pay >= 20 ? 'big' : w.pay >= 2 ? 'mid' : 'small';
-    const n = el('div', 'lpay lpay-' + tier); n.textContent = dollars(w.pay); n.style.fontSize = size + 'px'; n.style.visibility = 'hidden'; L.appendChild(n);
+    const size = Math.max(15, Math.min(cw, ch) * (0.19 + 0.035 * k) * (many > 4 ? .88 : 1)), tier = w.pay >= 100 ? 'huge' : w.pay >= 20 ? 'big' : w.pay >= 2 ? 'mid' : 'small';
+    const n = el('div', 'lpay lplate lpay-' + tier); n.textContent = dollars(w.pay); n.style.fontSize = size + 'px'; n.style.visibility = 'hidden'; L.appendChild(n);
     if (typeof Numerals !== 'undefined') Numerals.paint(n);
-    const bw = n.offsetWidth, bh = n.offsetHeight, rise = ch * .16;
-    // each of the line's cells is a spot (the pop sits a little above the cell's middle, inside the board); clear spots first,
-    // then the one whose overlap with the pops on screen is smallest
-    const rectAt = ([r, h]) => { const x = Math.max(bw / 2 + 2, Math.min(W - bw / 2 - 2, (r + .5) * cw)), y = Math.max(bh / 2 + 2, Math.min(Ht - bh / 2 - 2, (h + .5) * ch - rise)); return { x, y, l: x - bw / 2, t: y - bh / 2, r: x + bw / 2, b: y + bh / 2 }; };
+    const bw = n.offsetWidth, bh = n.offsetHeight;
+    const cells = w.cells.slice().sort((a, b) => a[0] - b[0]), guards = this._guards(bd, W), win = new Set(w.cells.map(c => c[0] + ':' + c[1]));
     const over = (q, o) => Math.max(0, Math.min(q.r, o.r) - Math.max(q.l, o.l)) * Math.max(0, Math.min(q.b, o.b) - Math.max(q.t, o.t));
-    const mid = Math.floor((w.cells.length - 1) / 2), cells = w.cells.slice().sort((a, b) => Math.abs(w.cells.indexOf(a) - mid) - Math.abs(w.cells.indexOf(b) - mid));
-    let best = null; for (const c of cells) { const q = rectAt(c), o = this.live.reduce((s, p) => s + over(q, p.q), 0); if (!best || o < best.o) best = { q, o }; if (!o) break; }
+    const rectAt = (x, y) => { x = Math.max(bw / 2 + 2, Math.min(W - bw / 2 - 2, x)); y = Math.max(bh / 2 + 2, Math.min(Ht - bh / 2 - 2, y)); return { x, y, l: x - bw / 2, t: y - bh / 2, r: x + bw / 2, b: y + bh / 2 }; };
+    // the spots: the seams and corners round the line's last tile first (the end of the line), then round the others, right to left
+    const spots = []; for (let i = cells.length - 1; i >= 0; i--) { const [r, h] = cells[i];
+      for (const [dx, dy] of [[1, .5], [1, 1], [1, 0], [.5, 1], [.5, 0], [0, 1], [0, 0], [0, .5]]) spots.push({ x: (r + dx) * cw, y: (h + dy) * ch, from: cells[i] }); }
+    const faces = []; for (let r = 0; r < R; r++) for (let h = 0; h < H; h++) faces.push({ l: (r + .2) * cw, t: (h + .2) * ch, r: (r + .8) * cw, b: (h + .8) * ch, k: win.has(r + ':' + h) ? 2 : 1 });
+    let best = null;
+    spots.forEach((s, i) => { const q = rectAt(s.x, s.y); let c = i * cw * ch * .004;
+      for (const g of guards) c += over(q, g) * 40;
+      for (const p of this.live) c += over(q, p.q) * 400;
+      for (const f of faces) c += over(q, f) * f.k;
+      if (!best || c < best.c) best = { q, c, from: s.from }; });
     for (const p of this.live.slice()) if (over(best.q, p.q) > 0) this._retire(p);   // never two amounts on top of each other
-    n.style.left = best.q.x + 'px'; n.style.top = (best.q.y + rise) + 'px'; n.style.visibility = '';
+    n.style.left = best.q.x + 'px'; n.style.top = best.q.y + 'px'; n.style.visibility = '';
+    WinPaths.draw(cells, best.from, best.q, cw, ch, W, Ht, many);
     const L0 = calm(POP.calmLife, POP.life), life = L0 / Math.max(rate(), .5), pin = { n, q: best.q }, w0 = POP.wait / L0;
     pin.a = n.animate([
-      { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0 },
-      { transform: 'translate(-50%,-50%) scale(.5)', opacity: 0, offset: w0 },
-      { transform: `translate(-50%,calc(-50% - ${rise * .35}px)) scale(1.14)`, opacity: 1, offset: w0 + .06 },
-      { transform: `translate(-50%,calc(-50% - ${rise * .8}px)) scale(.97)`, opacity: 1, offset: w0 + .11 },
-      { transform: `translate(-50%,calc(-50% - ${rise}px)) scale(1)`, opacity: 1, offset: w0 + .17 },
-      { transform: `translate(-50%,calc(-50% - ${rise * 1.25}px)) scale(1)`, opacity: 1, offset: .86 },
-      { transform: `translate(-50%,calc(-50% - ${rise * 1.5}px)) scale(1.04)`, opacity: 0 }], { duration: life, easing: 'ease-out', fill: 'forwards' });
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 },
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0, offset: w0 },
+      { transform: 'translate(-50%,-50%) scale(1.16)', opacity: 1, offset: w0 + .05 },
+      { transform: 'translate(-50%,-50%) scale(.96)', opacity: 1, offset: w0 + .09 },
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: w0 + .13 },
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .9 },
+      { transform: 'translate(-50%,-50%) scale(.96)', opacity: 0 }], { duration: life, easing: 'ease-out', fill: 'forwards' });
     this.live.push(pin);
     pin.a.finished.then(() => { const i = this.live.indexOf(pin); if (i >= 0) this.live.splice(i, 1); n.remove(); }, () => {});
     if (many > 1 && !RM && many <= 5) popCells(w, .08);   // a big board of lines pops its money without the bounce (frame budget at CPU 4x)
-    if (!RM && (tier === 'big' || tier === 'huge')) { const r = bd.getBoundingClientRect(); FX.burst(r.left + best.q.x, r.top + best.q.y, 'spark', tier === 'huge' ? 14 : 9); }
-    trace('pop', { line: w.line, text: n.textContent });
+    if (!RM && (tier === 'big' || tier === 'huge')) { const r = bd.getBoundingClientRect(), sx = r.width / W || 1; FX.burst(r.left + best.q.x * sx, r.top + best.q.y * sx, 'spark', tier === 'huge' ? 14 : 9); }
+    trace('pop', { line: w.line, text: n.textContent, at: [Math.round(best.q.x), Math.round(best.q.y)], cost: Math.round(best.c) });
+  },
+};
+// A8-WINS (mock reviews: "no line is drawn, you cannot tell which symbols made which win"): the paying line is drawn on the board,
+// one line at a time, as an ink-outlined gold stroke through the centres of its winning tiles (from the left edge of its first
+// tile), with a short leader to its money plate and a gold rivet on each winning tile. It draws on in about a quarter of a second
+// (0.15 s in Turbo) while its plate stamps on, inside the gap the lines already had, so the pacing does not change; when the next
+// line takes its turn the last path fades. One SVG over the win frames and under the plates (#winPaths in #board), pathLength=1
+// dash draw-on in CSS (tu-skin.css A8-WINS), no per-frame JS. Cleared with the pops when the next spin starts.
+// Oz 2026-11-28: "No lines, rest only" (round 4 took the line strokes out and that stands): the paths stay in the code, off.
+const WIN_PATHS_ON = false;
+const WinPaths = {
+  layer() { let L = $('winPaths'); if (!L) { L = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); L.id = 'winPaths'; L.setAttribute('aria-hidden', 'true'); const bd = $('board'), p = $('pops'); bd.insertBefore(L, p && p.parentNode === bd ? p : null); } return L; },
+  clear() { const L = $('winPaths'); if (L) L.innerHTML = ''; },
+  draw(cells, from, q, cw, ch, W, Ht, many) {
+    if (!WIN_PATHS_ON) return;
+    const L = this.layer(); L.setAttribute('viewBox', `0 0 ${W} ${Ht}`);
+    for (const g of L.querySelectorAll('.wp:not(.out)')) { g.classList.add('out'); setTimeout(() => g.remove(), 220); }
+    const c = ([r, h]) => [(r + .5) * cw, (h + .5) * ch], pts = cells.map(c);
+    pts.unshift([cells[0][0] * cw + cw * .06, pts[0][1]]);
+    const f = c(from); if (Math.hypot(q.x - f[0], q.y - f[1]) > 2) { const i = cells.indexOf(from); pts.splice(i + 2, 0, ...(i === cells.length - 1 ? [[q.x, q.y]] : [[q.x, q.y], f])); }   // the leader: out to the plate and back onto the line
+    const d = 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L');
+    const s = Math.max(3.5, Math.min(cw, ch) * .07), ms = Math.round(calm(260, 150) / Math.max(rate(), .5));
+    const dots = cells.map(cc => { const [x, y] = c(cc); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(s * .7).toFixed(1)}"/>`; }).join('');
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'wp'); g.style.setProperty('--wpd', ms + 'ms'); g.style.setProperty('--wps', s.toFixed(1) + 'px');
+    g.innerHTML = `<path class="wp-ink" d="${d}" pathLength="1"/><path class="wp-gold" d="${d}" pathLength="1"/><path class="wp-shine" d="${d}" pathLength="1"/><g class="wp-dots">${dots}</g>`;
+    L.appendChild(g);
+    trace('winPath', { cells: cells.map(x => x.join(':')), ms });
   },
 };
 
@@ -2730,11 +2836,13 @@ async function showWins(spin, isFree) {
   lineLabel(order.length > 1 ? linesLabelHtml(spin, true) : lineLabelHtml(order[0], true));
   await wait(300);
   await comboMulti(spin);
-  const peak = isFree && spin.pay >= PEAK_X && !Time.hold;   // the bonus peak: one free spin worth 20x or more gets its tier banner (art pass)
+  const held = holdsFinal(spin, isFree);   // a8: the total this spin reaches belongs to the tier card that follows
+  const peak = isFree && spin.pay >= PEAK_X && !Time.hold && !held;   // a8: no peak banner on the spin that reaches the final total (the tier card follows, and a peak above the card's opening tier read backwards)
   Sfx.line(); if (!peak) LinePops.show(order, hidePay);   // each line's money pops up over its own symbols and sits about 2 s (no pops under the peak banner)
   lineLabel(order.length > 1 ? linesLabelHtml(spin, hidePay) : lineLabelHtml(order[0], hidePay));
   if (peak) await Promise.all([peakBanner(spin), Meter.to(base + spin.pay, calm(1600, 900), true)]);
-  else await Meter.to(base + spin.pay, meterMs(spin.pay), isFree);   // a5: the count's length follows the win's size
+  else if (!held) await Meter.to(base + spin.pay, meterMs(spin.pay), isFree);   // a5: the count's length follows the win's size
+  else await wait(meterMs(spin.pay));   // a8: the same beat, with no number moving
   trace('winCounted', { total: spin.total, text: Meter.text });
   if (isFree) { await wait(calm(950, 500)); return; }   // the timers tick about 0.95 s after the win has landed (a5: was 0.5 s, Gate 5 had cut it from 3 s)
   if (!big) { await wait(calm(450, 200)); return; }   // pocket change in the base game: the last clips finish under the next press
@@ -2760,7 +2868,7 @@ async function comboMulti(spin) {
     trace('combo', { line: w.line, mult: w.mult, parts: ws.map(b => b.value) });
     for (const b of ws) {
       const r = b.token.getBoundingClientRect(), from = r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : Board.cellCenter(b.r, b.h);
-      if (lent.includes(b)) continue;   // a watch on two combos sends its number to one only
+      if (lent.includes(b) || !tokenText(b.value)) continue;   // a watch on two combos sends its number to one only; a plain watch has no number to send (A8-WINS)
       b.token.classList.add('lent'); lent.push(b);   // its plaque leaves with its chip: one number per watch at any moment (round 3: "x1 x15")
       const c = el('div', 'combo-chip'); c.dataset.from = b.r + ':' + b.h; c.textContent = 'x' + b.value; c.style.fontSize = at.h * .26 + 'px'; c.style.left = from.x + 'px'; c.style.top = from.y + 'px'; fly.appendChild(c); made.push(c);
       c.animate([{ transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }, { transform: `translate(calc(-50% + ${at.x - from.x}px),calc(-50% + ${at.y - from.y}px)) scale(1.25)`, opacity: 1, offset: .85 }, { transform: `translate(calc(-50% + ${at.x - from.x}px),calc(-50% + ${at.y - from.y}px)) scale(.6)`, opacity: 0 }], { duration: d, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' });
@@ -2769,7 +2877,7 @@ async function comboMulti(spin) {
   await wait(360);
   for (const { w, ws, at } of combos) {
     const k = Math.max(0, Math.min(3, Math.log10(w.mult)));
-    const p = el('div', 'combo', `<small>${ws.map(b => 'x' + b.value).join(' + ')}</small><b>x${w.mult}</b>`);
+    const p = el('div', 'combo', `<small>${ws.map(b => tokenText(b.value) || '1').join(' + ')}</small><b>x${w.mult}</b>`);
     p.style.fontSize = at.h * (.4 + .12 * k) + 'px'; p.style.left = at.x + 'px'; p.style.top = at.y + 'px'; fly.appendChild(p); made.push(p); Numerals.paint(p.querySelector('b'));
     p.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.18)', opacity: 1, offset: .55 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 300 / Math.max(rate(), .5), easing: 'ease-out', fill: 'forwards' });
     FX.burst(at.x, at.y, 'spark', 14);
@@ -2833,7 +2941,7 @@ async function rushIntro(rush) {
 
 async function freeSpin(spin, rush, runningX) {
   // the bar's Total is the WIN box's own figure (Meter paints both), so the two never disagree
-  rushbar(`<span class="rn">${esc(bonusName(rush))}</span><span class="rs">Spin <b>${+spin.spin}</b> of ${+spin.of}</span><span>Total <b id="rbTotal">${esc(Meter.text)}</b></span><span class="wstrip empty" id="wstrip" aria-hidden="true"></span>`);
+  rushbar(`<span class="rn">${esc(bonusName(rush))}</span><span class="rs">Spin <b>${+spin.spin}</b> of ${+spin.of}</span><span>Total <b id="rbTotal">${esc(Meter.text)}</b></span>`);   // a7 (Oz): no watch strip, the bar keeps the bonus name, spin count and total
   trace('free', { spin: spin.spin, of: spin.of, tier: spin.tier, carried: (spin.carried || []).length });
   if (spin.carried) Board.reconcile(spin.carried);   // the watches still ticking from the last spin (already ticked down on screen)
   Strip.newSpin(); Strip.draw();
@@ -2845,7 +2953,7 @@ async function freeSpin(spin, rush, runningX) {
   await runToss(spin);
   Board.reconcile(spin.baskets);
   await showWins(spin, true);
-  await Meter.to(spin.total, 320, true);
+  if (!holdsFinal(spin, true)) await Meter.to(spin.total, 320, true);
   await tickDown(spin);
   if (spin.lines.length) Board.resetFx();
   await wait(spin.lines.length ? calm(380, 80) : calm(440, 230));   // a5: a calmer beat between free spins (was 0.08 or 0.23 s)
@@ -2919,6 +3027,10 @@ async function animateRound(round) {
     const vs = need.map(n => Hank.vids[n]).filter(Boolean); vs.forEach(v => { v.used = performance.now(); });   // marked as just used, or the budget trim releases one while the other decodes
     if (vs.length) await Promise.race([Promise.all(vs.map(v => v.load())), sleep(600)]); }
   for (const [c, need] of [['joy', !!Show.tier || !!st.rush || st.total >= 10], ['bigwin', !!Show.tier || !!st.rush || st.total >= 5], ['max', !!st.capped], ['flinch', !!st.rush], ['bait', st.spins.some(s => s.bags >= 2)]]) if (need) Hank.lazy(c);
+  // a7 bait, iPhone (sprite sheets): the bait sheet was decoded only when the near trigger played it, so Petrik's nervous look came in
+  // 0.1 to 0.2 s after the second Rabbit Hole (one more frame of rest pose on a slow phone). It decodes now, while the reels run; not
+  // awaited, so the spin never waits for it
+  if (SPRITES && st.spins.some(s => s.bags >= 2) && Hank.vids.bait) { const v = Hank.vids.bait; v.used = performance.now(); v.load(); }
   setStage(0); rushbar(null); overlayOff(); Meter.reset();
   LottoMode = LOTTERY.has(round.mode) ? round.mode : null;
   // the "What's in the bag?" card comes up when the mode is first played and again after a Rush, not on every spin of a run
@@ -2958,12 +3070,20 @@ function tierOf(x, capped) { if (capped || x >= GAME.maxWin) return { lv: 4, nam
 const TIER_SEG = { calm: [2400, 2800, 3200, 3600, 4200], fast: [1300, 1500, 1900, 2300, 3000] };   // counting time inside each tier
 const TIER_HOLD = { calm: [650, 700, 750, 800, 1000], fast: [120, 120, 120, 120, 160] };          // the count waits on a threshold
 const tierPose = lv => (lv === 4 ? 'max' : 'joy');
+// a8 (mock reviews r1, r2): a bonus's tier card no longer recounts the whole bonus from $0 (11.5 s on a 310x Tea Party). It opens on
+// the figure the bar's Total was showing, at that figure's own tier (an 89x total opened on "Curious" right after a 52x spin's
+// "Curiouser" banner), and counts the rest in about 2 to 3.6 s, still stepping through every tier it crosses. A base-game tier card
+// still counts from zero (nothing showed its figure first). Turbo keeps it short.
+const CHAIN_MS = { calm: [2000, 3600, 700], fast: [900, 1500, 300] };   // [shortest, longest, added per tier crossed]
+const CHAIN_HOLD = { calm: 380, fast: 100 };
 async function showTier(round, tier, chain) {   // chain: a bonus end card follows, so this card hands over without its own tap (one tap for the whole ending)
   trace('tier', { name: tier.name, total: round.state.total, payout: round.payout });
   const total = round.state.total, lv = tier.lv;
-  const steps = WIN_TIERS.map(([min, name], i) => ({ lv: i, name, min })).filter(t => t.min <= total && t.lv <= lv);
+  const start = chain ? Math.max(0, Math.min(total, Meter.shown || 0)) : 0;   // x-bet the card opens on: what the bar was showing
+  let steps = WIN_TIERS.map(([min, name], i) => ({ lv: i, name, min })).filter(t => t.min <= total && t.lv <= lv);
   if (lv === 4) steps.push({ lv: 4, name: tier.name, min: Math.min(total, GAME.maxWin) });
   if (!steps.length) steps.push({ lv, name: tier.name, min: 0 });
+  { let i0 = 0; steps.forEach((t, i) => { if (t.min <= start && (t.lv < 4 || start >= total)) i0 = i; }); steps = steps.slice(i0); }   // tiers the opening figure has already passed are not replayed
   const segMs = calm(TIER_SEG.calm, TIER_SEG.fast), holdMs = calm(TIER_HOLD.calm, TIER_HOLD.fast);
   // the card's Rabbit clips and every frame picture this climb will show are in before it comes up, so a switch never waits on a download
   const frames = [...new Set(steps.map(t => tierArt(t.lv)).filter(Boolean))].map(u => { const im = new Image(); im.src = u; return im.decode ? im.decode().catch(() => {}) : null; });
@@ -2977,9 +3097,9 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
   Hank.playUntil('joy', whenClosed);   // he jumps for joy while the count climbs (Oz 2026-11-26)
   const num = $('tierNum'), ov = momentEl();
   trace('tierStep', { i: 0, lv: steps[0].lv, name: steps[0].name, scene: SCENE_LV[steps[0].lv], frame: tierArt(steps[0].lv).split('?')[0], pose: tierPose(steps[0].lv), sound: 'fanfare' + steps[0].lv, why: 'open' });
-  // the count runs in x-bet: from 0 to the first tier, then tier to tier, then to the round total
-  const marks = steps.map(t => t.min).concat([total]).filter((x, i, a) => i === 0 || x > a[i - 1]);
-  const legs = []; let from = 0;
+  // the count runs in x-bet: from the opening figure to the next tier, then tier to tier, then to the round total
+  const marks = steps.map(t => Math.max(t.min, start)).concat([total]).filter((x, i, a) => i === 0 || x > a[i - 1]);
+  const legs = []; let from = start;
   marks.forEach((to, i) => {
     if (to > from) {
       const tl = i === 0 ? 0 : Math.min(4, steps[Math.min(i, steps.length) - 1].lv); let ms = segMs[tl];   // leg i counts inside the tier reached at its start
@@ -2991,19 +3111,33 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
     }
     from = to;
   });
+  let chainHold = null;
+  if (chain && legs.length) {   // a8: the bonus card shares one short budget across its legs, by how far each one counts
+    const [lo, hi, per] = calm(CHAIN_MS.calm, CHAIN_MS.fast), nh = legs.filter(L => L.hold).length; chainHold = calm(CHAIN_HOLD.calm, CHAIN_HOLD.fast);
+    const budget = Math.max(lo * .6, Math.min(hi, lo + per * nh) - nh * chainHold), span = legs.reduce((a, L) => a + (L.to - L.from), 0) || 1;
+    legs.forEach(L => { L.ms = Math.max(calm(380, 160), Math.round(budget * (.35 / legs.length + .65 * (L.to - L.from) / span))); });
+  }
+  // a8: each leg's speed is continuous: a leg after a hold starts from rest, a leg into a hold (and the last one) slows into it, so
+  // the figure never leaps on the first frame after a tier switch
+  legs.forEach((L, i) => { L.ease = [i > 0, L.hold || i === legs.length - 1]; });
+  const ease = (k, [a, b]) => (a && b ? k * k * (3 - 2 * k) : b ? k * (2 - k) : a ? k * k : k);
   let shown = 0, jumped = false;
   // one switch for everything that belongs to a tier: class, frame, scene, word, sound, shake and pose, all in the same frame
   const tierStep = (i, why) => {
     const t = steps[i]; shown = i; ov.className = 'on tierwin lv' + t.lv;
     const f = $('tierFrame'), u = tierArt(t.lv); if (f && u && f.getAttribute('src') !== u) f.src = u;
     Scenes.show(SCENE_LV[t.lv]); const n = $('tierName'); Letters.set(n, t.name); n.classList.remove('up'); void n.offsetWidth; n.classList.add('up');
-    Sfx.fanfare(t.lv); Sfx.countHit(t.lv); FX.shake(6 + t.lv * 3); if (t.lv === 4) faint();
+    // a7 (Oz: "the trumpet fanfare on a big win is whats overlapping"): every tier shares one 9.7 s fanfare recording, so the
+    // card plays it once when it opens (above) and lets it run; a step up no longer restarts it over its own tail.
+    Sfx.countHit(t.lv); FX.shake(6 + t.lv * 3); if (t.lv === 4) faint();
     trace('tierUp', { name: t.name });
-    trace('tierStep', { i, lv: t.lv, name: t.name, scene: SCENE_LV[t.lv], frame: (u || '').split('?')[0], pose: tierPose(t.lv), sound: 'fanfare' + t.lv, money: num.textContent, why });
+    trace('tierStep', { i, lv: t.lv, name: t.name, scene: SCENE_LV[t.lv], frame: (u || '').split('?')[0], pose: tierPose(t.lv), sound: 'once', money: num.textContent, why });
   };
   const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
   const countTo = x => { num.textContent = fmtMoney(Math.round(round.payout * Math.min(1, x / total))); Numerals.paint(num); while (shown + 1 < steps.length && x >= steps[shown + 1].min) tierStep(shown + 1, 'count'); };
+  if (start > 0) countTo(start);   // a8: the card opens on the figure the bar was showing
   await Promise.race([tap, (async () => {
+    if (!legs.length) await wait(calm(700, 250));   // nothing left to count: the card still reads for a beat before it lands
     for (const L of legs) {
       if (jumped || !num.isConnected) return;
       // progress follows the clock times rate() frame by frame, so a Spin press mid-count (x6) speeds the rest of it up
@@ -3011,14 +3145,14 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
         let k = 0, last = performance.now(), nextTick = last;
         const step = () => {
           if (jumped || !num.isConnected) return res();
-          const now = performance.now(); k = Math.min(1, k + (now - last) * rate() / L.ms); last = now;
-          countTo(L.from + (L.to - L.from) * (k * (2 - k)));
+          const now = performance.now(); k = Math.min(1, k + countDt(now, last) * rate() / L.ms); last = now;
+          countTo(L.from + (L.to - L.from) * ease(k, L.ease));
           if (now >= nextTick && k < 1) { nextTick = now + 80; Sfx.tick(); }
           if (k < 1) requestAnimationFrame(step); else res();
         };
         step();
       });
-      if (L.hold && !jumped && num.isConnected) { trace('tierHold', { lv: steps[shown].lv, ms: holdMs[steps[shown].lv] }); await wait(holdMs[steps[shown].lv] || 0); }   // the new word, scene and sound land; the number waits on them
+      if (L.hold && !jumped && num.isConnected) { trace('tierHold', { lv: steps[shown].lv, ms: chainHold != null ? chainHold : holdMs[steps[shown].lv] }); await wait(chainHold != null ? chainHold : (holdMs[steps[shown].lv] || 0)); }   // the new word, scene and sound land; the number waits on them
     }
   })()]);
   tapResolve = null;
@@ -3035,7 +3169,8 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
 
 // The bonus end card (Gate 5, in place of the FRIES receipt): full screen over the bonus's own backdrop, the bonus title plaque,
 // a big count-up of the total, spins played, the best multiplier and the whole Rabbit. No round number, no ticket price.
-// count: the total counts up from zero; after a tier card (which already counted it) the count is a short one.
+// count: no tier card came first. a8 (r2: "the count-up replays it"): the count starts from the figure the bar's Total was already
+// showing (all of it, in practice), so the total lands at once instead of counting from $0 again; after a tier card it lands at once too.
 // The first tap lands the number, the next one closes the card.
 async function showReceipt(round, modeDef, ms, count) {
   const st = round.state, free = st.spins.filter(s => s.kind === 'free'), tier = st.rush ? st.rush.tier : 0;
@@ -3046,12 +3181,13 @@ async function showReceipt(round, modeDef, ms, count) {
   if (best <= 1) for (const s of free) for (const b of s.baskets || []) best = Math.max(best, +b.value || 0);
   const art = titleArt(tier), name = st.rush ? bonusName(st.rush) : modeDef.label, bg = Assets.bg(BG_OF_TIER[tier] || 'base');
   const cheer = round.payout >= round.amount * modeDef.cost;
+  const rcFrom = count && st.total > 0 ? Math.max(0, Math.min(1, (Meter.shown || 0) / st.total)) : 1;   // a8: the share of the total already on screen
   if (cheer) await Hank.ready(['joy']);   // the end card's cheer is in before the card comes up
   const o = overlay('endcard tier-' + tier, `${cardRabbit('std')}<div class="ec-body">
     <div class="ec-head">${Letters.html("Time's Up!")}</div>
     ${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}
     <div class="ec-lbl">Total win</div>
-    <div class="ec-num" id="rcpWin">${round.payout > 0 ? '$0.00' : fmtMoney(0)}</div>
+    <div class="ec-num" id="rcpWin">${fmtMoney(Math.round(round.payout * rcFrom))}</div>
     ${st.capped ? '<div class="ec-max">Max win reached</div>' : ''}
     <div class="ec-stats"><div><b>${free.length || st.spins.length}</b><span>Spins played</span></div><div><b>${best > 0 ? 'x' + fmtPlain(best) : '-'}</b><span>Best multi</span></div><div><b>${thrown}</b><span>Watches thrown</span></div></div>
     <span class="ov-tap">Tap to continue</span></div>`);
@@ -3061,11 +3197,11 @@ async function showReceipt(round, modeDef, ms, count) {
   let rcDone; const rcClosed = new Promise(r => { rcDone = r; });
   if (cheer) Hank.playUntil('joy', rcClosed); else Hank.idle(true);
   const num = $('rcpWin'); Numerals.paint(num); let jumped = false;
-  if (round.payout > 0 && count) {
+  if (round.payout > 0 && count && rcFrom < .999) {
     const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
-    await Promise.race([tap, new Promise(res => { const t0 = performance.now(), d = calm(Math.min(3600, Math.round(2000 + 500 * Math.log10(1 + st.total))), 1800) / rate(); let nextTick = t0;   /* a5: 2.5 s for a 10x bonus, 3 s at 100x, 3.6 s at 1,000x and up (was 1.8 s) */
-      const step = () => { if (jumped || !num.isConnected) return res(); const now = performance.now(), k = Math.min(1, (now - t0) / d);
-        num.textContent = fmtMoney(Math.round(round.payout * k * (2 - k))); Numerals.paint(num);
+    await Promise.race([tap, new Promise(res => { let last = performance.now(), k = 0; const d = calm(Math.min(3000, Math.round(1400 + 1600 * (1 - rcFrom))), 900); let nextTick = last;   /* a8: only the part not yet shown counts, 1.4 to 3 s */
+      const step = () => { if (jumped || !num.isConnected) return res(); const now = performance.now(); k = Math.min(1, k + countDt(now, last) * rate() / d); last = now;
+        num.textContent = fmtMoney(Math.round(round.payout * (rcFrom + (1 - rcFrom) * k * (2 - k)))); Numerals.paint(num);
         if (now >= nextTick && k < 1) { nextTick = now + 80; Sfx.tick(); }
         if (k < 1) requestAnimationFrame(step); else res(); }; step(); })]);
     tapResolve = null;
@@ -3381,14 +3517,18 @@ const Scenes = {
 // tier lettering and the drawn numerals. Same timing as before. Without the frame art it falls back to the dark plaque.
 const PEAK_X = 20;
 async function peakBanner(spin) {
-  let lv = 0; WIN_TIERS.forEach(([min], i) => { if (spin.pay >= min) lv = i; });
-  const name = WIN_TIERS[lv][1], to = Math.round(spin.pay * Show.bet), money = fmtMoney(to);
+  // a8: the same tier rule as the tier card (tierOf), so a spin and a total of the same size always get the same word
+  const tt = tierOf(spin.pay, false) || { lv: 0, name: WIN_TIERS[0][1] }, lv = Math.min(3, tt.lv), name = WIN_TIERS[lv][1], to = Math.round(spin.pay * Show.bet), money = fmtMoney(to);
   trace('peak', { pay: spin.pay, name });
   const fr = $('boardFrame').getBoundingClientRect(), art = typeof tierArt === 'function' ? tierArt(lv) : '', scene = Scenes.addr(SCENE_LV[lv], false);
   const b = el('div', 'peak lv' + lv + (art ? ' painted' : ''), art
     ? `<div class="pk-gear"></div><div class="pk-scene"></div><img class="pk-frame" src="${art}" alt="" draggable="false"><div class="pk-in"><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div></div>`
     : `<div class="pk-gear"></div><div class="pk-word">${Letters.html(name)}</div><div class="pk-num"></div>`);
   b.style.left = fr.left + fr.width / 2 + 'px'; b.style.top = fr.top + fr.height / 2 + 'px';
+  // a8 (r1: gold win frames and cat tiles showed through the gaps in the painted frame): a dark cover over the reel well, inside the
+  // banner's own layer, so every board layer under the card is hidden while it is up
+  if (art) { const cv = el('div', 'pk-cover'); cv.style.width = fr.width * .875 + 'px'; cv.style.height = fr.height * .88 + 'px';
+    cv.style.marginLeft = (fr.width * (.0775 + .853 / 2 - .5)) + 'px'; cv.style.marginTop = (fr.height * (.08125 + .856 / 2 - .5)) + 'px';   /* centred on the reel well (#hitFrames box), a little larger than it */ b.prepend(cv); }
   if (art) { const w = Math.min(fr.width * .9, fr.height * .94 * 1400 / 940, innerWidth - 8); b.style.width = w + 'px'; b.style.fontSize = w * .085 + 'px';
     if (scene) { const sc = b.querySelector('.pk-scene'); sc.style.backgroundImage = `url("${scene}")`; Scenes.load(SCENE_LV[lv], false); } }
   else b.style.fontSize = Math.min(fr.width * .11, fr.height * .16) + 'px';
@@ -3562,6 +3702,7 @@ const UI = {
     const all = ORDER_BY_PRICE.filter(m => BUY_ORDER.includes(m)), spins = all.filter(m => ARMABLE.has(m)), buys = all.filter(m => !ARMABLE.has(m)); let k = 0;
     const grp = (cls, title, note, ms) => ms.length ? `<section class="cgrp ${cls}" aria-label="${title}"><h4 class="cg-h"><b>${title}</b><span>${note}</span></h4><div class="crow">${ms.map(m => card(m, k++)).join('')}</div></section>` : '';
     $('cards').innerHTML = grp('cg-spins', 'Spins', 'stay on, priced each spin', spins) + grp('cg-buys', 'Buys', 'one bonus, straight in', buys);
+    drawnNums('#cards .cp .cs');   // A8-UI: the prices in the drawn numerals (the font stays for any sign the sheet lacks)
     document.querySelectorAll('.card').forEach(c => { c.onclick = () => this.pickCard(c.dataset.mode, c.dataset.broke); });
   },
   pickCard(mode, broke) {
@@ -3639,9 +3780,10 @@ const UI = {
       const row = el('div', 'st-row st-mus', '<span class="st-l ic-music">Music</span><button id="setMus" class="st-tog" aria-label="Music" aria-pressed="false"><span id="setMusW">OFF</span></button><input id="setMusVol" class="st-vol" type="range" min="0" max="100" aria-label="Music volume">');
       $('setSfx').closest('.st-row').after(row);
       $('setMus').onclick = () => { Sfx.init(); Sfx.setMusic(!Sfx.musicOn); UI.syncSettings(); Sfx.click(); };
-      $('setMusVol').oninput = e => { Sfx.init(); Sfx.setMusicVolume(+e.target.value); };
+      $('setMusVol').oninput = e => { Sfx.init(); Sfx.setMusicVolume(+e.target.value); volFill(e.target); };
     }
     const mu = Sfx.musicOn, mt = $('setMus'); $('setMusVol').value = Math.round(Sfx.musicVol * 100);
+    volFill($('setVol')); volFill($('setMusVol'));   // A8-UI: the drawn track fills to the thumb
     mt.classList.toggle('on', mu); mt.setAttribute('aria-pressed', mu); $('setMusW').textContent = mu ? 'ON' : 'OFF';
     document.querySelectorAll('.st-seg button').forEach(b => b.classList.toggle('on', +b.dataset.turbo === speedLevel()));
     if (typeof SoundPop !== 'undefined') SoundPop.sync();   // A5-INFO: the sound panel and the horn follow every switch
@@ -3763,9 +3905,17 @@ const UI = {
       <p>Press Spin while a round is playing to speed it up. If you reload in the middle of a round, it picks up where it left off. Every result comes from the game server: this page only shows it.</p>
       <div class="credits"><div>A Hooligans Studios game.<br>Math version ${esc(G.mathVersion)}. Display type is TimesUp Display, drawn for this game by Hooligans Studios, and text type is Montserrat, both under the SIL Open Font License (see assets/fonts).</div></div>
       </div></section></div>`;
+    drawnNums('#rules .rs-stats .st b');   // A8-UI: the page 1 stat chips in the drawn numerals (96.01% keeps the font: no % glyph)
     RulesDeck.build();
   },
 };
+// ==== A8-UI (polish bar lines 10 and 17) ====
+// a range input's drawn track fills up to its value (the CSS reads --v, like the sound panel's sliders)
+function volFill(e) { if (e) e.style.setProperty('--v', (+e.value || 0) + '%'); }
+// numbers from the drawn numeral sheet (74-moments Numerals) where every character has a glyph; else the TimesUp font stays
+function drawnNums(sel) { if (typeof Numerals === 'undefined') return; document.querySelectorAll(sel).forEach(e => { Numerals.paint(e); e.classList.toggle('a8n', e.classList.contains('nums')); }); }
+// panel titles in the display face at the logo's finish (gold bevel, ink edge): the word goes in its own span so the plate keeps its look
+document.querySelectorAll('.sheethd h2').forEach(h => { if (!h.querySelector('.a8t')) h.innerHTML = `<span class="a8t" data-t="${esc(h.textContent)}">${esc(h.textContent)}</span>`; });
 
 $('betDown').onclick = () => UI.stepBet(-1);
 $('betUp').onclick = () => UI.stepBet(1);
@@ -3788,7 +3938,7 @@ function setSpeed(n) { Time.turbo = n > 0; Time.sup = n === 2; store.set(TURBO_K
 $('btnTurbo').onclick = () => { Sfx.click(); setSpeed((speedLevel() + 1) % 3); UI.syncSettings(); UI.refresh(); };
 $('btnHistory').onclick = () => { Sfx.click(); UI.openHistory(); };
 $('setSfx').onclick = () => { Sfx.init(); Sfx.setMuted(!Sfx.muted); UI.syncSettings(); Sfx.click(); };
-$('setVol').oninput = e => { Sfx.init(); Sfx.setVolume(+e.target.value); };
+$('setVol').oninput = e => { Sfx.init(); Sfx.setVolume(+e.target.value); volFill(e.target); };
 $('setVol').onchange = () => Sfx.click();
 document.querySelectorAll('.st-seg button').forEach(b => { b.onclick = () => { Sfx.click(); setSpeed(+b.dataset.turbo); UI.syncSettings(); UI.refresh(); }; });
 $('btnAuto').onclick = () => {
@@ -4083,6 +4233,7 @@ async function startRound(mode) {
   if (busy) return;
   const m = mode || UI.armed || 'BASE', amount = UI.bet();
   if (UI.stakeOf(m) > UI.balance) { Auto.stop(); Sfx.init(); Sfx.broke(); toast(ERR_TEXT.ERR_IPB); UI.showDeposit(); return; }
+  Meter.reset();   // a8 (r2: the first bonus frame showed the last spin's "WIN $0.15"): the old win goes on the press, not after the server answers
   busy = true; Time.slam = false; UI.setBusy(true); Sfx.init(); say(''); Hank.woke();
   try {
     const res = await Server.play(m, amount, UI.costOf(m));
