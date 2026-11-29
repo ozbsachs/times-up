@@ -2216,11 +2216,11 @@ const Layout = (() => {
         const winTop = Math.max(2, Math.round(m * 0.45)), sy = lTop - Math.round(s * 0.14) - Math.round(g * 0.5);
         // the plates under Spin and Features are wider than their stones: keep the board clear of their overhang (the board now runs to the bottom line)
         const ovR = Math.max(0, betW0 / 2 - s - SP / 2), ovL = Math.max(0, balW0 / 2 - s - (F || s) / 2);
-        let B = boardIn(Wd, Hd, m, sy, [[bottom, m + LW + G + ovL, Wd - m - RW - G - ovR]], winTop + ph + g);
+        let B = boardIn(Wd, Hd, m, sy, [[bottom, m + LW + G + ovL, Wd - m - RW - G - ovR]], m);
         {  // on a short window Spin is pushed in from the window edge and its plate can still reach under the board: then the board stops above the plate row
           const bR0 = B.Fx + B.Fw, sx0 = Math.min(bR0 + G + s, Wd - m - SP - Math.max(0, (betW0 - SP) / 2)), plL = sx0 + SP / 2 - betW0 / 2;
           const fx0 = Math.max(m + Math.max(0, (balW0 - (F || s)) / 2), B.Fx - G - s - (F || s)), plR = fx0 + (F || s) / 2 + balW0 / 2;
-          if (plL < bR0 + 2 || plR > B.Fx - 2) B = boardIn(Wd, Hd, m, sy, [[bottom - ph - g, m + LW + G, Wd - m - RW - G]], winTop + ph + g);
+          if (plL < bR0 + 2 || plR > B.Fx - 2) B = boardIn(Wd, Hd, m, sy, [[bottom - ph - g, m + LW + G, Wd - m - RW - G]], m);
         }
         const bR = B.Fx + B.Fw, bB = B.Fy + B.Fh;
         // right: Spin hugging the board, its plate on the bottom line
@@ -2245,7 +2245,8 @@ const Layout = (() => {
           dx = Math.max(dx, Math.round(m * 0.3) - (r0.tx + leftMost * r0.tw));
           while (dx > 0 && minFrameX(sh(dx), B.Fy, B.Fw, B.Fh) > B.Fx + 0.5) dx -= 1;
           B.Rb = sh(dx); }
-        const win = [B.Fx + B.Fw / 2 - winW / 2, winTop, winW, ph];
+        // Oz 2026-11-29: "move the win block to the top of the reel": WIN sits centred on the frame's top stone, the board takes the window's top again
+        const win = [B.Fx + B.Fw / 2 - winW / 2, Math.max(2, Math.round(Math.min(B.Fy + TOPB * B.Fh / 2 - ph / 2, B.Fy + TOPB * B.Fh - ph - 1))), winW, ph];
         plates(L, N, Lc.plate, win, R.plate, bin);
         const bet = R.plate; sq('betDown', bet[0] + bin / 2 + 1, bet[1] + bet[3] / 2, a); sq('betUp', bet[0] + bet[2] - bin / 2 - 1, bet[1] + bet[3] / 2, a);
         box('replayInfo', win[0], win[1], win[2], ph);
@@ -2268,11 +2269,11 @@ const Layout = (() => {
       if (buy) sq('btnBuy', Lc.cx, Lc.cy, F);
       sq('btnRules', Lc.s1[0], Lc.s1[1], s); sq('btnSound', Lc.s2[0], Lc.s2[1], s);
       sq('spin', R.cx, R.cy, SP); sq('btnTurbo', R.s1[0], R.s1[1], s); sq('btnAuto', R.s2[0], R.s2[1], s);
-      const win = [B.Fx + B.Fw - Math.min(winW, B.Fw * 0.5), wy, Math.min(winW, B.Fw * 0.5), ph];
+      const ww = Math.min(winW, B.Fw * 0.5), win = [B.Fx + B.Fw / 2 - ww / 2, Math.max(2, Math.round(Math.min(B.Fy + TOPB * B.Fh / 2 - ph / 2, B.Fy + TOPB * B.Fh - ph - 1))), ww, ph];   // portrait too: centred on the frame's top stone
       plates(L, N, Lc.plate, win, R.plate, bin);
       const bet = R.plate; sq('betDown', bet[0] + bin / 2 + 1, bet[1] + ph / 2, a); sq('betUp', bet[0] + bet[2] - bin / 2 - 1, bet[1] + ph / 2, a);
-      box('replayInfo', win[0], wy, win[2], ph);
-      return { ...B, spinH: SP };
+      box('replayInfo', win[0], win[1], win[2], ph);
+      return { ...B, spinH: SP, winY: win[1] };
     }
     // ---------------- A: the carved HUD bar ----------------
     if (HV === 'a') {
@@ -2426,9 +2427,9 @@ const Layout = (() => {
     const Wd = Math.min(W0, Math.round(Hd * MAXAR)); OX = Math.round((W0 - Wd) / 2);
     const ar = Wd / Hd, mode = ar >= 1.2 ? 'landscape' : ar >= 0.7 ? 'tall' : 'portrait';
     const m = Math.max(4, Math.round(Math.min(Wd, Hd) * 0.016));
-    let Fx, Fy, Fw, Fh, Rb, spinH;
+    let Fx, Fy, Fw, Fh, Rb, spinH, winY = null;
     let logoAlt = null;
-    if (HV) { const V = hudVariant(mode, Wd, Hd, m); ({ Fx, Fy, Fw, Fh, Rb, spinH } = V); logoAlt = V.alt || null; }   // A9-HUD: ?hud=a|b|c
+    if (HV) { const V = hudVariant(mode, Wd, Hd, m); ({ Fx, Fy, Fw, Fh, Rb, spinH } = V); logoAlt = V.alt || null; winY = V.winY; }   // A9-HUD: ?hud=a|b|c
     else if (mode !== 'portrait') {
       const L = Hd <= 300 ? 12 : Math.max(12, Math.round(Hd * 0.0135)), N = Hd <= 300 ? 17 : Math.max(20, Math.round(Hd * 0.03)), tH = textH(L, N);
       const S = Math.round(Math.max(44, Math.min(Hd * (mode === 'tall' ? 0.13 : 0.15), 170))), s = Math.round(S * 0.44), g = Math.max(3, Math.round(m * 0.5));
@@ -2514,7 +2515,7 @@ const Layout = (() => {
       let r = null, alt = null;
       if (mode === 'landscape') { r = [m, m, Fx - 2 * m, figTop - 2 * m]; const rx = Fx + Fw + m; if (!(Wd >= 1100 && Hd >= 560)) alt = HV ? logoAlt : [rx, Fy + Fh * .16, Wd - m - rx, Fh * .68]; }   // alt: beside the board on the right, under the bonus bar
       else if (mode === 'tall') r = [fx0, Fy + Fh + m, Wd - m - fx0, Hd - Fy - Fh - 2 * m - (spinH || 0) * 1.05];
-      else { const sY = Fy + Fh * TOPB * 0.4; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }
+      else { const sY = winY != null ? Math.min(winY + m, Fy + Fh * TOPB * 0.4) : Fy + Fh * TOPB * 0.4; r = [fx0, m, Wd - m - fx0, sY - 2 * m]; }   // portrait: the logo stays above the WIN plate
       // the biggest logo in its spot that no pose of the Rabbit draws over (centred, else pushed to the spot's far side or top);
       // landscape takes the spot beside the board instead when the one over the Rabbit has no clear room
       const hits = (x, y, w, h) => { for (let i = 0; i < 100; i++) { const [a, b] = RABBIT_REACH[i]; if (b <= a) continue;
@@ -2666,7 +2667,8 @@ const calm = (normal, fast) => (Time.turbo ? fast : normal);
 // a9 (players: "so many animations in the bonus", "the hit animations take too long", "counting up the multi"; Oz 2026-11-28: about
 // 40% faster): at normal speed the bonus's throws, hits, combines and holds run at A9.bonus of their a5/a6 length, the base game's
 // throws and hits at A9.base. Turbo (and a held Spin) keep their beats exactly. brisk(): the factor; quick(normal, fast): calm() with it.
-const A9 = { bonus: .45, base: .75 };
+// a12 (Oz 2026-11-29: "slow bonus gameplay down again by like 30% of what it is rn"): bonus .45 x 1.3 = .585
+const A9 = { bonus: .585, base: .75 };
 const brisk = () => (Time.turbo ? 1 : UI.rushing ? A9.bonus : A9.base);
 const quick = (normal, fast) => (Time.turbo ? fast : Math.round(normal * brisk()));
 // how long the WIN box counts a line win, by its size in x-bet: about 0.5 s for change, 1.1 s at 10x, up to 1.9 s (was 0.36 or 0.56 s)
@@ -2725,6 +2727,10 @@ function fitTierCard(o) {
   const r = f.getBoundingClientRect(), w = Math.min(r.width * 0.86, r.height * 1.45);
   c.style.cssText = `position:absolute;left:${(r.left + r.width / 2).toFixed(1)}px;top:${(r.top + r.height / 2).toFixed(1)}px;width:${w.toFixed(1)}px;transform:translate(-50%,-50%);margin:0;padding:0`;
   o.style.setProperty('--tcw', w.toFixed(1) + 'px');
+  // Oz 2026-11-29: "theres so much going on maybe we make like a better background distinguisher for when we count up": the board
+  // under the card is blurred and darkened (the board only; Petrik and the HUD stay sharp), so the count reads at a glance
+  let v = o.querySelector('.tw-veil'); if (!v) { v = el('div', 'tw-veil'); o.insertBefore(v, o.firstChild); }
+  v.style.cssText = `left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px`;
 }
 addEventListener('resize', () => { const o = $('moment'); if (o && /\btierwin\b/.test(o.className)) requestAnimationFrame(() => fitTierCard(o)); });
 function overlayOff() { CardRabbit.stop(); Scenes.off(); Clips.hush(false); for (const o of [$('boardOverlay'), $('moment')]) if (o) { o.className = ''; o.innerHTML = ''; } document.documentElement.classList.remove('moment'); }
@@ -2968,7 +2974,7 @@ async function tickDown(spin) {
 const EXPIRY_FAST = { sweep: 210, stamp: 140, hold: 150, settle: 150, gap: 80, gapAll: 150 };
 const EXPIRY_CALM = { sweep: 300, stamp: 180, hold: 290, settle: 220, gap: 110, gapAll: 200 };
 // a9: the bonus's normal speed runs it at 0.65 (sweep 0.2 s, stamp and hold 0.3 s): the stamp still reads, the beat is shorter
-const EXPIRY_A9 = .65;
+const EXPIRY_A9 = .845;   // a12: x1.3 with the rest of the bonus
 // round 4 (streamer: "the x50 expired with the same small stamp as an x2"): x10 and up gets a bigger stamp, a screen shake, a heavier
 // thud and 0.15 s more hold; x50 and up a bigger stamp still, a harder shake and 0.28 s more
 const EXPIRY_BIG = [{ min: 50, scale: 1.45, shake: 16, hold: 280 }, { min: 10, scale: 1.22, shake: 9, hold: 150 }];

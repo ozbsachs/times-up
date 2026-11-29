@@ -2657,3 +2657,12 @@ html body #moment.tierwin .ov-tierart{width:100%!important;max-width:none!import
 html body #moment.tierwin .ov-tierart img{width:100%!important;max-height:none!important}
 html body #moment.tierwin .ov-num{font-size:min(9vmin,calc(var(--tcw,600px) * .11))!important;margin:.1em 0 .15em}
 html body #moment.tierwin .ov-sub{font-size:min(2.6vmin,calc(var(--tcw,600px) * .032))!important}
+
+/* A12-WINVEIL (Oz 2026-11-29: "a better background distinguisher for when we count up"): the board under the big-win card is
+   blurred and darkened, rounded to the frame; "the times up text doesnt fit in the circle": the max word sits inside the ring's hole */
+html body #moment .tw-veil{position:absolute;z-index:0;pointer-events:none;border-radius:2.2%/2.8%;background:radial-gradient(ellipse at 50% 50%,#0D1218d9 0 45%,#0D1218b3 100%);
+  -webkit-backdrop-filter:blur(7px) saturate(.7);backdrop-filter:blur(7px) saturate(.7);animation:ovIn .3s ease-out both}
+html body #moment.tierwin .mo-card{z-index:1}
+html body #moment:not(.tierwin) .tw-veil{display:none}
+html body #moment.tierwin.lv4 .ov-tierart #tierName,html body #moment.tierwin.lv4 .ov-tierart #tierName.has-lw,html body #moment.tierwin.lv4 .ov-tierart #tierName:has(>img.lw){width:27%!important;max-width:27%!important;font-size:7cqw!important;transform:translateY(4.4cqw)}
+html body #moment.tierwin.lv4 .ov-tierart #tierName img.lw{width:100%;height:auto;max-height:none}
