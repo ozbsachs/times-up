@@ -2713,9 +2713,9 @@ const calm = (normal, fast) => (Time.turbo ? fast : normal);
 // a13 (Oz 2026-11-29: bonus "feels like I'm playing it on turbo", "slow it down to like 1.2s per full round"): the bonus's throws, hits
 // and holds run at the base game's factor; its WIN count is about 1.2 s (meterMs) and every count-up starts slow and speeds up (k*k)
 const A9 = { bonus: .75, base: .75 };
-// a13b (Oz 2026-11-29: "money count up is still way too fast, slow it down like 80%"): every money count-up at normal speed runs 1.8x as
-// long (WIN box, win banner, big-win card, total-win card); Turbo keeps its counts
-const COUNT_SLOW = 1.8, slowCount = ms => (Time.turbo ? ms : Math.round(ms * COUNT_SLOW));
+// a13b (Oz 2026-11-29: "money count up is still way too fast, slow it down like 80%"): every money count-up at normal speed runs 1.64x as
+// long (WIN box, win banner, big-win card, total-win card; was 1.8, Oz: "way to slow speed it up 10%"); Turbo keeps its counts
+const COUNT_SLOW = 1.64, slowCount = ms => (Time.turbo ? ms : Math.round(ms * COUNT_SLOW));
 const brisk = () => (Time.turbo ? 1 : UI.rushing ? A9.bonus : A9.base);
 const quick = (normal, fast) => (Time.turbo ? fast : Math.round(normal * brisk()));
 // how long the WIN box counts a line win, by its size in x-bet: about 0.5 s for change, 1.1 s at 10x, up to 1.9 s (was 0.36 or 0.56 s)
