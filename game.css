@@ -1899,7 +1899,7 @@ html body .cell[data-t=prem] .shine.on-sym{inset:4%}
 #boardWell{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #boardWell .bw{position:absolute;inset:0;--bw:360deg;
   background:linear-gradient(90deg,#0D121800 0 19.8%,#0D1218b3 19.8% 20.2%,#0D121800 20.2% 39.8%,#0D1218b3 39.8% 40.2%,#0D121800 40.2% 59.8%,#0D1218b3 59.8% 60.2%,#0D121800 60.2% 79.8%,#0D1218b3 79.8% 80.2%,#0D121800 80.2%),
-    radial-gradient(ellipse 75% 70% at 50% 50%,#0D121833,#0D121899 100%),var(--bwi) 50% 58%/cover no-repeat,#121B24;
+    radial-gradient(ellipse 75% 70% at 50% 50%,#0D1218b3,#0D1218e0 100%),var(--bwi) 50% 58%/cover no-repeat,#121B24;
   -webkit-mask:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--bw) - 6deg),#0000 var(--bw));mask:conic-gradient(from 0deg at 50% 50%,#000 calc(var(--bw) - 6deg),#0000 var(--bw))}
 html body #board.bw-on .reel .strip .sym.low{background:none}
 #boardWell .bw-hand{position:absolute;left:50%;top:50%;width:clamp(3px,.5vmin,6px);height:72%;margin-left:calc(clamp(3px,.5vmin,6px) / -2);transform-origin:50% 0;
@@ -2759,3 +2759,4 @@ html body #rushbar.split .rbG{display:block}
 html body #rushbar.split .rn{border-bottom:0;padding-bottom:0;margin-bottom:0}
 html body #rushbar.split{transform:translate(calc(-50% + var(--rbx,0px)),-30%)}
 html body #rushbar.split{width:max-content;max-width:none}   /* a13: an absolute box is capped at half the frame's width (left:50%); the split bar takes its own width so the gap stays round WIN */
+/* a14: the new bonus places are lit (lamps, lanterns, roses), so the well dims its copy of the scene to about 70 to 88% (was 20 to 60%): a hint of the place, the symbols on top */

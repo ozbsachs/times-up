@@ -1,5 +1,5 @@
 (function(){'use strict';
-const MANIFEST=[{"p":"assets/anim/cat.win.pack.mp4","s":219031,"v":"9b9f9848"},{"p":"assets/anim/cat.win.webm","s":216371,"v":"b201bf19"},{"p":"assets/anim/caterpillar.idle-hookah.pack.mp4","s":280794,"v":"96c13fd4"},{"p":"assets/anim/caterpillar.idle-hookah.webm","s":302149,"v":"feffcd74"},{"p":"assets/anim/caterpillar.idle-ring.pack.mp4","s":143222,"v":"742fc9f7"},{"p":"assets/anim/caterpillar.idle-ring.webm","s":192726,"v":"2df26b1c"},{"p":"assets/anim/caterpillar.win.pack.mp4","s":157743,"v":"81b838f2"},{"p":"assets/anim/caterpillar.win.webm","s":156204,"v":"ae31d201"},{"p":"assets/anim/clubs.fight-hit.pack.mp4","s":206079,"v":"0b03d1b6"},{"p":"assets/anim/clubs.fight-hit.webm","s":232961,"v":"b5138294"},{"p":"assets/anim/clubs.fight-L.pack.mp4","s":210123,"v":"db0d82de"},{"p":"assets/anim/clubs.fight-L.webm","s":256183,"v":"c7fa28b6"},{"p":"assets/anim/clubs.fight-R.pack.mp4","s":193956,"v":"ddefd50d"},{"p":"assets/anim/clubs.fight-R.webm","s":259297,"v":"1d1b23db"},{"p":"assets/anim/clubs.idle-miss.pack.mp4","s":231614,"v":"f6bba0bb"},{"p":"assets/anim/clubs.idle-miss.webm","s":346185,"v":"9d0b7711"},{"p":"assets/anim/clubs.idle-spit.pack.mp4","s":200875,"v":"66dc235f"},{"p":"assets/anim/clubs.idle-spit.webm","s":267194,"v":"d60a26e4"},{"p":"assets/anim/clubs.idle-yawn.pack.mp4","s":229851,"v":"27b96758"},{"p":"assets/anim/clubs.idle-yawn.webm","s":237872,"v":"fbe3021a"},{"p":"assets/anim/clubs.win.pack.mp4","s":136031,"v":"05e9b890"},{"p":"assets/anim/clubs.win.webm","s":160432,"v":"faa62892"},{"p":"assets/anim/crown.win.pack.mp4","s":167165,"v":"b1d2fb3a"},{"p":"assets/anim/crown.win.webm","s":194040,"v":"301c1d84"},{"p":"assets/anim/diamonds.fight-hit.pack.mp4","s":157583,"v":"59e0060a"},{"p":"assets/anim/diamonds.fight-hit.webm","s":196274,"v":"54966c44"},{"p":"assets/anim/diamonds.fight-L.pack.mp4","s":179594,"v":"4229b3ff"},{"p":"assets/anim/diamonds.fight-L.webm","s":247131,"v":"a20f2d89"},{"p":"assets/anim/diamonds.fight-R.pack.mp4","s":165693,"v":"10b720ea"},{"p":"assets/anim/diamonds.fight-R.webm","s":240967,"v":"bd21cd4c"},{"p":"assets/anim/diamonds.idle-feather.pack.mp4","s":197695,"v":"74a3f8f1"},{"p":"assets/anim/diamonds.idle-feather.webm","s":264230,"v":"8992949b"},{"p":"assets/anim/diamonds.idle-poke.pack.mp4","s":184777,"v":"40871bfb"},{"p":"assets/anim/diamonds.idle-poke.webm","s":247576,"v":"af459773"},{"p":"assets/anim/diamonds.win.pack.mp4","s":126309,"v":"44dff464"},{"p":"assets/anim/diamonds.win.webm","s":150128,"v":"b692d615"},{"p":"assets/anim/hat.win.pack.mp4","s":205174,"v":"b8f4184d"},{"p":"assets/anim/hat.win.webm","s":291296,"v":"0a13b4d7"},{"p":"assets/anim/hearts.fight-hit.pack.mp4","s":215493,"v":"9fdc7146"},{"p":"assets/anim/hearts.fight-hit.webm","s":248620,"v":"7d887be8"},{"p":"assets/anim/hearts.fight-L.pack.mp4","s":176687,"v":"05d4778c"},{"p":"assets/anim/hearts.fight-L.webm","s":218358,"v":"1d5c6d18"},{"p":"assets/anim/hearts.fight-R.pack.mp4","s":221422,"v":"abfaaeec"},{"p":"assets/anim/hearts.fight-R.webm","s":309657,"v":"0f8ed8dc"},{"p":"assets/anim/hearts.idle-polish.pack.mp4","s":262972,"v":"f0f1ce9b"},{"p":"assets/anim/hearts.idle-polish.webm","s":303272,"v":"6eb1589b"},{"p":"assets/anim/hearts.idle-yawn.pack.mp4","s":252496,"v":"fd94d0a0"},{"p":"assets/anim/hearts.idle-yawn.webm","s":293825,"v":"b8806e9a"},{"p":"assets/anim/hearts.win.pack.mp4","s":162451,"v":"f143ae7e"},{"p":"assets/anim/hearts.win.webm","s":206274,"v":"75b80aaa"},{"p":"assets/anim/hole.win.pack.mp4","s":250000,"v":"03b0304c"},{"p":"assets/anim/hole.win.webm","s":283325,"v":"dd98e388"},{"p":"assets/anim/rabbit.bait.pack.mp4","s":1335896,"v":"4afd131a"},{"p":"assets/anim/rabbit.bait.webm","s":2099101,"v":"715be229"},{"p":"assets/anim/rabbit.bigwin.pack.mp4","s":961154,"v":"0b13eada"},{"p":"assets/anim/rabbit.bigwin.webm","s":1560193,"v":"7ec91188"},{"p":"assets/anim/rabbit.bored.pack.mp4","s":1461452,"v":"0e7936ff"},{"p":"assets/anim/rabbit.bored.webm","s":2371379,"v":"c6e4e4c4"},{"p":"assets/anim/rabbit.drink.pack.mp4","s":1847988,"v":"6a7efbce"},{"p":"assets/anim/rabbit.drink.webm","s":3347258,"v":"41627b2e"},{"p":"assets/anim/rabbit.flinch.pack.mp4","s":1587830,"v":"12f746e3"},{"p":"assets/anim/rabbit.flinch.webm","s":2583168,"v":"2d92f88b"},{"p":"assets/anim/rabbit.idle.pack.mp4","s":1335965,"v":"e7e12bbb"},{"p":"assets/anim/rabbit.idle.webm","s":1970710,"v":"6b862384"},{"p":"assets/anim/rabbit.joy.pack.mp4","s":766290,"v":"26ee5713"},{"p":"assets/anim/rabbit.joy.webm","s":1701426,"v":"a3c62f64"},{"p":"assets/anim/rabbit.max.pack.mp4","s":961154,"v":"0b13eada"},{"p":"assets/anim/rabbit.max.webm","s":1560193,"v":"6432ee05"},{"p":"assets/anim/rabbit.multi.pack.mp4","s":1391769,"v":"cfd13670"},{"p":"assets/anim/rabbit.multi.webm","s":2442706,"v":"3afc3796"},{"p":"assets/anim/rabbit.throw.pack.mp4","s":1502847,"v":"95bd393e"},{"p":"assets/anim/rabbit.throw.webm","s":2723847,"v":"6fb3f064"},{"p":"assets/anim/spades.fight-hit.pack.mp4","s":140253,"v":"e227268b"},{"p":"assets/anim/spades.fight-hit.webm","s":166882,"v":"38c104a8"},{"p":"assets/anim/spades.fight-L.pack.mp4","s":186663,"v":"ff00c8c1"},{"p":"assets/anim/spades.fight-L.webm","s":246796,"v":"5dc50697"},{"p":"assets/anim/spades.fight-R.pack.mp4","s":183969,"v":"0346178b"},{"p":"assets/anim/spades.fight-R.webm","s":250561,"v":"bf1e557a"},{"p":"assets/anim/spades.idle-sneeze.pack.mp4","s":172557,"v":"b9d35af6"},{"p":"assets/anim/spades.idle-sneeze.webm","s":217973,"v":"3f6b64e5"},{"p":"assets/anim/spades.idle-trip.pack.mp4","s":193079,"v":"864f7a70"},{"p":"assets/anim/spades.idle-trip.webm","s":272903,"v":"209dd0d1"},{"p":"assets/anim/spades.win.pack.mp4","s":93595,"v":"af5f588c"},{"p":"assets/anim/spades.win.webm","s":100192,"v":"c786bd2a"},{"p":"assets/anim/watch.win.pack.mp4","s":188246,"v":"cbd26d0f"},{"p":"assets/anim/watch.win.webm","s":366772,"v":"03265f71"},{"p":"assets/audio/bagChime.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/bagChime.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/bagSlap.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/bagSlap.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/bagTrigger.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/bagTrigger.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/bigOrder.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/bigOrder.ogg","s":91421,"v":"620f3e88"},{"p":"assets/audio/broke.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/broke.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/buyCancel.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/buyCancel.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/buyConfirm.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/buyConfirm.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/clang.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/clang.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/click.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/click.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/countBell.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/countBell.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/countBoom.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/countBoom.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/deposit.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/deposit.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/fanfare0.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare0.ogg","s":91421,"v":"cd672746"},{"p":"assets/audio/fanfare1.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare1.ogg","s":91421,"v":"43849f2a"},{"p":"assets/audio/fanfare2.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare2.ogg","s":91421,"v":"a08cbf00"},{"p":"assets/audio/fanfare3.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare3.ogg","s":91421,"v":"32b036d8"},{"p":"assets/audio/fanfare4.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare4.ogg","s":91421,"v":"f59a9e5b"},{"p":"assets/audio/lastTick.mp3","s":5060,"v":"9006ff0e"},{"p":"assets/audio/lastTick.ogg","s":6997,"v":"16b8ecbd"},{"p":"assets/audio/line.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/line.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/lose.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/lose.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/musicBase.mp3","s":467741,"v":"166e6d5f"},{"p":"assets/audio/musicBase.ogg","s":343241,"v":"6ca43804"},{"p":"assets/audio/musicRush.mp3","s":384045,"v":"67db6d68"},{"p":"assets/audio/musicRush.ogg","s":272824,"v":"35f43c4e"},{"p":"assets/audio/ping.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/ping.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/reelStop.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/reelStop.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/rush1.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush1.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush2.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush2.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush3.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush3.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rushEnd.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/rushEnd.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/sizzle.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/sizzle.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/spin.mp3","s":6941,"v":"f757ea0b"},{"p":"assets/audio/spin.ogg","s":7763,"v":"a0aec648"},{"p":"assets/audio/spinBed.mp3","s":56886,"v":"3eb7e280"},{"p":"assets/audio/spinBed.ogg","s":42184,"v":"1c250e3d"},{"p":"assets/audio/splat.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/splat.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/tease.mp3","s":18853,"v":"c4d4d51a"},{"p":"assets/audio/tease.ogg","s":13892,"v":"f3df1465"},{"p":"assets/audio/tick.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/tick.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/watchVanish.mp3","s":6941,"v":"b4144b1f"},{"p":"assets/audio/watchVanish.ogg","s":8100,"v":"fb96b083"},{"p":"assets/audio/whoosh.mp3","s":5687,"v":"d7aed6b5"},{"p":"assets/audio/whoosh.ogg","s":7596,"v":"4172d321"},{"p":"assets/audio/winSmall.mp3","s":7881,"v":"66172600"},{"p":"assets/audio/winSmall.ogg","s":9384,"v":"c3e4536f"},{"p":"assets/audio/winTiny.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/winTiny.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/bg/base.webp","s":193618,"v":"7b6a4f98"},{"p":"assets/letters/curious.webp","s":208172,"v":"e04f207b"},{"p":"assets/letters/curiouser.webp","s":162110,"v":"639b1332"},{"p":"assets/letters/digits.json","s":460,"v":"9c5fee84"},{"p":"assets/letters/digits.webp","s":153782,"v":"0fea8162"},{"p":"assets/letters/down-the-rabbit-hole.webp","s":132270,"v":"4f1393b0"},{"p":"assets/letters/drink-me.webp","s":178894,"v":"d61d83cc"},{"p":"assets/letters/features.webp","s":33510,"v":"49b4ca12"},{"p":"assets/letters/free-spins.webp","s":46284,"v":"31d5e8a9"},{"p":"assets/letters/hole-wipe.webp","s":363846,"v":"aa9a6ae3"},{"p":"assets/letters/how-it-works.webp","s":26936,"v":"cb600154"},{"p":"assets/letters/mad-as-a-hatter.webp","s":152272,"v":"7d26be0a"},{"p":"assets/letters/mad-tea-party.webp","s":200118,"v":"24c7f946"},{"p":"assets/letters/now-or-never.webp","s":152692,"v":"af1cd0b9"},{"p":"assets/letters/off-the-clock.webp","s":150626,"v":"413a6bb9"},{"p":"assets/letters/off-with-their-heads.webp","s":135808,"v":"abc1b92b"},{"p":"assets/letters/rabbit-holes.webp","s":33394,"v":"72346ec2"},{"p":"assets/letters/running-late.webp","s":156078,"v":"3a8ba806"},{"p":"assets/letters/settings.webp","s":32958,"v":"d74c2867"},{"p":"assets/letters/times-up.webp","s":162922,"v":"2d11c53f"},{"p":"assets/loader/hooligans-logo.webp","s":13818,"v":"10e92930"},{"p":"assets/loader/title-hood.svg","s":3133,"v":"51565af7"},{"p":"assets/rabbit/clips.json","s":1179,"v":"2bcadd2f"},{"p":"assets/rabbit/pose-bait.webp","s":73966,"v":"e7ac4f36"},{"p":"assets/rabbit/pose-bigwin.webp","s":76654,"v":"8d9c6d21"},{"p":"assets/rabbit/pose-bored.webp","s":81636,"v":"0b632c79"},{"p":"assets/rabbit/pose-drink.webp","s":123868,"v":"7a18d9ed"},{"p":"assets/rabbit/pose-flinch.webp","s":75522,"v":"c3acb71c"},{"p":"assets/rabbit/pose-idle.webp","s":87910,"v":"c105d586"},{"p":"assets/rabbit/pose-joy.webp","s":83640,"v":"ecefc458"},{"p":"assets/rabbit/pose-max.webp","s":104764,"v":"8bebd142"},{"p":"assets/rabbit/pose-multi.webp","s":68604,"v":"817a9d61"},{"p":"assets/rabbit/pose-throw.webp","s":80168,"v":"826db607"},{"p":"assets/scenes/curious-p.webp","s":148204,"v":"f2b59390"},{"p":"assets/scenes/curious.webp","s":173512,"v":"e3c7c51a"},{"p":"assets/scenes/curiouser-p.webp","s":155280,"v":"c4e3a0fa"},{"p":"assets/scenes/curiouser.webp","s":201244,"v":"bbd3d651"},{"p":"assets/scenes/end-p.webp","s":106088,"v":"a82d5277"},{"p":"assets/scenes/end.webp","s":283492,"v":"f3210285"},{"p":"assets/scenes/hatter-p.webp","s":91224,"v":"8f68c258"},{"p":"assets/scenes/hatter.webp","s":255148,"v":"2dce4a5e"},{"p":"assets/scenes/intro-1-p.webp","s":79602,"v":"87f015da"},{"p":"assets/scenes/intro-1.webp","s":192676,"v":"7f30aa5c"},{"p":"assets/scenes/intro-2-p.webp","s":91396,"v":"b0b215e8"},{"p":"assets/scenes/intro-2.webp","s":258910,"v":"1db13a43"},{"p":"assets/scenes/intro-3-p.webp","s":163264,"v":"1c7b0282"},{"p":"assets/scenes/intro-3.webp","s":162294,"v":"8441356a"},{"p":"assets/scenes/max-p.webp","s":164476,"v":"2e9f79fd"},{"p":"assets/scenes/max.webp","s":205390,"v":"338b3734"},{"p":"assets/scenes/offclock-p.webp","s":90842,"v":"1c186f41"},{"p":"assets/scenes/offclock.webp","s":242890,"v":"00bdd192"},{"p":"assets/sprite/cat.win.0.webp","s":138276,"v":"eebdce8a"},{"p":"assets/sprite/caterpillar.idle-hookah.0.webp","s":486522,"v":"b9ff4d35"},{"p":"assets/sprite/caterpillar.idle-ring.0.webp","s":179138,"v":"aede79e5"},{"p":"assets/sprite/caterpillar.win.0.webp","s":109068,"v":"74c2a3ae"},{"p":"assets/sprite/clubs.fight-hit.0.webp","s":245406,"v":"9a8f2461"},{"p":"assets/sprite/clubs.fight-L.0.webp","s":228620,"v":"4ded6f93"},{"p":"assets/sprite/clubs.fight-R.0.webp","s":220550,"v":"a4efe6ed"},{"p":"assets/sprite/clubs.idle-miss.0.webp","s":261710,"v":"41ccd6cb"},{"p":"assets/sprite/clubs.idle-spit.0.webp","s":220798,"v":"8d750cb2"},{"p":"assets/sprite/clubs.idle-yawn.0.webp","s":260200,"v":"005beff5"},{"p":"assets/sprite/clubs.win.0.webp","s":77678,"v":"fd3a96ed"},{"p":"assets/sprite/crown.win.0.webp","s":101192,"v":"f998cf47"},{"p":"assets/sprite/diamonds.fight-hit.0.webp","s":189914,"v":"62bd8504"},{"p":"assets/sprite/diamonds.fight-L.0.webp","s":211372,"v":"f6f3b096"},{"p":"assets/sprite/diamonds.fight-R.0.webp","s":198286,"v":"bfcf5c12"},{"p":"assets/sprite/diamonds.idle-feather.0.webp","s":245504,"v":"3aae80cc"},{"p":"assets/sprite/diamonds.idle-poke.0.webp","s":229914,"v":"13c3a1b4"},{"p":"assets/sprite/diamonds.win.0.webp","s":88384,"v":"4b06dad0"},{"p":"assets/sprite/hat.win.0.webp","s":115904,"v":"c556e79a"},{"p":"assets/sprite/hearts.fight-hit.0.webp","s":269724,"v":"fd75bcaf"},{"p":"assets/sprite/hearts.fight-L.0.webp","s":187762,"v":"d0f9261c"},{"p":"assets/sprite/hearts.fight-R.0.webp","s":233624,"v":"1842b46b"},{"p":"assets/sprite/hearts.idle-polish.0.webp","s":323868,"v":"34a089d4"},{"p":"assets/sprite/hearts.idle-yawn.0.webp","s":324462,"v":"aa417ccc"},{"p":"assets/sprite/hearts.win.0.webp","s":84584,"v":"57e72e15"},{"p":"assets/sprite/hole.win.0.webp","s":116188,"v":"c9992370"},{"p":"assets/sprite/rabbit.bait.0.webp","s":568280,"v":"3d177c31"},{"p":"assets/sprite/rabbit.bigwin.0.webp","s":656368,"v":"6fa9dbb0"},{"p":"assets/sprite/rabbit.bored.0.webp","s":617678,"v":"a5f800f7"},{"p":"assets/sprite/rabbit.drink.0.webp","s":742840,"v":"85f3b6c5"},{"p":"assets/sprite/rabbit.flinch.0.webp","s":673308,"v":"83487847"},{"p":"assets/sprite/rabbit.idle.0.webp","s":642232,"v":"c9073d4c"},{"p":"assets/sprite/rabbit.joy.0.webp","s":415472,"v":"50ec220a"},{"p":"assets/sprite/rabbit.max.0.webp","s":656368,"v":"6fa9dbb0"},{"p":"assets/sprite/rabbit.multi.0.webp","s":596420,"v":"6bb2c13f"},{"p":"assets/sprite/rabbit.throw.0.webp","s":620306,"v":"065e76fe"},{"p":"assets/sprite/spades.fight-hit.0.webp","s":181472,"v":"99256e38"},{"p":"assets/sprite/spades.fight-L.0.webp","s":227484,"v":"26dd3c45"},{"p":"assets/sprite/spades.fight-R.0.webp","s":211104,"v":"98a6820f"},{"p":"assets/sprite/spades.idle-sneeze.0.webp","s":211412,"v":"6822e4e0"},{"p":"assets/sprite/spades.idle-trip.0.webp","s":229998,"v":"c23a25f0"},{"p":"assets/sprite/spades.win.0.webp","s":61688,"v":"c2293bdb"},{"p":"assets/sprite/watch.win.0.webp","s":119996,"v":"4bf8dbb0"},{"p":"assets/stage5/bg-1.webp","s":295990,"v":"cc793d97"},{"p":"assets/stage5/bg-2.webp","s":304908,"v":"7d78371d"},{"p":"assets/stage5/bg-3.webp","s":330392,"v":"367d1ebb"},{"p":"assets/stage5/logo.webp","s":169202,"v":"2b4458d2"},{"p":"assets/stage5/tier-big.webp","s":318384,"v":"485a0578"},{"p":"assets/stage5/tier-huge.webp","s":348566,"v":"c1cc3c58"},{"p":"assets/stage5/tier-max.webp","s":411556,"v":"9b951b6f"},{"p":"assets/stage5/title-1.webp","s":104070,"v":"1e510388"},{"p":"assets/stage5/title-2.webp","s":88288,"v":"593c7de0"},{"p":"assets/stage5/title-3.webp","s":95536,"v":"11022b53"},{"p":"assets/sym/cat.webp","s":41956,"v":"46315b7b"},{"p":"assets/sym/caterpillar.webp","s":37604,"v":"0d0b4b9e"},{"p":"assets/sym/clubs.webp","s":28826,"v":"be66f14d"},{"p":"assets/sym/crown.webp","s":38128,"v":"b44cfeeb"},{"p":"assets/sym/diamonds.webp","s":26102,"v":"7a1b0f7c"},{"p":"assets/sym/hat.webp","s":36878,"v":"a3f6d1eb"},{"p":"assets/sym/hearts.webp","s":25978,"v":"2720420f"},{"p":"assets/sym/hole.webp","s":46386,"v":"44d535bf"},{"p":"assets/sym/spades.webp","s":22376,"v":"a96941f9"},{"p":"assets/sym/watch-red.webp","s":57968,"v":"12936955"},{"p":"assets/sym/watch.webp","s":59620,"v":"7fd91458"},{"p":"assets/symidle/cat-char.webp","s":17372,"v":"1aab9e34"},{"p":"assets/symidle/cat-grin.webp","s":6092,"v":"148943a0"},{"p":"assets/symidle/cat-tile.webp","s":29806,"v":"d2c91c5f"},{"p":"assets/symidle/caterpillar-char.webp","s":11406,"v":"113b11b8"},{"p":"assets/symidle/caterpillar-mask.webp","s":258,"v":"04662020"},{"p":"assets/symidle/caterpillar-tile.webp","s":29176,"v":"8bdb9c39"},{"p":"assets/symidle/clubs-char.webp","s":16810,"v":"127db776"},{"p":"assets/symidle/clubs-letter.webp","s":5858,"v":"1755d1b0"},{"p":"assets/symidle/clubs-tile.webp","s":14660,"v":"cd66d8fc"},{"p":"assets/symidle/crown-body.webp","s":62734,"v":"7af0a358"},{"p":"assets/symidle/crown-char.webp","s":21300,"v":"fc06298b"},{"p":"assets/symidle/crown-shine.webp","s":6764,"v":"e4418c21"},{"p":"assets/symidle/crown-tile.webp","s":20504,"v":"7ba2582f"},{"p":"assets/symidle/diamonds-char.webp","s":13680,"v":"d72334b8"},{"p":"assets/symidle/diamonds-letter.webp","s":5428,"v":"457aec3f"},{"p":"assets/symidle/diamonds-tile.webp","s":13480,"v":"03d84de9"},{"p":"assets/symidle/hat-char.webp","s":23272,"v":"4514b715"},{"p":"assets/symidle/hat-cup.webp","s":6116,"v":"84634e83"},{"p":"assets/symidle/hat-tile.webp","s":19184,"v":"439a96e5"},{"p":"assets/symidle/hearts-char.webp","s":19588,"v":"a403f169"},{"p":"assets/symidle/hearts-letter.webp","s":5704,"v":"4b4c934e"},{"p":"assets/symidle/hearts-tile.webp","s":10688,"v":"bea850b9"},{"p":"assets/symidle/hole-char.webp","s":28694,"v":"d97acf51"},{"p":"assets/symidle/hole-plate.webp","s":8132,"v":"d02c3830"},{"p":"assets/symidle/hole-tile.webp","s":48208,"v":"1a82d756"},{"p":"assets/symidle/spades-char.webp","s":10800,"v":"b05730a4"},{"p":"assets/symidle/spades-letter.webp","s":6204,"v":"a3ad6b01"},{"p":"assets/symidle/spades-tile.webp","s":12368,"v":"1642b877"},{"p":"assets/ui/btn-auto.webp","s":7484,"v":"41b880dd"},{"p":"assets/ui/btn-bonus.webp","s":9508,"v":"6792bcf3"},{"p":"assets/ui/btn-h.webp","s":8186,"v":"fdc58676"},{"p":"assets/ui/btn-info.webp","s":3628,"v":"a65e9629"},{"p":"assets/ui/btn-menu.webp","s":4958,"v":"e2a2767d"},{"p":"assets/ui/btn-minus.webp","s":4036,"v":"03437af3"},{"p":"assets/ui/btn-plus.webp","s":4686,"v":"837da8d3"},{"p":"assets/ui/btn-settings.webp","s":6618,"v":"b13ce3e1"},{"p":"assets/ui/btn-sound.webp","s":5982,"v":"d8002674"},{"p":"assets/ui/btn-spin.webp","s":15088,"v":"fefbc239"},{"p":"assets/ui/btn-turbo-2.webp","s":6528,"v":"25960c8c"},{"p":"assets/ui/btn-turbo-off.webp","s":5534,"v":"68f19b49"},{"p":"assets/ui/btn-turbo.webp","s":5906,"v":"542d88d7"},{"p":"assets/ui/frame.webp","s":115050,"v":"3e7ce229"},{"p":"assets/ui/layout.json","s":3416,"v":"2992906c"},{"p":"assets/ui/plate-1.webp","s":6110,"v":"b4a06524"},{"p":"assets/ui/plate-2.webp","s":5794,"v":"b29f4c11"},{"p":"assets/ui/plate-3.webp","s":5404,"v":"dd9da9c6"},{"p":"assets/ui/slab-face.webp","s":3794,"v":"863f1a79"},{"p":"assets/ui/slab.webp","s":6414,"v":"77e933bf"},{"p":"assets/ui/tier-well.webp","s":1072,"v":"63782383"},{"p":"assets/ui/win-dust.webp","s":1252,"v":"ac94149b"},{"p":"assets/ui/win-frame-corners.webp","s":12434,"v":"02c2c3c4"},{"p":"assets/ui/win-frame.webp","s":19416,"v":"3b0bdd3d"},{"p":"assets/ui/win-twinkle.webp","s":2190,"v":"ff8b7875"}];
+const MANIFEST=[{"p":"assets/anim/cat.win.pack.mp4","s":219031,"v":"9b9f9848"},{"p":"assets/anim/cat.win.webm","s":216371,"v":"b201bf19"},{"p":"assets/anim/caterpillar.idle-hookah.pack.mp4","s":280794,"v":"96c13fd4"},{"p":"assets/anim/caterpillar.idle-hookah.webm","s":302149,"v":"feffcd74"},{"p":"assets/anim/caterpillar.idle-ring.pack.mp4","s":143222,"v":"742fc9f7"},{"p":"assets/anim/caterpillar.idle-ring.webm","s":192726,"v":"2df26b1c"},{"p":"assets/anim/caterpillar.win.pack.mp4","s":157743,"v":"81b838f2"},{"p":"assets/anim/caterpillar.win.webm","s":156204,"v":"ae31d201"},{"p":"assets/anim/clubs.fight-hit.pack.mp4","s":206079,"v":"0b03d1b6"},{"p":"assets/anim/clubs.fight-hit.webm","s":232961,"v":"b5138294"},{"p":"assets/anim/clubs.fight-L.pack.mp4","s":210123,"v":"db0d82de"},{"p":"assets/anim/clubs.fight-L.webm","s":256183,"v":"c7fa28b6"},{"p":"assets/anim/clubs.fight-R.pack.mp4","s":193956,"v":"ddefd50d"},{"p":"assets/anim/clubs.fight-R.webm","s":259297,"v":"1d1b23db"},{"p":"assets/anim/clubs.idle-miss.pack.mp4","s":231614,"v":"f6bba0bb"},{"p":"assets/anim/clubs.idle-miss.webm","s":346185,"v":"9d0b7711"},{"p":"assets/anim/clubs.idle-spit.pack.mp4","s":200875,"v":"66dc235f"},{"p":"assets/anim/clubs.idle-spit.webm","s":267194,"v":"d60a26e4"},{"p":"assets/anim/clubs.idle-yawn.pack.mp4","s":229851,"v":"27b96758"},{"p":"assets/anim/clubs.idle-yawn.webm","s":237872,"v":"fbe3021a"},{"p":"assets/anim/clubs.win.pack.mp4","s":136031,"v":"05e9b890"},{"p":"assets/anim/clubs.win.webm","s":160432,"v":"faa62892"},{"p":"assets/anim/crown.win.pack.mp4","s":167165,"v":"b1d2fb3a"},{"p":"assets/anim/crown.win.webm","s":194040,"v":"301c1d84"},{"p":"assets/anim/diamonds.fight-hit.pack.mp4","s":157583,"v":"59e0060a"},{"p":"assets/anim/diamonds.fight-hit.webm","s":196274,"v":"54966c44"},{"p":"assets/anim/diamonds.fight-L.pack.mp4","s":179594,"v":"4229b3ff"},{"p":"assets/anim/diamonds.fight-L.webm","s":247131,"v":"a20f2d89"},{"p":"assets/anim/diamonds.fight-R.pack.mp4","s":165693,"v":"10b720ea"},{"p":"assets/anim/diamonds.fight-R.webm","s":240967,"v":"bd21cd4c"},{"p":"assets/anim/diamonds.idle-feather.pack.mp4","s":197695,"v":"74a3f8f1"},{"p":"assets/anim/diamonds.idle-feather.webm","s":264230,"v":"8992949b"},{"p":"assets/anim/diamonds.idle-poke.pack.mp4","s":184777,"v":"40871bfb"},{"p":"assets/anim/diamonds.idle-poke.webm","s":247576,"v":"af459773"},{"p":"assets/anim/diamonds.win.pack.mp4","s":126309,"v":"44dff464"},{"p":"assets/anim/diamonds.win.webm","s":150128,"v":"b692d615"},{"p":"assets/anim/hat.win.pack.mp4","s":205174,"v":"b8f4184d"},{"p":"assets/anim/hat.win.webm","s":291296,"v":"0a13b4d7"},{"p":"assets/anim/hearts.fight-hit.pack.mp4","s":215493,"v":"9fdc7146"},{"p":"assets/anim/hearts.fight-hit.webm","s":248620,"v":"7d887be8"},{"p":"assets/anim/hearts.fight-L.pack.mp4","s":176687,"v":"05d4778c"},{"p":"assets/anim/hearts.fight-L.webm","s":218358,"v":"1d5c6d18"},{"p":"assets/anim/hearts.fight-R.pack.mp4","s":221422,"v":"abfaaeec"},{"p":"assets/anim/hearts.fight-R.webm","s":309657,"v":"0f8ed8dc"},{"p":"assets/anim/hearts.idle-polish.pack.mp4","s":262972,"v":"f0f1ce9b"},{"p":"assets/anim/hearts.idle-polish.webm","s":303272,"v":"6eb1589b"},{"p":"assets/anim/hearts.idle-yawn.pack.mp4","s":252496,"v":"fd94d0a0"},{"p":"assets/anim/hearts.idle-yawn.webm","s":293825,"v":"b8806e9a"},{"p":"assets/anim/hearts.win.pack.mp4","s":162451,"v":"f143ae7e"},{"p":"assets/anim/hearts.win.webm","s":206274,"v":"75b80aaa"},{"p":"assets/anim/hole.win.pack.mp4","s":250000,"v":"03b0304c"},{"p":"assets/anim/hole.win.webm","s":283325,"v":"dd98e388"},{"p":"assets/anim/rabbit.bait.pack.mp4","s":1335896,"v":"4afd131a"},{"p":"assets/anim/rabbit.bait.webm","s":2099101,"v":"715be229"},{"p":"assets/anim/rabbit.bigwin.pack.mp4","s":961154,"v":"0b13eada"},{"p":"assets/anim/rabbit.bigwin.webm","s":1560193,"v":"7ec91188"},{"p":"assets/anim/rabbit.bored.pack.mp4","s":1461452,"v":"0e7936ff"},{"p":"assets/anim/rabbit.bored.webm","s":2371379,"v":"c6e4e4c4"},{"p":"assets/anim/rabbit.drink.pack.mp4","s":1847988,"v":"6a7efbce"},{"p":"assets/anim/rabbit.drink.webm","s":3347258,"v":"41627b2e"},{"p":"assets/anim/rabbit.flinch.pack.mp4","s":1587830,"v":"12f746e3"},{"p":"assets/anim/rabbit.flinch.webm","s":2583168,"v":"2d92f88b"},{"p":"assets/anim/rabbit.idle.pack.mp4","s":1335965,"v":"e7e12bbb"},{"p":"assets/anim/rabbit.idle.webm","s":1970710,"v":"6b862384"},{"p":"assets/anim/rabbit.joy.pack.mp4","s":766290,"v":"26ee5713"},{"p":"assets/anim/rabbit.joy.webm","s":1701426,"v":"a3c62f64"},{"p":"assets/anim/rabbit.max.pack.mp4","s":961154,"v":"0b13eada"},{"p":"assets/anim/rabbit.max.webm","s":1560193,"v":"6432ee05"},{"p":"assets/anim/rabbit.multi.pack.mp4","s":1391769,"v":"cfd13670"},{"p":"assets/anim/rabbit.multi.webm","s":2442706,"v":"3afc3796"},{"p":"assets/anim/rabbit.throw.pack.mp4","s":1502847,"v":"95bd393e"},{"p":"assets/anim/rabbit.throw.webm","s":2723847,"v":"6fb3f064"},{"p":"assets/anim/spades.fight-hit.pack.mp4","s":140253,"v":"e227268b"},{"p":"assets/anim/spades.fight-hit.webm","s":166882,"v":"38c104a8"},{"p":"assets/anim/spades.fight-L.pack.mp4","s":186663,"v":"ff00c8c1"},{"p":"assets/anim/spades.fight-L.webm","s":246796,"v":"5dc50697"},{"p":"assets/anim/spades.fight-R.pack.mp4","s":183969,"v":"0346178b"},{"p":"assets/anim/spades.fight-R.webm","s":250561,"v":"bf1e557a"},{"p":"assets/anim/spades.idle-sneeze.pack.mp4","s":172557,"v":"b9d35af6"},{"p":"assets/anim/spades.idle-sneeze.webm","s":217973,"v":"3f6b64e5"},{"p":"assets/anim/spades.idle-trip.pack.mp4","s":193079,"v":"864f7a70"},{"p":"assets/anim/spades.idle-trip.webm","s":272903,"v":"209dd0d1"},{"p":"assets/anim/spades.win.pack.mp4","s":93595,"v":"af5f588c"},{"p":"assets/anim/spades.win.webm","s":100192,"v":"c786bd2a"},{"p":"assets/anim/watch.win.pack.mp4","s":188246,"v":"cbd26d0f"},{"p":"assets/anim/watch.win.webm","s":366772,"v":"03265f71"},{"p":"assets/audio/bagChime.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/bagChime.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/bagSlap.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/bagSlap.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/bagTrigger.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/bagTrigger.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/bigOrder.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/bigOrder.ogg","s":91421,"v":"620f3e88"},{"p":"assets/audio/broke.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/broke.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/buyCancel.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/buyCancel.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/buyConfirm.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/buyConfirm.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/clang.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/clang.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/click.mp3","s":1925,"v":"e87c0d5c"},{"p":"assets/audio/click.ogg","s":4462,"v":"0e6c0ae6"},{"p":"assets/audio/countBell.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/countBell.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/countBoom.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/countBoom.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/deposit.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/deposit.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/fanfare0.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare0.ogg","s":91421,"v":"cd672746"},{"p":"assets/audio/fanfare1.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare1.ogg","s":91421,"v":"43849f2a"},{"p":"assets/audio/fanfare2.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare2.ogg","s":91421,"v":"a08cbf00"},{"p":"assets/audio/fanfare3.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare3.ogg","s":91421,"v":"32b036d8"},{"p":"assets/audio/fanfare4.mp3","s":155629,"v":"35a0cf6d"},{"p":"assets/audio/fanfare4.ogg","s":91421,"v":"f59a9e5b"},{"p":"assets/audio/lastTick.mp3","s":5060,"v":"9006ff0e"},{"p":"assets/audio/lastTick.ogg","s":6997,"v":"16b8ecbd"},{"p":"assets/audio/line.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/line.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/audio/lose.mp3","s":11643,"v":"ab9dba0e"},{"p":"assets/audio/lose.ogg","s":11011,"v":"85226c94"},{"p":"assets/audio/musicBase.mp3","s":467741,"v":"166e6d5f"},{"p":"assets/audio/musicBase.ogg","s":343241,"v":"6ca43804"},{"p":"assets/audio/musicRush.mp3","s":384045,"v":"67db6d68"},{"p":"assets/audio/musicRush.ogg","s":272824,"v":"35f43c4e"},{"p":"assets/audio/ping.mp3","s":4747,"v":"5bada18a"},{"p":"assets/audio/ping.ogg","s":6328,"v":"7c2d4019"},{"p":"assets/audio/reelStop.mp3","s":4433,"v":"890f0f02"},{"p":"assets/audio/reelStop.ogg","s":6111,"v":"08b42b29"},{"p":"assets/audio/rush1.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush1.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush2.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush2.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rush3.mp3","s":9762,"v":"60ad8485"},{"p":"assets/audio/rush3.ogg","s":9417,"v":"84953657"},{"p":"assets/audio/rushEnd.mp3","s":9135,"v":"b3f6dc47"},{"p":"assets/audio/rushEnd.ogg","s":9503,"v":"45a8e30b"},{"p":"assets/audio/sizzle.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/sizzle.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/spin.mp3","s":6941,"v":"f757ea0b"},{"p":"assets/audio/spin.ogg","s":7763,"v":"a0aec648"},{"p":"assets/audio/spinBed.mp3","s":56886,"v":"3eb7e280"},{"p":"assets/audio/spinBed.ogg","s":42184,"v":"1c250e3d"},{"p":"assets/audio/splat.mp3","s":4747,"v":"af0454d5"},{"p":"assets/audio/splat.ogg","s":6639,"v":"8aad9b51"},{"p":"assets/audio/tease.mp3","s":18853,"v":"c4d4d51a"},{"p":"assets/audio/tease.ogg","s":13892,"v":"f3df1465"},{"p":"assets/audio/tick.mp3","s":1925,"v":"3eae083d"},{"p":"assets/audio/tick.ogg","s":4443,"v":"e90dded6"},{"p":"assets/audio/watchVanish.mp3","s":6941,"v":"b4144b1f"},{"p":"assets/audio/watchVanish.ogg","s":8100,"v":"fb96b083"},{"p":"assets/audio/whoosh.mp3","s":5687,"v":"d7aed6b5"},{"p":"assets/audio/whoosh.ogg","s":7596,"v":"4172d321"},{"p":"assets/audio/winSmall.mp3","s":7881,"v":"66172600"},{"p":"assets/audio/winSmall.ogg","s":9384,"v":"c3e4536f"},{"p":"assets/audio/winTiny.mp3","s":4433,"v":"97e3e83d"},{"p":"assets/audio/winTiny.ogg","s":6008,"v":"f07f4e93"},{"p":"assets/bg/base.webp","s":193618,"v":"7b6a4f98"},{"p":"assets/letters/curious.webp","s":208172,"v":"e04f207b"},{"p":"assets/letters/curiouser.webp","s":162110,"v":"639b1332"},{"p":"assets/letters/digits.json","s":460,"v":"9c5fee84"},{"p":"assets/letters/digits.webp","s":153782,"v":"0fea8162"},{"p":"assets/letters/down-the-rabbit-hole.webp","s":132270,"v":"4f1393b0"},{"p":"assets/letters/drink-me.webp","s":178894,"v":"d61d83cc"},{"p":"assets/letters/features.webp","s":33510,"v":"49b4ca12"},{"p":"assets/letters/free-spins.webp","s":46284,"v":"31d5e8a9"},{"p":"assets/letters/hole-wipe.webp","s":363846,"v":"aa9a6ae3"},{"p":"assets/letters/how-it-works.webp","s":26936,"v":"cb600154"},{"p":"assets/letters/mad-as-a-hatter.webp","s":152272,"v":"7d26be0a"},{"p":"assets/letters/mad-tea-party.webp","s":200118,"v":"24c7f946"},{"p":"assets/letters/now-or-never.webp","s":152692,"v":"af1cd0b9"},{"p":"assets/letters/off-the-clock.webp","s":150626,"v":"413a6bb9"},{"p":"assets/letters/off-with-their-heads.webp","s":135808,"v":"abc1b92b"},{"p":"assets/letters/rabbit-holes.webp","s":33394,"v":"72346ec2"},{"p":"assets/letters/running-late.webp","s":156078,"v":"3a8ba806"},{"p":"assets/letters/settings.webp","s":32958,"v":"d74c2867"},{"p":"assets/letters/times-up.webp","s":162922,"v":"2d11c53f"},{"p":"assets/loader/hooligans-logo.webp","s":13818,"v":"10e92930"},{"p":"assets/loader/title-hood.svg","s":3133,"v":"51565af7"},{"p":"assets/rabbit/clips.json","s":1179,"v":"2bcadd2f"},{"p":"assets/rabbit/pose-bait.webp","s":73966,"v":"e7ac4f36"},{"p":"assets/rabbit/pose-bigwin.webp","s":76654,"v":"8d9c6d21"},{"p":"assets/rabbit/pose-bored.webp","s":81636,"v":"0b632c79"},{"p":"assets/rabbit/pose-drink.webp","s":123868,"v":"7a18d9ed"},{"p":"assets/rabbit/pose-flinch.webp","s":75522,"v":"c3acb71c"},{"p":"assets/rabbit/pose-idle.webp","s":87910,"v":"c105d586"},{"p":"assets/rabbit/pose-joy.webp","s":83640,"v":"ecefc458"},{"p":"assets/rabbit/pose-max.webp","s":104764,"v":"8bebd142"},{"p":"assets/rabbit/pose-multi.webp","s":68604,"v":"817a9d61"},{"p":"assets/rabbit/pose-throw.webp","s":80168,"v":"826db607"},{"p":"assets/scenes/curious-p.webp","s":148204,"v":"f2b59390"},{"p":"assets/scenes/curious.webp","s":173512,"v":"e3c7c51a"},{"p":"assets/scenes/curiouser-p.webp","s":155280,"v":"c4e3a0fa"},{"p":"assets/scenes/curiouser.webp","s":201244,"v":"bbd3d651"},{"p":"assets/scenes/end-p.webp","s":106088,"v":"a82d5277"},{"p":"assets/scenes/end.webp","s":283492,"v":"f3210285"},{"p":"assets/scenes/hatter-p.webp","s":91224,"v":"8f68c258"},{"p":"assets/scenes/hatter.webp","s":255148,"v":"2dce4a5e"},{"p":"assets/scenes/intro-1-p.webp","s":79602,"v":"87f015da"},{"p":"assets/scenes/intro-1.webp","s":192676,"v":"7f30aa5c"},{"p":"assets/scenes/intro-2-p.webp","s":91396,"v":"b0b215e8"},{"p":"assets/scenes/intro-2.webp","s":258910,"v":"1db13a43"},{"p":"assets/scenes/intro-3-p.webp","s":163264,"v":"1c7b0282"},{"p":"assets/scenes/intro-3.webp","s":162294,"v":"8441356a"},{"p":"assets/scenes/max-p.webp","s":164476,"v":"2e9f79fd"},{"p":"assets/scenes/max.webp","s":205390,"v":"338b3734"},{"p":"assets/scenes/offclock-p.webp","s":90842,"v":"1c186f41"},{"p":"assets/scenes/offclock.webp","s":242890,"v":"00bdd192"},{"p":"assets/sprite/cat.win.0.webp","s":138276,"v":"eebdce8a"},{"p":"assets/sprite/caterpillar.idle-hookah.0.webp","s":486522,"v":"b9ff4d35"},{"p":"assets/sprite/caterpillar.idle-ring.0.webp","s":179138,"v":"aede79e5"},{"p":"assets/sprite/caterpillar.win.0.webp","s":109068,"v":"74c2a3ae"},{"p":"assets/sprite/clubs.fight-hit.0.webp","s":245406,"v":"9a8f2461"},{"p":"assets/sprite/clubs.fight-L.0.webp","s":228620,"v":"4ded6f93"},{"p":"assets/sprite/clubs.fight-R.0.webp","s":220550,"v":"a4efe6ed"},{"p":"assets/sprite/clubs.idle-miss.0.webp","s":261710,"v":"41ccd6cb"},{"p":"assets/sprite/clubs.idle-spit.0.webp","s":220798,"v":"8d750cb2"},{"p":"assets/sprite/clubs.idle-yawn.0.webp","s":260200,"v":"005beff5"},{"p":"assets/sprite/clubs.win.0.webp","s":77678,"v":"fd3a96ed"},{"p":"assets/sprite/crown.win.0.webp","s":101192,"v":"f998cf47"},{"p":"assets/sprite/diamonds.fight-hit.0.webp","s":189914,"v":"62bd8504"},{"p":"assets/sprite/diamonds.fight-L.0.webp","s":211372,"v":"f6f3b096"},{"p":"assets/sprite/diamonds.fight-R.0.webp","s":198286,"v":"bfcf5c12"},{"p":"assets/sprite/diamonds.idle-feather.0.webp","s":245504,"v":"3aae80cc"},{"p":"assets/sprite/diamonds.idle-poke.0.webp","s":229914,"v":"13c3a1b4"},{"p":"assets/sprite/diamonds.win.0.webp","s":88384,"v":"4b06dad0"},{"p":"assets/sprite/hat.win.0.webp","s":115904,"v":"c556e79a"},{"p":"assets/sprite/hearts.fight-hit.0.webp","s":269724,"v":"fd75bcaf"},{"p":"assets/sprite/hearts.fight-L.0.webp","s":187762,"v":"d0f9261c"},{"p":"assets/sprite/hearts.fight-R.0.webp","s":233624,"v":"1842b46b"},{"p":"assets/sprite/hearts.idle-polish.0.webp","s":323868,"v":"34a089d4"},{"p":"assets/sprite/hearts.idle-yawn.0.webp","s":324462,"v":"aa417ccc"},{"p":"assets/sprite/hearts.win.0.webp","s":84584,"v":"57e72e15"},{"p":"assets/sprite/hole.win.0.webp","s":116188,"v":"c9992370"},{"p":"assets/sprite/rabbit.bait.0.webp","s":568280,"v":"3d177c31"},{"p":"assets/sprite/rabbit.bigwin.0.webp","s":656368,"v":"6fa9dbb0"},{"p":"assets/sprite/rabbit.bored.0.webp","s":617678,"v":"a5f800f7"},{"p":"assets/sprite/rabbit.drink.0.webp","s":742840,"v":"85f3b6c5"},{"p":"assets/sprite/rabbit.flinch.0.webp","s":673308,"v":"83487847"},{"p":"assets/sprite/rabbit.idle.0.webp","s":642232,"v":"c9073d4c"},{"p":"assets/sprite/rabbit.joy.0.webp","s":415472,"v":"50ec220a"},{"p":"assets/sprite/rabbit.max.0.webp","s":656368,"v":"6fa9dbb0"},{"p":"assets/sprite/rabbit.multi.0.webp","s":596420,"v":"6bb2c13f"},{"p":"assets/sprite/rabbit.throw.0.webp","s":620306,"v":"065e76fe"},{"p":"assets/sprite/spades.fight-hit.0.webp","s":181472,"v":"99256e38"},{"p":"assets/sprite/spades.fight-L.0.webp","s":227484,"v":"26dd3c45"},{"p":"assets/sprite/spades.fight-R.0.webp","s":211104,"v":"98a6820f"},{"p":"assets/sprite/spades.idle-sneeze.0.webp","s":211412,"v":"6822e4e0"},{"p":"assets/sprite/spades.idle-trip.0.webp","s":229998,"v":"c23a25f0"},{"p":"assets/sprite/spades.win.0.webp","s":61688,"v":"c2293bdb"},{"p":"assets/sprite/watch.win.0.webp","s":119996,"v":"4bf8dbb0"},{"p":"assets/stage5/bg-1.webp","s":464630,"v":"a9015e59"},{"p":"assets/stage5/bg-2.webp","s":309810,"v":"b54e6b05"},{"p":"assets/stage5/bg-3.webp","s":333602,"v":"d743c3fb"},{"p":"assets/stage5/logo.webp","s":169202,"v":"2b4458d2"},{"p":"assets/stage5/tier-big.webp","s":318384,"v":"485a0578"},{"p":"assets/stage5/tier-huge.webp","s":348566,"v":"c1cc3c58"},{"p":"assets/stage5/tier-max.webp","s":411556,"v":"9b951b6f"},{"p":"assets/stage5/title-1.webp","s":104070,"v":"1e510388"},{"p":"assets/stage5/title-2.webp","s":88288,"v":"593c7de0"},{"p":"assets/stage5/title-3.webp","s":95536,"v":"11022b53"},{"p":"assets/sym/cat.webp","s":41956,"v":"46315b7b"},{"p":"assets/sym/caterpillar.webp","s":37604,"v":"0d0b4b9e"},{"p":"assets/sym/clubs.webp","s":28826,"v":"be66f14d"},{"p":"assets/sym/crown.webp","s":38128,"v":"b44cfeeb"},{"p":"assets/sym/diamonds.webp","s":26102,"v":"7a1b0f7c"},{"p":"assets/sym/hat.webp","s":36878,"v":"a3f6d1eb"},{"p":"assets/sym/hearts.webp","s":25978,"v":"2720420f"},{"p":"assets/sym/hole.webp","s":46386,"v":"44d535bf"},{"p":"assets/sym/spades.webp","s":22376,"v":"a96941f9"},{"p":"assets/sym/watch-red.webp","s":57968,"v":"12936955"},{"p":"assets/sym/watch.webp","s":59620,"v":"7fd91458"},{"p":"assets/symidle/cat-char.webp","s":17372,"v":"1aab9e34"},{"p":"assets/symidle/cat-grin.webp","s":6092,"v":"148943a0"},{"p":"assets/symidle/cat-tile.webp","s":29806,"v":"d2c91c5f"},{"p":"assets/symidle/caterpillar-char.webp","s":11406,"v":"113b11b8"},{"p":"assets/symidle/caterpillar-mask.webp","s":258,"v":"04662020"},{"p":"assets/symidle/caterpillar-tile.webp","s":29176,"v":"8bdb9c39"},{"p":"assets/symidle/clubs-char.webp","s":16810,"v":"127db776"},{"p":"assets/symidle/clubs-letter.webp","s":5858,"v":"1755d1b0"},{"p":"assets/symidle/clubs-tile.webp","s":14660,"v":"cd66d8fc"},{"p":"assets/symidle/crown-body.webp","s":62734,"v":"7af0a358"},{"p":"assets/symidle/crown-char.webp","s":21300,"v":"fc06298b"},{"p":"assets/symidle/crown-shine.webp","s":6764,"v":"e4418c21"},{"p":"assets/symidle/crown-tile.webp","s":20504,"v":"7ba2582f"},{"p":"assets/symidle/diamonds-char.webp","s":13680,"v":"d72334b8"},{"p":"assets/symidle/diamonds-letter.webp","s":5428,"v":"457aec3f"},{"p":"assets/symidle/diamonds-tile.webp","s":13480,"v":"03d84de9"},{"p":"assets/symidle/hat-char.webp","s":23272,"v":"4514b715"},{"p":"assets/symidle/hat-cup.webp","s":6116,"v":"84634e83"},{"p":"assets/symidle/hat-tile.webp","s":19184,"v":"439a96e5"},{"p":"assets/symidle/hearts-char.webp","s":19588,"v":"a403f169"},{"p":"assets/symidle/hearts-letter.webp","s":5704,"v":"4b4c934e"},{"p":"assets/symidle/hearts-tile.webp","s":10688,"v":"bea850b9"},{"p":"assets/symidle/hole-char.webp","s":28694,"v":"d97acf51"},{"p":"assets/symidle/hole-plate.webp","s":8132,"v":"d02c3830"},{"p":"assets/symidle/hole-tile.webp","s":48208,"v":"1a82d756"},{"p":"assets/symidle/spades-char.webp","s":10800,"v":"b05730a4"},{"p":"assets/symidle/spades-letter.webp","s":6204,"v":"a3ad6b01"},{"p":"assets/symidle/spades-tile.webp","s":12368,"v":"1642b877"},{"p":"assets/ui/btn-auto.webp","s":7484,"v":"41b880dd"},{"p":"assets/ui/btn-bonus.webp","s":9508,"v":"6792bcf3"},{"p":"assets/ui/btn-h.webp","s":8186,"v":"fdc58676"},{"p":"assets/ui/btn-info.webp","s":3628,"v":"a65e9629"},{"p":"assets/ui/btn-menu.webp","s":4958,"v":"e2a2767d"},{"p":"assets/ui/btn-minus.webp","s":4036,"v":"03437af3"},{"p":"assets/ui/btn-plus.webp","s":4686,"v":"837da8d3"},{"p":"assets/ui/btn-settings.webp","s":6618,"v":"b13ce3e1"},{"p":"assets/ui/btn-sound.webp","s":5982,"v":"d8002674"},{"p":"assets/ui/btn-spin.webp","s":15088,"v":"fefbc239"},{"p":"assets/ui/btn-turbo-2.webp","s":6528,"v":"25960c8c"},{"p":"assets/ui/btn-turbo-off.webp","s":5534,"v":"68f19b49"},{"p":"assets/ui/btn-turbo.webp","s":5906,"v":"542d88d7"},{"p":"assets/ui/frame.webp","s":115050,"v":"3e7ce229"},{"p":"assets/ui/layout.json","s":3416,"v":"2992906c"},{"p":"assets/ui/plate-1.webp","s":6110,"v":"b4a06524"},{"p":"assets/ui/plate-2.webp","s":5794,"v":"b29f4c11"},{"p":"assets/ui/plate-3.webp","s":5404,"v":"dd9da9c6"},{"p":"assets/ui/slab-face.webp","s":3794,"v":"863f1a79"},{"p":"assets/ui/slab.webp","s":6414,"v":"77e933bf"},{"p":"assets/ui/tier-well.webp","s":1072,"v":"63782383"},{"p":"assets/ui/win-dust.webp","s":1252,"v":"ac94149b"},{"p":"assets/ui/win-frame-corners.webp","s":12434,"v":"02c2c3c4"},{"p":"assets/ui/win-frame.webp","s":19416,"v":"3b0bdd3d"},{"p":"assets/ui/win-twinkle.webp","s":2190,"v":"ff8b7875"}];
 // ---- 00-config.js
 // API base: ?rgs= (local testing), else FRIES5_RGS at build time, else the live casino.
 const Q = new URLSearchParams(location.search);
@@ -3643,7 +3643,7 @@ async function settleRound(round, modeDef) {
     const paid = round.payout > 0 && !tier && fmtMoney(round.payout) !== '$0.00', under = paid && round.payout < round.amount * modeDef.cost;
     say(paid ? (under ? `Back ${fmtMoney(round.payout)}` : `Paid ${fmtMoney(round.payout)}`) : '');   // less than the stake is not sold as a win
   }
-  setStage(0);
+  if (sawRush && tier) await Stampede.out(tier, () => setStage(0)); else setStage(0);   // a14: the way back to base gets its own cover
 }
 
 // ---- 72-stampede.js
@@ -3651,12 +3651,22 @@ async function settleRound(round, modeDef) {
 // screen and night follows it in; with the screen covered, the base game is swapped for the bonus forest; then the hand goes round
 // again and the night follows it out. Drawn on one canvas, so there is no seam between the two scenes to see (polish bar s7 line 12):
 // only the night and the hand cross the screen. Ticks follow the hand. Name kept (Stampede) so the director's calls stay.
+// a14 (Oz 2026-11-29: new bonus places and transitions): a bonus may register its own full-screen cover. COVERS[tier](tier, swap) runs
+// the way in (swap() changes the stage while the screen is covered); COVERS.out(tier, swap) the way back to the base forest after the
+// total-win card. A tier with no cover keeps the clock wipe / hole fall below; no COVERS.out keeps the plain cut.
+const COVERS = {};
 const Stampede = {
   busy: false,
+  async out(tier, swap) {
+    if (RM || this.busy || !COVERS.out) { swap(); return; }
+    this.busy = true; trace('stampede', { tier, kind: 'out' });
+    try { await COVERS.out(tier, swap); } finally { this.busy = false; }
+  },
   ready() { return true; },
   async run(tier, swap) {
     tier = Math.max(1, Math.min(3, tier | 0));
     if (RM || this.busy) { trace('wipeSkipped', { rm: RM }); swap(); return; }
+    if (COVERS[tier]) { this.busy = true; trace('stampede', { tier, kind: 'cover' + tier }); try { await COVERS[tier](tier, swap); } finally { this.busy = false; } return; }
     const hole = Letters.holeImg();   // the painted rabbit hole is in (letters art): fall down it instead of the clock wipe
     if (hole) { this.busy = true; trace('stampede', { tier, kind: 'holeWipe' }); try { await holeWipe(tier, swap, hole); } finally { this.busy = false; } return; }
     this.busy = true; trace('stampede', { tier, kind: 'clockWipe' });
@@ -3694,6 +3704,462 @@ const Stampede = {
     });
     host.remove(); this.busy = false;
   },
+};
+
+// ---- 73-cover-a.js
+// a14 cover A (Oz 2026-11-29: new bonus places and transitions). Two full-screen covers that plug into the COVERS hook in 72-stampede.js:
+//   COVERS[1]  "Down The Rabbit Hole": the screen tips over the painted hole, which opens until it covers everything (the swap happens
+//              there, in the dark), then we fall through the tunnel with watches and teacups tumbling past, and drop out of the bottom
+//              of it into the bonus forest (the dark lifts off the top of the screen).
+//   COVERS.out the way back to the base forest after any bonus: a pocket-watch lid swings down over the screen and snaps shut (the swap
+//              happens under it), then swings open on the forest.
+// Both draw on one canvas over the whole screen (#stampede), so Petrik and the board never move. Every image is decoded at load and
+// cut into small ready canvases; a missing piece just leaves it out. Turbo 1.5x and Super Turbo 2x faster, like the clock wipe.
+const CoverA = {
+  im: {}, watch: null, cup: null, lids: new Map(),
+  init() {
+    for (const p of ['assets/sym/watch.webp', 'assets/symidle/hat-cup.webp']) {
+      const e = MANIFEST.find(x => x.p === p); if (!e) continue;
+      const im = new Image(); im.src = Assets.urls[p] || `${p}?v=${e.v}`; this.im[p] = im;
+      (im.decode ? im.decode() : Promise.resolve()).then(() => this.cut(p, im)).catch(() => {});
+    }
+  },
+  // the watch tile without its slab: a round cut of the case; the teacup: its box in the hat's idle art
+  cut(p, im) {
+    if (!im.naturalWidth) return;
+    const c = document.createElement('canvas'), x = c.getContext('2d');
+    if (p.endsWith('watch.webp')) {
+      const s = im.naturalWidth / 360, r = 100 * s; c.width = c.height = Math.ceil(r * 2);
+      x.beginPath(); x.arc(r, r, r, 0, Math.PI * 2); x.clip(); x.drawImage(im, 183 * s - r, 190 * s - r, r * 2, r * 2, 0, 0, r * 2, r * 2);
+      this.watch = c;
+    } else {
+      const k = im.naturalWidth / 321, bx = 116 * k, by = 3 * k, bw = 146 * k, bh = 102 * k;   // the cup's box in hat-cup (321 x 340)
+      c.width = Math.ceil(bw); c.height = Math.ceil(bh); x.drawImage(im, bx, by, bw, bh, 0, 0, bw, bh);
+      this.cup = c;
+    }
+  },
+  // the pocket-watch lid, drawn once per screen size at 0.6 scale (it is soft engraving, upscaling does not show)
+  lid(R) {
+    const key = Math.round(R), hit = this.lids.get(key); if (hit) return hit;   // kept per size (the warm-up draws a small one too)
+    const s = .6, r = R * s, c = document.createElement('canvas'); c.width = c.height = Math.ceil(r * 2);
+    const x = c.getContext('2d'), o = r;
+    let g = x.createRadialGradient(o * .82, o * .7, 0, o, o, r);
+    g.addColorStop(0, '#3A4E5C'); g.addColorStop(.45, '#22313C'); g.addColorStop(.85, '#121B24'); g.addColorStop(1, '#0D1218');
+    x.fillStyle = g; x.beginPath(); x.arc(o, o, r, 0, Math.PI * 2); x.fill();
+    // a soft sheen across the steel, upper left
+    g = x.createRadialGradient(o * .7, o * .55, 0, o * .7, o * .55, r * .9); g.addColorStop(0, 'rgba(160,190,205,.16)'); g.addColorStop(1, 'rgba(160,190,205,0)');
+    x.fillStyle = g; x.beginPath(); x.arc(o, o, r, 0, Math.PI * 2); x.fill();
+    const ring = (rr, w, c0, c1) => { const gg = x.createLinearGradient(o - rr, o - rr, o + rr, o + rr); gg.addColorStop(0, c0); gg.addColorStop(.5, c1); gg.addColorStop(1, c0); x.strokeStyle = gg; x.lineWidth = w; x.beginPath(); x.arc(o, o, rr, 0, Math.PI * 2); x.stroke(); };
+    // the outer case and its bezel, then a few turned lines (the screen shows the middle half of the lid, so the engraving sits there)
+    ring(r * .975, r * .05, '#B8841A', '#F0B429'); ring(r * .93, r * .012, '#B8841A', '#F0B429');
+    x.strokeStyle = 'rgba(240,180,41,.12)'; x.lineWidth = Math.max(1, r * .003); for (const k of [.5, .62, .76]) { x.beginPath(); x.arc(o, o, r * k, 0, Math.PI * 2); x.stroke(); }
+    // engraved dial: a scalloped gold ring, twelve marks, two hands closing on twelve (time's up)
+    const D0 = r * .36; x.strokeStyle = 'rgba(240,180,41,.5)'; x.lineWidth = Math.max(1, r * .006);
+    for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2; x.beginPath(); x.arc(o + Math.cos(a) * D0 * 1.12, o + Math.sin(a) * D0 * 1.12, D0 * .13, a + Math.PI * .55, a + Math.PI * 1.45, true); x.stroke(); }
+    ring(D0, r * .016, '#B8841A', '#F0B429'); ring(D0 * .82, r * .005, '#B8841A', '#F0B429');
+    x.fillStyle = 'rgba(240,180,41,.8)';
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, L = i % 3 ? .07 : .13; x.save(); x.translate(o + Math.cos(a) * D0 * (.9 - L / 2), o + Math.sin(a) * D0 * (.9 - L / 2)); x.rotate(a); x.fillRect(-D0 * L / 2, -r * .005, D0 * L, r * .01); x.restore(); }
+    x.lineCap = 'round'; x.strokeStyle = '#F0B429';
+    for (const [a, L, w] of [[-Math.PI / 2 - .09, .5, .016], [-Math.PI / 2 + .02, .72, .01]]) { x.lineWidth = r * w; x.beginPath(); x.moveTo(o, o); x.lineTo(o + Math.cos(a) * D0 * L, o + Math.sin(a) * D0 * L); x.stroke(); }
+    g = x.createRadialGradient(o, o, 0, o, o, r * .045); g.addColorStop(0, '#F0B429'); g.addColorStop(1, '#B8841A'); x.fillStyle = g; x.beginPath(); x.arc(o, o, r * .035, 0, Math.PI * 2); x.fill();
+    if (this.lids.size > 3) this.lids.clear(); this.lids.set(key, c); return c;
+  },
+};
+setTimeout(() => CoverA.init(), 0);
+// warm both covers once the page is idle, so the first bonus does not pay for it: the lid is drawn for this screen, and the painted hole
+// and the tumblers are drawn once into a small canvas (the first draw of a large picture uploads it, about 50 to 100 ms)
+setTimeout(function warm(n) {
+  const hole = Letters.holeImg(); n = n || 0;
+  if ((!hole || !CoverA.watch || !CoverA.cup) && n < 30) { setTimeout(warm, 1000, n + 1); return; }
+  const go = () => { try {
+    CoverA.lid(Math.hypot(innerWidth, innerHeight) / 2 * 1.04);
+    // both covers drawn unseen at a few moments on a 480 x 270 canvas (Chrome keeps canvases under 256 px on the CPU, which would not
+    // warm the GPU): the picture uploads and the drawing programs get built now instead of on the first bonus's first frames
+    const c = document.createElement('canvas'); c.width = 480; c.height = 270; const x = c.getContext('2d');
+    const a = holeFall(true), b = lidShut(true);
+    for (const q of [.1, .3, .5, .6, .75, .9]) { x.clearRect(0, 0, 480, 270); a(x, q, 480, 270); }
+    for (const q of [.2, .4, .45, .7]) { x.clearRect(0, 0, 480, 270); b(x, q, 480, 270); }
+    x.getImageData(0, 0, 1, 1);   // makes the draws happen now
+    trace('coverWarm', { hole: !!hole });
+  } catch (e) { /* drawn on first use instead */ } };
+  if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else go();
+}, 1500);
+
+// one canvas over the whole screen and a frame loop that always ends and always swaps once: a tab sent to the background (no frames)
+// still finishes on a timer, and a drawing error swaps and ends instead of leaving the cover up
+function coverRun(tier, D, swapAt, swap, draw, kind) {
+  const host = el('div', 'lv' + tier + ' cover-a ' + kind); host.id = 'stampede'; const cv = el('canvas', 'stm-wipe'); host.appendChild(cv); document.body.appendChild(host);
+  const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const x = cv.getContext('2d'); x.scale(dpr, dpr);
+  let swapped = false, over = false;
+  const doSwap = () => {
+    if (swapped) return; swapped = true;
+    let cover;   // local test pages with ?coverprobe=1: how solid the cover is at the swap (lowest alpha over a 24 x 14 grid)
+    if (LOCAL_PAGE && Q.has('coverprobe')) { const d = x.getImageData(0, 0, cv.width, cv.height).data; cover = 255;
+      for (let j = 0; j < 14; j++) for (let i = 0; i < 24; i++) { const px = Math.min(cv.width - 1, Math.round((i + .5) / 24 * cv.width)), py = Math.min(cv.height - 1, Math.round((j + .5) / 14 * cv.height)); cover = Math.min(cover, d[(py * cv.width + px) * 4 + 3]); }
+      for (const [px, py] of [[0, 0], [cv.width - 1, 0], [0, cv.height - 1], [cv.width - 1, cv.height - 1]]) cover = Math.min(cover, d[(py * cv.width + px) * 4 + 3]); }
+    trace('stampede', { tier, kind, swap: true, cover }); try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); }
+  };
+  return new Promise(done => {
+    const finish = () => { if (over) return; over = true; doSwap(); host.remove(); trace('stampede', { tier, kind, end: true }); done(); };
+    const t0 = performance.now(), guard = setTimeout(finish, D + 2500);
+    const frame = now => {
+      if (over) return;
+      const q = Math.min(1, (now - t0) / D);
+      try { x.clearRect(0, 0, W, H); draw(x, q, W, H); } catch (e) { trace('stampedeDrawError', String(e)); clearTimeout(guard); finish(); return; }
+      if (q >= swapAt) doSwap();
+      if (q < 1) requestAnimationFrame(frame); else { clearTimeout(guard); finish(); }
+    };
+    requestAnimationFrame(frame);
+  });
+}
+const coverK = () => (Time.sup ? 2 : Time.turbo ? 1.5 : 1) * TEST_SPEED;
+const cIO = u => u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+const cOut = u => 1 - Math.pow(1 - u, 3);
+
+// ---- COVERS[1]: Down The Rabbit Hole (about 1.6 s). 0 to .42 the hole opens (tipped: it starts low and squashed, as if seen from the
+// side, and rounds out as we tip over it); .42 to .7 fully dark, falling (swap at .44); .7 to 1 the dark lifts off the top as we drop
+// out of the bottom of the tunnel into the bonus forest.
+// holeFall(quiet) and lidShut(quiet) return the frame drawers, so the warm-up can draw them unseen (quiet: no sounds)
+function holeFall(quiet) {
+  const img = Letters.holeImg(), A = .42, B = .7;
+  // the tumblers: watches and teacups that fly out of the middle of the tunnel past the camera. Fixed angles so it reads the same every
+  // time; each lives a third of the cover, the last ones leave with the dark
+  const T = [];
+  const pics = [CoverA.watch, CoverA.cup].filter(Boolean);
+  if (pics.length) for (let i = 0; i < 7; i++) T.push({ pic: pics[i % pics.length], a: -2.2 + i * 2.39, t0: .4 + i * .055, life: .28, spin: (i % 2 ? 1 : -1) * (2.4 + i * .3), r0: i * .9, size: i % pics.length ? .19 : .24 });
+  let ticks = 0; if (!quiet) Sfx.whoosh();
+  return (x, q, W, H) => {
+    const cx = W / 2, cy = H / 2, diag = Math.hypot(W, H), m = Math.min(W, H);
+    const tunnel = (ang, side, alpha) => {   // the painted tunnel, turning; black under it so the cover is solid even without the art
+      x.fillStyle = '#05080B'; x.fillRect(-W, -H, W * 3, H * 3);
+      if (!img) return; x.save(); x.globalAlpha = alpha; x.translate(cx, cy); x.rotate(ang); x.drawImage(img, -side / 2, -side / 2, side, side); x.restore();
+    };
+    const tumblers = () => {
+      for (const t of T) {
+        const p = (q - t.t0) / t.life; if (p <= 0 || p >= 1) continue;
+        const z = p * p, d = diag * (.03 + .62 * z), s = m * t.size * (.15 + 1.5 * z);
+        x.save(); x.globalAlpha = Math.min(1, p * 5) * (p > .85 ? (1 - p) / .15 : 1);
+        x.translate(cx + Math.cos(t.a) * d, cy + Math.sin(t.a) * d * .8); x.rotate(t.r0 + t.spin * p);
+        const w = s, h = s * t.pic.height / t.pic.width; x.drawImage(t.pic, -w / 2, -h / 2, w, h); x.restore();
+      }
+    };
+    if (q < A) {
+      const u = q / A, e = cIO(u), rx = Math.max(2, diag * .58 * e), sq = .45 + .55 * e, oy = cy + H * .2 * (1 - e);
+      // the game tips away: the edges darken as the hole comes up
+      const v = x.createRadialGradient(cx, oy, rx * .8, cx, oy, diag * .75); v.addColorStop(0, 'rgba(5,8,11,0)'); v.addColorStop(1, `rgba(5,8,11,${(.6 * e).toFixed(3)})`);
+      x.fillStyle = v; x.fillRect(0, 0, W, H);
+      x.save(); x.translate(cx, oy); x.scale(1, sq); x.beginPath(); x.arc(0, 0, rx, 0, Math.PI * 2); x.restore();
+      x.save(); x.clip();
+      x.translate(0, oy - cy); x.translate(cx, cy); x.scale(1, sq); x.translate(-cx, -cy);   // the tunnel squashed with the opening
+      tunnel(u * Math.PI * .9, Math.max(rx * 2.3, diag * .25), 1);
+      x.restore();
+      if (e < .97) {   // the earthy lip of the hole
+        x.save(); x.translate(cx, oy); x.scale(1, sq); x.beginPath(); x.arc(0, 0, rx, 0, Math.PI * 2); x.restore();
+        x.strokeStyle = '#1A140E'; x.lineWidth = Math.max(5, m * .018); x.stroke();
+        x.strokeStyle = 'rgba(240,180,41,.35)'; x.lineWidth = Math.max(1.5, m * .004); x.stroke();
+      }
+    } else if (q < B) {
+      const u = (q - A) / (B - A);
+      tunnel(Math.PI * .9 + u * Math.PI * .8, diag * (1.33 + 2.2 * u * u), 1 - .3 * u);
+      tumblers();
+    } else {
+      // dropping out of the bottom: the whole dark rises off the top of the screen, a ragged earth edge at its foot
+      const u = (q - B) / (1 - B), lift = H * 1.25 * cIO(u), foot = H - lift;
+      x.save(); x.translate(0, -lift);
+      x.beginPath(); x.moveTo(-10, -H * 2); x.lineTo(W + 10, -H * 2); x.lineTo(W + 10, H);
+      const n = 9; for (let i = n; i >= 0; i--) x.lineTo(W * i / n, H + (i % 2 ? m * .035 : m * .012) + Math.sin(i * 1.7) * m * .012);
+      x.closePath(); x.save(); x.clip();
+      tunnel(Math.PI * 1.7 + u * Math.PI * .5, diag * (3.53 + 1.5 * u), .7 * (1 - u));
+      tumblers();
+      x.restore();
+      x.strokeStyle = '#2A2016'; x.lineWidth = Math.max(4, m * .012); x.stroke();
+      x.restore();
+      if (foot > -40) {   // a soft shadow under the rising edge on the new scene
+        const g = x.createLinearGradient(0, foot, 0, foot + m * .08); g.addColorStop(0, 'rgba(5,8,11,.45)'); g.addColorStop(1, 'rgba(5,8,11,0)');
+        x.fillStyle = g; x.fillRect(0, Math.max(0, foot), W, m * .08);
+      }
+    }
+    const tn = Math.floor(Math.min(q, A) / A * 5); if (tn > ticks) { ticks = tn; if (!quiet) Sfx.tick(); }
+  };
+}
+COVERS[1] = (tier, swap) => coverRun(tier, 1600 / coverK(), .44, swap, holeFall(false), 'cover1');
+
+// ---- COVERS.out: the way home (about 1.2 s, plays after every bonus, so it is short and quiet). A pocket-watch lid hinged above the
+// screen swings down and snaps shut (.38), holds a beat (swap at .42), and swings back up off the base forest.
+function lidShut(quiet) {
+  const SHUT = .38, OPEN = .52;
+  let snapped = false;
+  return (x, q, W, H) => {
+    const cx = W / 2, cy = H / 2, R = Math.hypot(W, H) / 2 * 1.04, lid = CoverA.lid(R);
+    const s0 = Math.max(0, (R - H / 2) / (2 * R) - .02);   // the part of the swing that is still above the screen is skipped
+    let s;
+    if (q < SHUT) { const u = q / SHUT; s = s0 + (1 - s0) * u * u * u; }   // falls shut, faster and faster
+    else if (q < OPEN) { const u = (q - SHUT) / (OPEN - SHUT); s = 1 - .025 * Math.sin(u * Math.PI) * (1 - u); }   // a small rebound at the snap
+    else { const u = (q - OPEN) / (1 - OPEN); s = 1 - (1 - s0) * cIO(u); }
+    if (!snapped && q >= SHUT) { snapped = true; if (!quiet) Sfx.tick(); }
+    s = Math.max(0, Math.min(1, s));
+    const top = cy - R, bottom = top + 2 * R * s;
+    if (q >= SHUT && q < OPEN) { x.fillStyle = '#0D1218'; x.fillRect(0, 0, W, H); }   // a solid floor under the shut lid (the corners)
+    // the lid's shadow on the screen just below its edge
+    const sh = Math.min(W, H) * .1, g = x.createLinearGradient(0, bottom - sh * .2, 0, bottom + sh); g.addColorStop(0, `rgba(5,8,11,${(.5 * s).toFixed(3)})`); g.addColorStop(1, 'rgba(5,8,11,0)');
+    x.fillStyle = g; x.fillRect(0, Math.max(0, bottom - sh * .2), W, sh * 1.2);
+    x.save(); x.translate(cx, top); x.scale(1, s); x.drawImage(lid, -R, 0, R * 2, R * 2);
+    const dim = (1 - s) * .55; if (dim > .01) { x.fillStyle = `rgba(5,8,11,${dim.toFixed(3)})`; x.beginPath(); x.arc(0, R, R, 0, Math.PI * 2); x.fill(); }   // edge-on is darker
+    x.restore();
+    if (q >= SHUT && q < OPEN + .08) {   // a gold glint runs round the rim at the snap
+      const u = (q - SHUT) / (OPEN + .08 - SHUT), a = -Math.PI / 2 + u * Math.PI * 1.4;
+      x.save(); x.strokeStyle = `rgba(255,230,160,${(.7 * Math.sin(u * Math.PI)).toFixed(3)})`; x.lineWidth = Math.max(3, Math.min(W, H) * .012); x.lineCap = 'round';
+      x.beginPath(); x.arc(cx, cy, Math.min(W, H) * .44, a, a + .6); x.stroke(); x.restore();
+    }
+  };
+}
+COVERS.out = (tier, swap) => coverRun(tier, 1200 / coverK(), .42, swap, lidShut(false), 'coverOut');
+
+// local test pages only: run either cover by hand (the way out is otherwise reached only at the end of a bonus)
+if (LOCAL_PAGE) window.__coverA = {
+  into: t => Stampede.run(t || 1, () => setStage(t || 1)),
+  out: t => { setStage(t || 1); return Stampede.out(t || 1, () => setStage(0)); },
+  get art() { return { watch: !!CoverA.watch, cup: !!CoverA.cup, hole: !!Letters.holeImg() }; },
+};
+
+// ---- 73-cover-b.js
+// a14 covers b (Oz 2026-11-29: new bonus places and transitions): the ways into the tier 2 and tier 3 bonuses, on the COVERS hook in
+// 72-stampede.js. Both draw on one full-screen canvas (#stampede, over everything, so Petrik is never moved), call swap() once while
+// the screen is fully covered, and keep 60 fps by drawing the cloth and every card once into offscreen canvases before the first frame.
+//   COVERS[2] Mad Tea Party: a long bone-white tablecloth whips in from the left with the game's teacups riding on saucers; covered,
+//             the stage swaps; then it is yanked back out to the left, the tablecloth trick: the cups stay put, wobble and fade.
+//   COVERS[3] Off With Their Heads: the guard cards shuffle in, row by row from alternate sides, until nothing shows through; a red
+//             flourish is drawn across them; covered, the stage swaps; then they fan and fly off from the middle out.
+// Art: assets/symidle/hat-cup.webp (the cup), assets/symidle/<suit>-letter.webp and <suit>-char.webp (the guards). Loaded and decoded
+// at start; anything not in yet falls back to drawn shapes, so a cover never waits.
+const CoverB = {
+  img: {}, box: {}, started: false,
+  INK: '#15191E', BONE: '#F2E9D8', RED: '#B8202F',
+  SUITS: [['hearts', '#C8283A', 'A'], ['spades', '#6B4FA8', 'K'], ['clubs', '#3F8F3A', 'Q'], ['diamonds', '#D98A1C', 'J']],
+  files() { return ['symidle/hat-cup', ...this.SUITS.flatMap(([s]) => [`symidle/${s}-letter`, `symidle/${s}-char`])]; },
+  prep() {
+    if (this.started || typeof MANIFEST === 'undefined') return; this.started = true;
+    for (const f of this.files()) {
+      const p = `assets/${f}.webp`, e = MANIFEST.find(x => x.p === p); if (!e) continue;
+      const im = new Image(); im.decoding = 'async'; im.src = Assets.urls[p] || `${p}?v=${e.v}`; this.img[f] = im;
+      const fit = () => { this.box[f] = this.bbox(im); };
+      (im.decode ? im.decode() : new Promise((ok, no) => { im.onload = ok; im.onerror = no; })).then(fit).catch(() => {});
+    }
+  },
+  ok(f) { const im = this.img[f]; return im && im.complete && im.naturalWidth && this.box[f] ? im : null; },
+  // the painted part of a cut-out (the art sits on a transparent square): measured once on a small copy
+  bbox(im) {
+    const n = 96, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.drawImage(im, 0, 0, n, n);
+    const d = x.getImageData(0, 0, n, n).data; let x0 = n, y0 = n, x1 = -1, y1 = -1;
+    for (let y = 0; y < n; y++) for (let i = 0; i < n; i++) if (d[(y * n + i) * 4 + 3] > 24) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    if (x1 < 0) return null; const sx = im.naturalWidth / n, sy = im.naturalHeight / n;
+    return { x: x0 * sx, y: y0 * sy, w: (x1 - x0 + 1) * sx, h: (y1 - y0 + 1) * sy };
+  },
+  // a canvas host like the clock wipe's; the cover owns it until done
+  host(tier, cls) {
+    const host = el('div', 'lv' + tier + ' ' + cls); host.id = 'stampede'; const cv = el('canvas', 'stm-wipe'); host.appendChild(cv); document.body.appendChild(host);
+    const W = innerWidth, H = innerHeight, dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
+    const x = cv.getContext('2d'); x.scale(dpr, dpr); return { host, x, W, H, dpr };
+  },
+  offscreen(w, h, dpr) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr)); const x = c.getContext('2d'); x.scale(dpr, dpr); return { c, x }; },
+  speed() { return (Time.sup ? 2 : Time.turbo ? 1.5 : 1) * TEST_SPEED; },
+  loop(D, frame) {
+    return new Promise(done => { const t0 = performance.now(); const f = now => { const q = Math.min(1, (now - t0) / D); frame(q, now); if (q < 1) requestAnimationFrame(f); else done(); }; requestAnimationFrame(f); });
+  },
+  rnd(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; },
+  rr(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); },
+};
+setTimeout(() => CoverB.prep(), 0);
+
+const eOut3 = u => 1 - Math.pow(1 - u, 3), eIn3 = u => u * u * u, eOutBack = u => { const c = 1.5; return 1 + (c + 1) * Math.pow(u - 1, 3) + c * Math.pow(u - 1, 2); };
+const clamp01 = u => u < 0 ? 0 : u > 1 ? 1 : u;
+
+// ---- Mad Tea Party: the tablecloth trick
+COVERS[2] = async function teaCover(tier, swap) {
+  CoverB.prep();
+  const C = CoverB, D = 1600 / C.speed(), { host, x, W, H, dpr } = C.host(tier, 'tea'), R = C.rnd(2911);
+  // the cloth, drawn once: bone ground, long horizontal folds (light over shadow) with ink creases, wider than the screen
+  const TW = W * 1.5, cl = C.offscreen(TW, H, dpr), t = cl.x;
+  t.fillStyle = C.BONE; t.fillRect(0, 0, TW, H);
+  const folds = Math.max(5, Math.round(H / 120));
+  for (let i = 0; i < folds; i++) {
+    const y = (i + .5 + (R() - .5) * .6) * H / folds, h = H / folds * (.5 + R() * .4);
+    const g = t.createLinearGradient(0, y - h / 2, 0, y + h / 2);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.35, 'rgba(255,253,246,.55)'); g.addColorStop(.62, 'rgba(120,102,80,.22)'); g.addColorStop(1, 'rgba(120,102,80,0)');
+    t.fillStyle = g; t.fillRect(0, y - h / 2, TW, h);
+    // the crease: a tapering ink line, darker in the middle of its run
+    const x0 = R() * TW * .3, x1 = TW * (.55 + R() * .45), wob = h * .08, lw = Math.max(1.5, Math.min(W, H) * .0035);
+    for (let k = 0; k < 2; k++) {
+      t.beginPath(); for (let s = 0; s <= 24; s++) { const u = s / 24, X = x0 + (x1 - x0) * u, Y = y + h * .1 + Math.sin(u * 7 + i) * wob; s ? t.lineTo(X, Y) : t.moveTo(X, Y); }
+      t.strokeStyle = k ? 'rgba(21,25,30,.55)' : 'rgba(21,25,30,.18)'; t.lineWidth = k ? lw : lw * 3; t.lineCap = 'round'; t.stroke();
+    }
+  }
+  // a faint weave so the cloth reads as cloth at full screen
+  t.fillStyle = 'rgba(150,130,100,.05)'; const step = Math.max(6, Math.round(Math.min(W, H) / 90)); for (let y = 0; y < H; y += step) t.fillRect(0, y, TW, 1);
+
+  // cups on saucers, at their places on the cloth (screen x once the cloth has stopped)
+  const S = Math.max(64, Math.min(180, Math.min(W, H) * .19)), cups = [];
+  const cols = Math.max(2, Math.round(W / (S * 2.3))), rows = Math.max(2, Math.round(H / (S * 2.2)));
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (R() < .25) continue;
+    cups.push({ fx: (c + .5 + (r % 2 ? .25 : -.25) + (R() - .5) * .3) * W / cols, fy: (r + .62 + (R() - .5) * .25) * H / rows, ph: R() * 6.28, sz: S * (.85 + R() * .3), dir: R() < .5 ? -1 : 1 });
+  }
+  const cup = C.ok('symidle/hat-cup'), cb = cup && C.box['symidle/hat-cup'];
+  const drawCup = (cx, cy, s, ang, a) => {
+    x.save(); x.globalAlpha = a; x.translate(cx, cy); x.rotate(ang);
+    // the saucer: a bone ellipse with an ink rim and a red band (drawn, the art has no saucer)
+    const sw = s * .62, sh = s * .16, lw = Math.max(2, s * .028);
+    x.fillStyle = 'rgba(15,18,22,.22)'; x.beginPath(); x.ellipse(s * .04, sh * .55, sw, sh, 0, 0, 6.283); x.fill();
+    x.fillStyle = '#F7F1E4'; x.strokeStyle = C.INK; x.lineWidth = lw; x.beginPath(); x.ellipse(0, 0, sw, sh, 0, 0, 6.283); x.fill(); x.stroke();
+    x.strokeStyle = C.RED; x.lineWidth = lw * .9; x.beginPath(); x.ellipse(0, 0, sw * .78, sh * .7, 0, 0, 6.283); x.stroke();
+    if (cup && cb) { const h = s * .72, w = h * cb.w / cb.h; x.drawImage(cup, cb.x, cb.y, cb.w, cb.h, -w * .45, -h * .93, w, h); }
+    else { x.fillStyle = '#F7F1E4'; x.strokeStyle = C.INK; x.lineWidth = lw; x.beginPath(); x.moveTo(-s * .3, -s * .5); x.lineTo(s * .3, -s * .5); x.quadraticCurveTo(s * .28, -s * .02, 0, -s * .02); x.quadraticCurveTo(-s * .28, -s * .02, -s * .3, -s * .5); x.fill(); x.stroke(); }
+    x.restore();
+  };
+
+  // the leading edge: the cloth's left part is always off screen, its right edge ripples as it whips
+  const L_IN0 = -W * .25, L_HOLD = W * 1.12, L_OUT = -W * .3, IN_END = .40, OUT0 = .52, OUT_END = .76, SWAP = .45;
+  const lead = q => q < IN_END ? L_IN0 + (L_HOLD - L_IN0) * eOut3(q / IN_END) : q < OUT0 ? L_HOLD : L_OUT + (L_HOLD - L_OUT) * (1 - eIn3(clamp01((q - OUT0) / (OUT_END - OUT0))));
+  const amp = q => W * (q < IN_END ? .02 + .05 * (1 - q / IN_END) : q < OUT0 ? .018 : .02 + .05 * clamp01((q - OUT0) / (OUT_END - OUT0)));   // max .07 W, so the held cloth (1.12 W) always clears the right side
+  const edge = (y, L, A, ph) => L + A * (.6 * Math.sin(y / H * 6.9 + ph) + .4 * Math.sin(y / H * 16 - ph * 1.7));
+  const N = 28, xs = new Float32Array(N + 1);
+  const outline = (dx, dy) => { x.beginPath(); x.moveTo(-50 + dx, -20 + dy); for (let i = 0; i <= N; i++) x.lineTo(xs[i] + dx, -20 + (H + 40) * i / N + dy); x.lineTo(-50 + dx, H + 20 + dy); x.closePath(); };
+  let swapped = false, yanked = false; Sfx.whoosh();
+  await C.loop(D, q => {
+    x.clearRect(0, 0, W, H);
+    const L = lead(q), A = amp(q), ph = q * 14;
+    if (L > -W * .2) {
+      for (let i = 0; i <= N; i++) xs[i] = edge(-20 + (H + 40) * i / N, L, A, ph);
+      x.fillStyle = 'rgba(10,12,16,.28)'; outline(W * .012, H * .01); x.fill();   // its shadow on the screen
+      x.save(); outline(0, 0); x.clip();
+      x.drawImage(cl.c, L - TW, 0, TW, H);   // the folds travel with the cloth
+      // the hem: a red border band just inside the leading edge, between two ink lines
+      const hem = Math.max(10, Math.min(W, H) * .03), lw = Math.max(2, Math.min(W, H) * .004);
+      x.lineJoin = 'round';
+      for (const [off, col, w] of [[hem * 1.6, C.INK, lw], [hem * 1.6 + lw * 1.5, C.RED, hem * .55], [hem * 2.4, C.INK, lw]]) {
+        x.beginPath(); for (let i = 0; i <= N; i++) { const X = xs[i] - off, Y = -20 + (H + 40) * i / N; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.strokeStyle = col; x.lineWidth = w; x.stroke();
+      }
+      // the curl at the edge: shadow just inside it
+      x.beginPath(); for (let i = 0; i <= N; i++) { const X = xs[i] - hem * .5, Y = -20 + (H + 40) * i / N; i ? x.lineTo(X, Y) : x.moveTo(X, Y); } x.strokeStyle = 'rgba(90,72,52,.22)'; x.lineWidth = hem; x.stroke();
+      x.restore();
+      outline(0, 0); x.strokeStyle = C.INK; x.lineWidth = Math.max(3, Math.min(W, H) * .006); x.lineJoin = 'round'; x.stroke();
+    }
+    // the cups: riding in on the cloth, tipping as it stops; when it is yanked they stay put, jolt, settle and fade
+    const tIn = Math.max(0, q - IN_END) * D / 1000, tOut = Math.max(0, q - OUT0) * D / 1000, fade = 1 - clamp01((q - .84) / .16);
+    for (const c of cups) {
+      let cx = c.fx + (L - L_HOLD), ang, hop = 0;
+      if (q < OUT0) {
+        if (cx > edge(c.fy, L, A, ph) - c.sz * .55) continue;   // not on the cloth yet
+        // riding in they lean back; as the cloth stops they tip forward and rock
+        ang = q < IN_END ? -.22 * (1 - q / IN_END) + .5 * Math.pow(q / IN_END, 6) : .3 * Math.cos(tIn * 22) * Math.exp(-tIn * 7) + .04 * Math.sin(c.ph);
+      } else {
+        cx = c.fx; ang = .34 * c.dir * Math.sin(tOut * 26 + c.ph) * Math.exp(-tOut * 6); hop = -c.sz * .1 * Math.max(0, Math.sin(Math.min(Math.PI, tOut * 16)));
+      }
+      drawCup(cx, c.fy + hop, c.sz, ang, fade);
+    }
+    if (!swapped && q >= SWAP) { swapped = true; try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+    if (!yanked && q >= OUT0) { yanked = true; Sfx.whoosh(); }
+  });
+  if (!swapped) { try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+  host.remove();
+};
+
+// ---- Off With Their Heads: a wall of guard cards, a red flourish, then they fan and fly
+COVERS[3] = async function cardCover(tier, swap) {
+  CoverB.prep();
+  const C = CoverB, D = 1700 / C.speed(), { host, x, W, H, dpr } = C.host(tier, 'cards'), R = C.rnd(4173);
+  const cw = Math.max(70, Math.min(H * .34 * .7, W * .36)), ch = cw / .7, rad = cw * .08;
+  // the five faces, drawn once: four guards (bone card, ink outline, a suit-coloured inner border, the letter in two corners,
+  // the guard in the middle) and a red back with a bone lattice
+  const pad = cw * .06, face = C.SUITS.map(([s, col, letter]) => {
+    const o = C.offscreen(cw + pad * 2, ch + pad * 2, dpr), g = o.x; g.translate(pad, pad);
+    C.rr(g, 0, 0, cw, ch, rad); g.fillStyle = C.BONE; g.fill(); g.lineWidth = Math.max(2, cw * .03); g.strokeStyle = C.INK; g.stroke();
+    C.rr(g, cw * .07, cw * .07, cw * .86, ch - cw * .14, rad * .6); g.lineWidth = Math.max(1.5, cw * .016); g.strokeStyle = col; g.stroke();
+    const guard = C.ok(`symidle/${s}-char`), gb = guard && C.box[`symidle/${s}-char`];
+    if (guard) { const h = ch * .62, w = Math.min(cw * .8, h * gb.w / gb.h), hh = w * gb.h / gb.w; g.drawImage(guard, gb.x, gb.y, gb.w, gb.h, (cw - w) / 2 + cw * .04, ch * .9 - hh, w, hh); }
+    const let_ = C.ok(`symidle/${s}-letter`), lb = let_ && C.box[`symidle/${s}-letter`];
+    const corner = () => { if (let_) { const h = ch * .26, w = h * lb.w / lb.h; g.drawImage(let_, lb.x, lb.y, lb.w, lb.h, cw * .09, cw * .09, w, h); }
+      else { g.fillStyle = col; g.font = `900 ${Math.round(ch * .16)}px TimesUp, Georgia, serif`; g.textBaseline = 'top'; g.fillText(letter, cw * .12, cw * .1); } };
+    corner(); g.save(); g.translate(cw, ch); g.rotate(Math.PI); g.globalAlpha = .9; corner(); g.restore();
+    return o.c;
+  });
+  const back = (() => {
+    const o = C.offscreen(cw + pad * 2, ch + pad * 2, dpr), g = o.x; g.translate(pad, pad);
+    C.rr(g, 0, 0, cw, ch, rad); g.fillStyle = '#8E1D2A'; g.fill();
+    g.save(); g.clip(); g.strokeStyle = 'rgba(242,233,216,.35)'; g.lineWidth = Math.max(1, cw * .012); const st = cw * .14;
+    for (let k = -ch; k < cw + ch; k += st) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k - ch, ch); g.stroke(); g.beginPath(); g.moveTo(k - ch, 0); g.lineTo(k, ch); g.stroke(); }
+    g.restore();
+    C.rr(g, cw * .08, cw * .08, cw * .84, ch - cw * .16, rad * .6); g.lineWidth = Math.max(2, cw * .025); g.strokeStyle = C.BONE; g.stroke();
+    g.fillStyle = C.BONE; g.strokeStyle = C.INK; g.lineWidth = Math.max(1.5, cw * .015); g.beginPath(); g.ellipse(cw / 2, ch / 2, cw * .2, ch * .16, 0, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = C.RED; g.beginPath(); g.ellipse(cw / 2, ch / 2, cw * .1, ch * .08, 0, 0, 6.283); g.fill();
+    C.rr(g, 0, 0, cw, ch, rad); g.lineWidth = Math.max(2, cw * .03); g.strokeStyle = C.INK; g.stroke();
+    return o.c;
+  })();
+  // the wall: rows overlapping by about 40 percent, cards by about 34 percent, each turned a few degrees
+  const dx = cw * .66, dy = ch * .6, rows = Math.ceil((H + ch * .3) / dy) + 1, cols = Math.ceil((W + cw * .6) / dx) + 1;
+  const cards = [], cx0 = W / 2, cy0 = H / 2, diag = Math.hypot(W, H);
+  for (let r = 0; r < rows; r++) {
+    const fromLeft = r % 2 === 0;
+    for (let c = 0; c < cols; c++) {
+      const tx = -cw * .3 + c * dx + (r % 2 ? dx * .5 : 0), ty = -ch * .35 + r * dy, mx = tx + cw / 2, my = ty + ch / 2;
+      const order = fromLeft ? cols - 1 - c : c;   // the far card leads in, so the near ones land on top of it last
+      const d = Math.hypot(mx - cx0, my - cy0) / (diag / 2), ang = Math.atan2(my - cy0, mx - cx0) + (R() - .5) * .6;
+      cards.push({ r, tx, ty, rot: (R() - .5) * .17, spr: R() < .2 ? back : face[(r * 3 + c) % 4],
+        tin: r / rows * .14 + order * (.075 / cols), sx: fromLeft ? -cw * 1.6 - order * cw * .1 : W + cw * .6 + order * cw * .1, lift: (R() - .5) * ch * .3,
+        tout: .54 + Math.min(1, d) * .15 + R() * .02, vx: Math.cos(ang), vy: Math.sin(ang), spin: (R() - .5) * 5, fan: (R() < .5 ? -1 : 1) * (.25 + R() * .25) });
+    }
+  }
+  cards.sort((a, b) => a.r - b.r || a.tin - b.tin);   // lower rows over upper ones: each card's letter corner shows
+  const TRAVEL = .2, OUT_DUR = .29, SWAP = .47;
+  // the red flourish: two loops drawn across the middle of the wall, ink under red, ending on a heart pip
+  const FP = 120, fx = new Float32Array(FP + 1), fy = new Float32Array(FP + 1), FR = Math.min(W, H) * .15;
+  for (let i = 0; i <= FP; i++) { const s = i / FP, b = Math.pow(Math.sin(Math.PI * s), 2); fx[i] = W * (.08 + .84 * s) + FR * Math.sin(4 * Math.PI * s) * b; fy[i] = H * .5 - FR * .9 * (1 - Math.cos(4 * Math.PI * s)) * b + H * .05 * Math.sin(2 * Math.PI * s); }
+  const flourish = (upto, a) => {
+    const n = Math.max(1, Math.round(upto * FP)), lw = Math.max(6, Math.min(W, H) * .022);
+    x.save(); x.globalAlpha = a; x.lineCap = 'round'; x.lineJoin = 'round';
+    for (const [col, w] of [[C.INK, lw * 1.9], [C.RED, lw]]) { x.beginPath(); x.moveTo(fx[0], fy[0]); for (let i = 1; i <= n; i++) x.lineTo(fx[i], fy[i]); x.strokeStyle = col; x.lineWidth = w; x.stroke(); }
+    if (upto >= 1) {   // the pip at the end: a heart, drawn
+      const hx = fx[FP] + lw * 2.2, hy = fy[FP], s = lw * 2.6;
+      x.beginPath(); x.moveTo(hx, hy + s * .9); x.bezierCurveTo(hx - s * 1.3, hy, hx - s * .7, hy - s * .9, hx, hy - s * .35); x.bezierCurveTo(hx + s * .7, hy - s * .9, hx + s * 1.3, hy, hx, hy + s * .9); x.closePath();
+      x.fillStyle = C.RED; x.fill(); x.strokeStyle = C.INK; x.lineWidth = lw * .45; x.stroke();
+    }
+    x.restore();
+  };
+  const sw = cw + pad * 2, sh = ch + pad * 2;
+  // one card, by a straight transform (no save/restore); landed cards are baked into the wall layer in draw order, so the held wall is
+  // one blit a frame instead of a hundred cards
+  const put = (g, k, px, py, rot, s) => { const c = Math.cos(rot) * s * dpr, n = Math.sin(rot) * s * dpr; g.setTransform(c, n, -n, c, (px + cw / 2) * dpr, (py + ch * .9) * dpr); g.drawImage(k.spr, -sw / 2, -ch * .9 - pad, sw, sh); };
+  const wall = C.offscreen(W, H, dpr); let baked = 0;
+  let swapped = false, rowSnd = -1, flew = false; Sfx.whoosh();
+  await C.loop(D, q => {
+    x.clearRect(0, 0, W, H);
+    // a dark red felt fills in behind each row once all of it has landed (the cards already cover it; this only makes sure)
+    let full = 0; for (let r = 0; r < rows; r++) { const last = r / rows * .14 + .075 + TRAVEL; if (q >= last && q < .54) full = r + 1; else break; }
+    if (full) { x.fillStyle = '#3A0F16'; x.fillRect(0, 0, W, Math.min(H, -ch * .35 + full * dy + ch * .5)); }
+    if (q < .54) { while (baked < cards.length && q >= cards[baked].tin + TRAVEL) { const k = cards[baked++]; put(wall.x, k, k.tx, k.ty, k.rot, 1); } if (baked) x.drawImage(wall.c, 0, 0, W, H); }
+    for (let i = q < .54 ? baked : 0; i < cards.length; i++) {
+      const k = cards[i]; let px, py, rot, sx = 1;
+      if (q < k.tin) continue;
+      if (q < k.tout) {
+        const u = clamp01((q - k.tin) / TRAVEL), e = eOutBack(u);
+        px = k.sx + (k.tx - k.sx) * e; py = k.ty + k.lift * (1 - eOut3(u)) - Math.sin(Math.PI * u) * ch * .12; rot = k.rot + (1 - eOut3(u)) * .45 * (k.sx < 0 ? -1 : 1);
+      } else {
+        const u = (q - k.tout) / OUT_DUR; if (u >= 1) continue;
+        const fan = eOut3(clamp01(u / .35)), fly = eIn3(clamp01((u - .15) / .85)) * diag * 1.15;
+        px = k.tx + k.vx * fly + k.fan * cw * .25 * fan; py = k.ty + k.vy * fly - ch * .06 * fan; rot = k.rot + k.fan * fan + k.spin * fly / diag; sx = 1 + .12 * fan;
+      }
+      put(x, k, px, py, rot, sx);
+    }
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const rIn = Math.floor(q / .14 * rows); if (q < .16 && rIn > rowSnd && rIn % 2 === 0) { rowSnd = rIn; Sfx.softTick(); }
+    if (q >= .36 && q < .7) flourish(eOut3(clamp01((q - .36) / .12)), 1 - clamp01((q - .56) / .12));
+    if (!swapped && q >= SWAP) { swapped = true; Sfx.sweep(); try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+    if (!flew && q >= .55) { flew = true; Sfx.whoosh(); }
+  });
+  if (!swapped) { try { swap(); } catch (e) { trace('stampedeSwapError', String(e)); } }
+  host.remove();
 };
 
 // ---- 74-moments.js
