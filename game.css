@@ -764,6 +764,10 @@ html.moment #boardFrame #clipLayer{opacity:.2}
 html.sidelogo #title{display:none}
 #moment .ov-title{display:block;width:min(86vw,660px);max-height:40vh;object-fit:contain;margin:.1em 0 .2em;filter:drop-shadow(0 6px 0 #0D121899);animation:moIn .5s cubic-bezier(.2,1.5,.4,1) both}
 
+/* a13 (Oz 2026-11-29: Petrik "should not move from his spot ever, even when theres a win"): the still-pose fallbacks no longer lunge,
+   hop, shiver or slump; at most a breath that grows up from his soles, so his feet never leave the spot */
+.pose-throw,.pose-multi,.pose-bigorder,.pose-win,.pose-max,.pose-tease,.pose-lose{animation:bob 2.6s ease-in-out infinite}
+
 /* ==== Time's Up skin (Stage 5). Loaded after the FRIES game.css (appended by the builds). Palette: STYLE-BIBLE.md only.
    Night #121B24 #1E2A33, slate #3D5560 #6F8794, bone #DCD6C8 #F2EDE4, coat navy #22305E, gold #F0B429 #B8841A (+ #FFE6A0
    highlight), last-tick red #E0352B, ink #0D1218. Layout is set inline by 63-layout.js (the approved one-screen layout). ==== */
@@ -2743,3 +2747,15 @@ html body .sheet,html body #modalBuy .sheet.dtboard,html body .cfwin{
 /* ==== end B1-MENUS ==== */
 /* B3 (2026-11-29): short landscape phones, the corner charm sat over the end of the card title ("Drink M", "Now Or Neve"). Smaller charm tucked in the corner, title nudged left of it */
 @media (orientation:landscape) and (max-height:520px){html body #modalBuy #cards .cface{justify-content:flex-start;padding-left:4%}html body #modalBuy #cards .cface .cplq{width:80%!important}html body #modalBuy #cards .ccharm{width:19%;right:2%;bottom:3%}}
+
+/* a13 (Oz 2026-11-29: the bonus bar ran under the WIN plate). The bar's two halves are plain groups; when rushFit() finds the WIN plate
+   on the bar's row the bar becomes two plates either side of it, the same width each so the gap stays centred on the board like WIN */
+#rushbar .rbL,#rushbar .rbR{display:contents}
+#rushbar .rbG{display:none}
+html body #rushbar.split{display:grid;grid-template-columns:1fr var(--rbg,0px) 1fr;align-items:stretch;gap:0;padding:0;background:none!important;border-width:0!important;box-shadow:none!important}
+html body #rushbar.split .rbL,html body #rushbar.split .rbR{display:flex;align-items:baseline;gap:1.1em;padding:.35em 1.1em;background:linear-gradient(#3D5560,#1E2A33);border:3px solid var(--ink);border-radius:12px;box-shadow:0 0 0 2px #6F8794,0 4px 0 var(--ink)}
+html body #rushbar.split .rbL{justify-content:flex-end}
+html body #rushbar.split .rbG{display:block}
+html body #rushbar.split .rn{border-bottom:0;padding-bottom:0;margin-bottom:0}
+html body #rushbar.split{transform:translate(calc(-50% + var(--rbx,0px)),-30%)}
+html body #rushbar.split{width:max-content;max-width:none}   /* a13: an absolute box is capped at half the frame's width (left:50%); the split bar takes its own width so the gap stays round WIN */
