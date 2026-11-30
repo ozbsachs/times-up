@@ -2713,11 +2713,14 @@ const calm = (normal, fast) => (Time.turbo ? fast : normal);
 // a13 (Oz 2026-11-29: bonus "feels like I'm playing it on turbo", "slow it down to like 1.2s per full round"): the bonus's throws, hits
 // and holds run at the base game's factor; its WIN count is about 1.2 s (meterMs) and every count-up starts slow and speeds up (k*k)
 const A9 = { bonus: .75, base: .75 };
+// a13b (Oz 2026-11-29: "money count up is still way too fast, slow it down like 80%"): every money count-up at normal speed runs 1.8x as
+// long (WIN box, win banner, big-win card, total-win card); Turbo keeps its counts
+const COUNT_SLOW = 1.8, slowCount = ms => (Time.turbo ? ms : Math.round(ms * COUNT_SLOW));
 const brisk = () => (Time.turbo ? 1 : UI.rushing ? A9.bonus : A9.base);
 const quick = (normal, fast) => (Time.turbo ? fast : Math.round(normal * brisk()));
 // how long the WIN box counts a line win, by its size in x-bet: about 0.5 s for change, 1.1 s at 10x, up to 1.9 s (was 0.36 or 0.56 s)
 // a9: the bonus's count runs at A9.bonus; the base game's WIN count keeps its a5 length (Oz asked for it; only its throws and hits got quicker)
-const meterMs = pay => (UI.rushing && !Time.turbo ? 1200 : calm(Math.min(1900, Math.round(520 + 520 * Math.log10(1 + Math.max(0, pay)))), pay >= 2 ? 560 : 360));
+const meterMs = pay => slowCount(UI.rushing && !Time.turbo ? 1200 : calm(Math.min(1900, Math.round(520 + 520 * Math.log10(1 + Math.max(0, pay)))), pay >= 2 ? 560 : 360));
 
 function setStage(tier) {
   document.body.className = document.body.className.replace(/theme-\w+/g, '').trim() + ' ' + THEME_OF_TIER[tier];
@@ -2727,12 +2730,12 @@ function setStage(tier) {
   if (typeof Motes !== 'undefined') Motes.setTier(tier);
   trace('bg', name);
 }
-function rushbar(html) { const b = $('rushbar'); if (html) { b.innerHTML = html; b.classList.add('on'); rushFit(); } else { b.classList.remove('on'); b.innerHTML = ''; } }
+function rushbar(html) { const b = $('rushbar'); if (html) { b.innerHTML = html; b.classList.add('on'); rushFit(); } else { b.classList.remove('on'); b.innerHTML = ''; const w = $('winTicket'); if (w) w.style.translate = ''; } }
 // a13 (Oz 2026-11-29, bonus bar under the WIN plate: "its overlayed", "nothing can overlap anything"): when the bar and the WIN plate
 // share a row, the bar opens a gap the plate's width in its middle: the bonus name on its own plate left of WIN, spin count and total right
 function rushFit() {
   const b = $('rushbar'), w = $('winTicket'); if (!b || !b.classList.contains('on')) return;
-  b.classList.remove('split'); b.style.removeProperty('--rbg'); b.style.removeProperty('--rbx'); b.style.removeProperty('font-size');
+  b.classList.remove('split'); b.style.removeProperty('--rbg'); b.style.removeProperty('--rbx'); b.style.removeProperty('font-size'); if (w) w.style.translate = '';
   if (!w) return;
   let r = b.getBoundingClientRect(); const c = w.getBoundingClientRect();
   if (!(c.width && r.left < c.right && c.left < r.right && r.top < c.bottom && c.top < r.bottom)) return;
@@ -2745,6 +2748,9 @@ function rushFit() {
     if (!F || !F.width || (r.left >= F.left - 1 && r.right <= F.right + 1) || fs <= 9) break;
     fs -= 1; b.style.fontSize = fs + 'px';
   }
+  // Oz 2026-11-29 ("move it up just a little so it sits perfectly in between"): WIN's centre on the bar plates' centre line
+  const P = b.querySelector('.rbL').getBoundingClientRect(), W = w.getBoundingClientRect(), dy = Math.round((P.top + P.height / 2) - (W.top + W.height / 2));
+  if (dy) w.style.translate = `0 ${dy}px`;
 }
 addEventListener('resize', () => requestAnimationFrame(() => requestAnimationFrame(rushFit)));
 // The big moments (a win tier, the Rush intro, the end-of-Rush total) fill the whole screen, not just the board (three-star review
@@ -3524,7 +3530,7 @@ async function showTier(round, tier, chain) {   // chain: a bonus end card follo
   }
   // a8: each leg's speed is continuous: a leg after a hold starts from rest, a leg into a hold (and the last one) slows into it, so
   // the figure never leaps on the first frame after a tier switch
-  legs.forEach((L, i) => { L.ease = [i > 0, L.hold || i === legs.length - 1]; });
+  legs.forEach((L, i) => { L.ease = [i > 0, L.hold || i === legs.length - 1]; L.ms = slowCount(L.ms); });
   const ease = k => k * k;   // a13 (Oz: "the count up starts slow and speeds up as it goes along"): every leg accelerates, then lands
   let shown = 0, jumped = false;
   // one switch for everything that belongs to a tier: class, frame, scene, word, sound, shake and pose, all in the same frame
@@ -3604,7 +3610,7 @@ async function showReceipt(round, modeDef, ms, count) {
   const num = $('rcpWin'); Numerals.paint(num); let jumped = false;
   if (round.payout > 0 && count && rcFrom < .999) {
     const tap = new Promise(r => { tapResolve = () => { jumped = true; r(); }; });
-    await Promise.race([tap, new Promise(res => { let last = performance.now(), k = 0; const d = calm(Math.min(3000, Math.round(1400 + 1600 * (1 - rcFrom))), 900); let nextTick = last;   /* a8: only the part not yet shown counts, 1.4 to 3 s */
+    await Promise.race([tap, new Promise(res => { let last = performance.now(), k = 0; const d = slowCount(calm(Math.min(3000, Math.round(1400 + 1600 * (1 - rcFrom))), 900)); let nextTick = last;   /* a8: only the part not yet shown counts, 1.4 to 3 s */
       const step = () => { if (jumped || !num.isConnected) return res(); const now = performance.now(); k = Math.min(1, k + countDt(now, last) * rate() / d); last = now;
         num.textContent = fmtMoney(Math.round(round.payout * (rcFrom + (1 - rcFrom) * k * k))); Numerals.paint(num);
         if (now >= nextTick && k < 1) { nextTick = now + 80; Sfx.tick(); }
@@ -3948,7 +3954,7 @@ async function peakBanner(spin) {
   b.animate([{ transform: 'translate(-50%,-50%) scale(.4)', opacity: 0 }, { transform: 'translate(-50%,-50%) scale(1.12)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 }], { duration: 260 / Math.max(rate(), .5), easing: 'ease-out', fill: 'forwards' });
   Hank.play(Hank.winClip(spin.pay)); Sfx.fanfare(Math.min(lv, 1));
   FX.burst(fr.left + fr.width / 2, fr.top + fr.height / 2, 'spark', 22);
-  const D = quick(1600, 900) / rate();   // a5: the banner counts 1.6 s at normal speed, Turbo 0.9 s; a9: about 0.7 s in a bonus at normal speed
+  const D = slowCount(quick(1600, 900)) / rate();   // a5: the banner counts 1.6 s at normal speed, Turbo 0.9 s; a9: about 0.7 s in a bonus at normal speed
   await Promise.race([skipped, new Promise(res => { const t0 = performance.now(); let nt = t0;
     const step = () => { if (skip || !num.isConnected) return res(); const now = performance.now(), k = Math.min(1, (now - t0) / D);
       Numerals.set(num, k < 1 ? (typeof stakeMoney === 'function' ? stakeMoney(Math.round(to * k * k), true) : fmtMoney(Math.round(to * k * k)))   /* the Stake format is exact; its rounded form while counting, as the other count-ups */ : money);
