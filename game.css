@@ -2754,9 +2754,81 @@ html body .sheet,html body #modalBuy .sheet.dtboard,html body .cfwin{
 #rushbar .rbG{display:none}
 html body #rushbar.split{display:grid;grid-template-columns:1fr var(--rbg,0px) 1fr;align-items:stretch;gap:0;padding:0;background:none!important;border-width:0!important;box-shadow:none!important}
 html body #rushbar.split .rbL,html body #rushbar.split .rbR{display:flex;align-items:baseline;gap:1.1em;padding:.35em 1.1em;background:linear-gradient(#3D5560,#1E2A33);border:3px solid var(--ink);border-radius:12px;box-shadow:0 0 0 2px #6F8794,0 4px 0 var(--ink)}
-html body #rushbar.split .rbL{justify-content:flex-end}
+html body #rushbar.split .rbL,html body #rushbar.split .rbR{justify-content:center}   /* a14 (Oz 2026-11-30): the bonus name sat against the WIN plate; both plates centre their words */
 html body #rushbar.split .rbG{display:block}
 html body #rushbar.split .rn{border-bottom:0;padding-bottom:0;margin-bottom:0}
 html body #rushbar.split{transform:translate(calc(-50% + var(--rbx,0px)),-30%)}
 html body #rushbar.split{width:max-content;max-width:none}   /* a13: an absolute box is capped at half the frame's width (left:50%); the split bar takes its own width so the gap stays round WIN */
 /* a14: the new bonus places are lit (lamps, lanterns, roses), so the well dims its copy of the scene to about 70 to 88% (was 20 to 60%): a hint of the place, the symbols on top */
+
+/* a14 (reviewer 2026-11-30: the bar was "pretty big for such little amount of text"): slimmer plates round the WIN plate */
+html body #rushbar.split{font-size:.86em}
+html body #rushbar.split .rbL,html body #rushbar.split .rbR{padding:.22em .9em;border-radius:10px}
+html:not(.haswin):has(#rushbar.on.split) body #app #winTicket{opacity:1;visibility:visible}   /* a14: in a bonus WIN always sits between the plates, $0.00 before the first win */
+html body #rushbar.split{transform:translate(calc(-50% + var(--rbx,0px)),calc(-30% + var(--rby,0px)))}
+
+/* ==== GROUND ==== */
+/* Petrik's perch (65-ground.js, Engine review 2026-11-30 "Mascot is floating in the Super Bonus"): a piece of ground under his feet in
+   every scene, placed by script from his own box, just under him in the stack; each scene's piece cross-fades with its backdrop.
+   A soft dark contact shadow sits on its top where his soles press. It hides with him (the moments) and never takes a tap. */
+#perch{position:fixed;z-index:2;pointer-events:none;overflow:hidden;transition:opacity .25s}
+#perch[hidden]{display:none}
+#perch .g{position:absolute;left:0;top:0;width:100%;height:var(--gh,100%);object-fit:fill;opacity:0;transition:opacity .5s;-webkit-user-drag:none;user-select:none}
+#perch .g:not([src]){visibility:hidden}
+#perch .g.on{opacity:1}
+/* the night scenes are darker than the props as painted: each sits into its backdrop's light */
+#perch .g-base{filter:brightness(.78) saturate(.9)}
+#perch .g-hole{filter:brightness(.8) saturate(.92)}
+#perch .g-tea{filter:brightness(.84)}
+#perch .g-heads{filter:brightness(.8)}
+#perch .shade{position:absolute;left:calc(var(--sx) - var(--sw) / 2);top:calc(var(--sy) - var(--sw) * .09);width:var(--sw);height:calc(var(--sw) * .2);border-radius:50%;background:radial-gradient(closest-side,#0B0F14b3,#0B0F1466 48%,#0B0F1400);filter:blur(1px)}
+#perch.fade{-webkit-mask-image:linear-gradient(#000 calc(100% - 14px),transparent);mask-image:linear-gradient(#000 calc(100% - 14px),transparent)}
+html.moment #perch{opacity:0}
+/* no perch (portrait: he stands on the frame's top stone): his own contact shadow, a little firmer, presses his soles onto the stone */
+html:not(.perched) #hank::before{left:27%;right:39%;top:84.8%;height:4.2%;background:radial-gradient(closest-side,#0B0F14c8,#0B0F1470 50%,#0B0F1400)}
+
+/* ==== AMBIENT ==== (76-ambient.js, Engine review "Lack of background animations"): slow living layers inside #bgfx, over the painted
+   backdrop and under everything else. Transform and opacity only, so the compositor runs them; nothing here takes a pointer event. */
+#amb{position:absolute;inset:0;pointer-events:none;overflow:hidden;contain:layout style}
+#amb *{pointer-events:none}
+#bgfx #amb .amb-s,#bgfx #amb .amb-in{position:absolute;inset:0;display:block}
+#bgfx #amb i{position:absolute;display:block;background:no-repeat center/100% 100%}
+.amb-s{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.amb-s.on{opacity:1;visibility:visible;transition:opacity .5s}
+/* only the scene on show runs; a hidden tab or a painted card scene over the backdrop pauses it all */
+.amb-s:not(.on) *,#amb.amb-paused *,html.moment.scened #amb *{animation-play-state:paused!important}
+#bgfx #amb .amb-off,#amb.amb-lite .amb-lite-off{display:none}
+/* parts cut from the art (make-ambient.py): swing = rotate on its string or hook, hang = a vine swaying from where it hangs,
+   wave = a pennant flapping from its pole. --a is the reach in degrees, --ox/--oy the pivot. */
+#amb .amb-part{transform-origin:var(--ox) var(--oy);animation:ambSwing var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform}
+#amb .amb-hang{animation-name:ambHang}
+#amb .amb-wave{animation-name:ambWave}
+@keyframes ambSwing{from{transform:rotate(calc(var(--a) * -1deg))}to{transform:rotate(calc(var(--a) * 1deg))}}
+@keyframes ambHang{from{transform:skewX(calc(var(--a) * -1deg))}to{transform:skewX(calc(var(--a) * 1deg))}}
+@keyframes ambWave{from{transform:skewY(calc(var(--a) * -1deg)) scaleX(.95)}to{transform:skewY(calc(var(--a) * 1deg)) scaleX(1)}}
+/* lights: lantern and lamp flames flicker, toadstools and the shaft light breathe */
+#amb .amb-glow{border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);will-change:opacity}
+#amb .amb-flicker{animation:ambFlicker var(--d) linear var(--dl) infinite}
+#amb .amb-pulse{animation:ambPulse var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes ambFlicker{0%{opacity:.62}11%{opacity:.9}19%{opacity:.7}33%{opacity:1}46%{opacity:.76}57%{opacity:.95}69%{opacity:.66}83%{opacity:1}100%{opacity:.62}}
+@keyframes ambPulse{from{opacity:.25}to{opacity:1}}
+/* moonbeams through the canopy: tall soft bands that brighten and drift a little */
+#amb .amb-beam{transform-origin:50% 0;background:radial-gradient(ellipse 50% 100% at 50% 0,#DCD6C824,#DCD6C800 100%);animation:ambBeam var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform,opacity}
+@keyframes ambBeam{from{transform:rotate(var(--r)) translateX(-12%);opacity:.3}to{transform:rotate(var(--r)) translateX(12%);opacity:1}}
+/* falling leaves and petals: the outer piece travels, the inner one sways and turns */
+#amb .amb-fall{animation:ambFall var(--d) linear var(--dl) infinite;will-change:transform,opacity}
+#amb .amb-fall>i{inset:0;animation:ambFlut var(--d) ease-in-out var(--dl) infinite alternate}
+#amb .amb-fall>.amb-petal{animation-name:ambTumble}
+@keyframes ambFall{0%{transform:translate3d(0,0,0);opacity:0}7%{opacity:1}86%{opacity:1}100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}}
+@keyframes ambFlut{from{transform:translateX(calc(var(--sw) * -1)) rotate(-38deg)}to{transform:translateX(var(--sw)) rotate(34deg)}}
+@keyframes ambTumble{0%{transform:translateX(calc(var(--sw) * -1)) rotate(-30deg) scaleX(1)}50%{transform:translateX(0) rotate(10deg) scaleX(.35)}100%{transform:translateX(var(--sw)) rotate(40deg) scaleX(1)}}
+/* the burrow: now and then a teacup, book, jar or watch tumbles down the shaft, smaller as it falls away; out of sight the rest of the time */
+#amb .amb-drop{animation:ambDrop var(--d) linear var(--dl) infinite;will-change:transform}
+@keyframes ambDrop{0%{transform:translate3d(0,0,0) rotate(0) scale(1)}26%{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot)) scale(.5)}100%{transform:translate3d(var(--dx),var(--dy),0) rotate(var(--rot)) scale(.5)}}
+/* tea party: stars twinkle */
+#amb .amb-star{animation:ambTwinkle var(--d) ease-in-out var(--dl) infinite alternate;will-change:transform,opacity}
+@keyframes ambTwinkle{from{transform:scale(.35);opacity:.2}to{transform:scale(1);opacity:1}}
+/* reduced motion: every part at rest, nothing falling, the lights steady */
+.rm #amb *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#amb *{animation:none!important}#amb .amb-fall,#amb .amb-drop{display:none!important}}
+.rm #amb .amb-fall,.rm #amb .amb-drop{display:none!important}
