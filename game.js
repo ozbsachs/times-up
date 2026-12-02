@@ -4789,7 +4789,7 @@ const UI = {
       ORDER: 'Stays on until you switch it off. Every spin the Rabbit throws 7 to 9 watches. They can still miss the lines.',
       LUNCH: `Straight into ${+r1.spins} free spins of ${BONUS[1].name}. It opens with one watch on the board.`,
       DINNER: `Straight into ${+r2.spins} free spins of ${BONUS[2].name}. It opens with two watches, one of them on a long timer.`,
-      BON: `Stays on until you switch it off. Every spin: 93% two Rabbit Holes and nothing, 5% (1 in 20) five Rabbit Holes and ${BONUS[3].name}, which always pays 2,000x or more, 2% (1 in 50) a straight max win spin, and in all 1 in 50 buys hit the max win. One real spin decides.`,
+      BON: `Stays on until you switch it off. Every spin: 86% two Rabbit Holes and nothing, 13% (about 1 in 7.5) five Rabbit Holes and ${BONUS[3].name}, which always pays 2,000x or more, and 0.5% (1 in 200) a straight max win spin. One real spin decides.`,
     };
     this._copy = copy; this._art = art;
     // the bet can be changed right here on the menu board (Oz 2026-11-23), not only inside a mode's confirm: every price follows
@@ -4799,7 +4799,7 @@ const UI = {
     // the drive-thru menu board (Oz 2026-11-13): three sections like a real fast-food sign, one row per buy with its picture, a one-line pitch and a big price.
     // Sides and the Secret Menu stay on spin after spin (a switch); Combos go straight into a Rush and sit last (Oz 2026-11-18). The full copy shows in the confirm popup and on hover.
     const pitch = { SALT: 'More Rabbit Holes. A bonus about 1 in 35', ORDER: '7 to 9 watches every spin', LUNCH: `${+r1.spins} free spins, opens with 1 watch`, DINNER: `${+r2.spins} free spins, opens with 2 watches`,
-      BON: '93% nothing, 5% Off With Their Heads (pays 2,000x+), max win 1 in 50' };   // the max-win odds on the card too (Engine WARN, Gate 5): every book at 33,333x in the out-v5 table, 1 in 49.94
+      BON: '86% nothing, 13% Off With Their Heads (pays 2,000x+), max win 1 in 200' };   // the max-win odds on the card too (Engine WARN, Gate 5). v6 math (Oz 2026-12-01 'hard set 1 in 200'): out-v6 BON table, max books exactly 1 in 200, bonus 1 in 7.53
     // Void-style buy menu (2026-11-26): one row of themed cards, cheapest first. Each card is the bonus's title plaque on its bonus
     // backdrop (Stage 5 art), five volatility dots, one line of text, the price big in gold and one button. Stay-on modes say Switch On.
     const ORDER_BY_PRICE = ['SALT', 'LUNCH', 'ORDER', 'DINNER', 'BON'];
@@ -4947,7 +4947,7 @@ const UI = {
         <div class="rs-stats"><div class="st"><b>${BONUS[k].holes}</b><span>Rabbit Holes start it</span></div><div class="st"><b>${+r.spins}</b><span>free spins, never more</span></div>
           <div class="st tm"><b><i class="mt tS">${T.S}</i><i class="mt tM">${T.M}</i><i class="mt tL">${T.L}</i></b><span>spins a Small, Medium and Large watch lasts</span></div></div>
         <p class="rs-open"><b>Opens with</b> ${esc(cal.openers[k])}.</p>
-        ${bm ? `<p class="rs-note">Or straight in from the Features menu: ${esc(bm.label)}, ${fmtPrice(bm.cost)} the bet.</p>` : `<p class="rs-note">Or from Now Or Never: 4.9% (1 in 20) of its spins land five Rabbit Holes and ${esc(BONUS[3].name)}.</p>`}
+        ${bm ? `<p class="rs-note">Or straight in from the Features menu: ${esc(bm.label)}, ${fmtPrice(bm.cost)} the bet.</p>` : `<p class="rs-note">Or from Now Or Never: 13% (about 1 in 7.5) of its spins land five Rabbit Holes and ${esc(BONUS[3].name)}.</p>`}
       </div></section>`; };
     const buyArt = { SALT: 1, LUNCH: 1, ORDER: 2, DINNER: 2, BON: 3 };
     const buyLine = { SALT: 'Rabbit Holes land more often: a bonus about 1 in 35 spins.', ORDER: 'Every spin the Rabbit throws 7 to 9 watches.', LUNCH: `Straight into ${+G.rush[0].spins} free spins of ${BONUS[1].name}.`, DINNER: `Straight into ${+G.rush[1].spins} free spins of ${BONUS[2].name}.`, BON: `One real spin decides: ${BONUS[3].name} or nothing.` };
