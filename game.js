@@ -182,7 +182,7 @@ const Sfx = {
   files: {}, busy: {}, buf: {}, stats: {}, fallbacks: {},
   // one Sound switch over everything (Engine guideline 107: a single control has to silence all audio); the two switches under it stay as they were
   soundOn: store.get('timesup.sound') !== '0',
-  setSound(on) { this.soundOn = !!on; store.set('timesup.sound', on ? '1' : '0'); this._apply(); this.setMusicVolume(this.musicVol * 100); this._musicSync(); },
+  setSound(on) { this.soundOn = !!on; if (!on) this._hbStop('sound off'); store.set('timesup.sound', on ? '1' : '0'); this._apply(); this.setMusicVolume(this.musicVol * 100); this._musicSync(); },
   _level() { return this.muted || !this.soundOn ? 0 : MASTER_VOL * this.vol; },
   // music has its own level and its own switch: the Sound effects switch and slider do not touch it (Oz 2026-11-18)
   musicVol: (v => (v === null || v === undefined || v === '' || isNaN(+v)) ? 0.8 : Math.max(0, Math.min(1, +v / 100)))(store.get(MUSIC_VOL_KEY)),
@@ -206,7 +206,7 @@ const Sfx = {
   },
   suspend() { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {}); },
   setMuted(m) {
-    this.muted = m; store.set(MUTE_KEY, m ? '1' : '0'); this._apply();
+    this.muted = m; store.set(MUTE_KEY, m ? '1' : '0'); this._apply(); if (m) this._hbStop('muted');
   },
   setVolume(pct) { this.vol = Math.max(0, Math.min(1, pct / 100)); store.set(VOL_KEY, Math.round(pct)); this._apply(); },
   setMusicVolume(pct) { this.musicVol = Math.max(0, Math.min(1, pct / 100)); store.set(MUSIC_VOL_KEY, Math.round(pct)); if (this.musicBus) { const t = this.ctx.currentTime, g = this.musicBus.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.linearRampToValueAtTime(this._musicLevel(), t + 0.03); } },
@@ -253,6 +253,17 @@ const Sfx = {
   _play(name, { rate = 1, vol = 1, at = 0, vary = false } = {}) {
     if (!this._ok()) return true;   // muted or not started: nothing plays, and no fallback either
     const b = this.buf[name]; if (!b) { this.fallbacks[name] = (this.fallbacks[name] || 0) + 1; return false; }
+    if (!this._admit(name, at)) return true;
+    if (vary) { rate *= 1 + (Math.random() - .5) * .07; vol *= 0.85 + Math.random() * .15; }
+    const c = this.ctx, g = c.createGain(); g.connect(this.sfxBus);
+    const s = this._src(name, { rate, vol, at }, g);
+    const live = { name, s, g }; (this.live || (this.live = new Set())).add(live);
+    if (WIN_PRI[name]) this.lastWin = name;
+    s.onended = () => { this.live.delete(live); s.disconnect(); g.disconnect(); };
+    return true;
+  },
+  // may this sound start now? (the one-voice rule for win sounds and the turbo rules). It also cuts what the new sound replaces.
+  _admit(name, at) {
     // a6 (Oz: "the audio gets super cluttered during win screens, only one audio at a time"): win sounds take one voice. A win sound
     // never starts over a louder one that is still playing (it is skipped), and it cuts any other win sound of its own rank or below.
     // The same sound may repeat over itself (the count ticks). Board sounds (reels, throws, landings) are not in this.
@@ -268,14 +279,50 @@ const Sfx = {
       for (const l of [...this.live]) if (l.name === name) this._cut(l);
       while (this.live.size >= 2) this._cut(this.live.values().next().value);
     }
-    if (vary) { rate *= 1 + (Math.random() - .5) * .07; vol *= 0.85 + Math.random() * .15; }
-    const c = this.ctx, s = c.createBufferSource(), g = c.createGain();
+    return true;
+  },
+  // one decoded file into dest: rate (pitch), vol, at (seconds from now), off (seconds into the file), lp / hp (filter cutoffs in Hz)
+  _src(name, { rate = 1, vol = 1, at = 0, off = 0, lp = 0, hp = 0 }, dest) {
+    const c = this.ctx, b = this.buf[name], s = c.createBufferSource(), g = c.createGain();
     s.buffer = b; s.playbackRate.value = rate; g.gain.value = vol;
-    s.connect(g); g.connect(this.sfxBus); s.start(c.currentTime + at);
-    const live = { name, s, g }; (this.live || (this.live = new Set())).add(live);
-    if (pri) this.lastWin = name;
-    s.onended = () => { this.live.delete(live); s.disconnect(); g.disconnect(); };
+    let n = s; for (const [type, f] of [['lowpass', lp], ['highpass', hp]]) if (f) { const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; n.connect(fl); n = fl; }
+    n.connect(g); g.connect(dest); s.start(c.currentTime + at, Math.max(0, Math.min(off, b.duration - 0.05)));
     this.stats[name] = (this.stats[name] || 0) + 1;
+    const tr = this.trail || (this.trail = []); tr.push({ cue: this._cue || name, name, rate: +rate.toFixed(3), vol: +vol.toFixed(2), at, off, lp, hp, t: +c.currentTime.toFixed(2) }); if (tr.length > 120) tr.shift();
+    return s;
+  },
+  // a low thump through dest: a sine falling from f to about half, with its octave on top so a phone speaker can hear it. Returns its oscillators.
+  _thump(t, f, vol, dur, dest) {
+    const c = this.ctx, out = [];
+    for (const [type, k, v] of [['sine', 1, vol], ['triangle', 2, vol * .3]]) {
+      const o = c.createOscillator(), g = c.createGain(); o.type = type;
+      o.frequency.setValueAtTime(f * k, t); o.frequency.exponentialRampToValueAtTime(f * k * .55, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.02); out.push(o);
+    }
+    return out;
+  },
+  // a layered stinger that counts as ONE win sound (tag) for the one-voice rule: the layers never cut each other, and the next win
+  // sound cuts them all together. Each layer is [file, options] or ['~boom', { at, f, vol, dur }] for a synth thump.
+  // dur fades the whole stack out by then. Turbo and Super Turbo keep it short: no later hits, and 1.2 s (0.8 s) at most.
+  _stack(tag, layers, { dur = 0, duck = 0 } = {}) {
+    if (!this._ok()) return true;
+    if (!this.buf[layers[0][0]]) { this.fallbacks[tag] = (this.fallbacks[tag] || 0) + 1; return false; }
+    if (!this._admit(tag, 0)) return true;
+    const fast = Time.turbo || Time.slam, c = this.ctx, t = c.currentTime;
+    if (fast) dur = Math.min(dur || 9, Time.sup || Time.slam ? 0.8 : 1.2);
+    const g = c.createGain(), all = []; g.connect(this.sfxBus); this._cue = tag;
+    for (const [name, o = {}] of layers) {
+      if (fast && o.at) continue;
+      if (name === '~boom') { all.push(...this._thump(t + (o.at || 0), o.f, o.vol, o.dur || .35, g)); (this.trail || (this.trail = [])).push({ cue: tag, name, f: o.f, vol: o.vol, at: o.at || 0 }); }
+      else if (this.buf[name]) all.push(this._src(name, o, g));
+    }
+    this._cue = null;
+    if (dur) { g.gain.setValueAtTime(1, t + Math.max(0, dur - 0.35)); g.gain.linearRampToValueAtTime(0, t + dur); all.forEach(s => { if (s.buffer) s.stop(t + dur + 0.02); }); }   // the synth thumps already end on their own
+    const live = { name: tag, s: all[0], g, all }; (this.live || (this.live = new Set())).add(live);
+    if (WIN_PRI[tag]) this.lastWin = tag;
+    let left = all.length; all.forEach(s => { s.onended = () => { if (--left) return; this.live.delete(live); g.disconnect(); }; });
+    if (duck) this._duck(dur ? Math.min(duck, dur) : duck);
     return true;
   },
   // a seamless loop: plays from LOOP_PAD to LOOP_PAD + its length, which is seamless even with an MP3 decoder's offset
@@ -318,7 +365,36 @@ const Sfx = {
     g.setValueAtTime(lo, t + sec); g.linearRampToValueAtTime(this._musicLevel(), t + sec + 0.8);
   },
   // a6: fade a playing sound out fast (the one-voice rule for win sounds)
-  _cut(l) { try { const t = this.ctx.currentTime; l.g.gain.cancelScheduledValues(t); l.g.gain.setValueAtTime(l.g.gain.value, t); l.g.gain.linearRampToValueAtTime(0, t + 0.07); l.s.stop(t + 0.08); } catch (e) {} this.live.delete(l); },
+  _cut(l) { const t = this.ctx.currentTime; try { l.g.gain.cancelScheduledValues(t); l.g.gain.setValueAtTime(l.g.gain.value, t); l.g.gain.linearRampToValueAtTime(0, t + 0.07); } catch (e) {} for (const s of l.all || [l.s]) try { s.stop(t + 0.08); } catch (e) {} this.live.delete(l); },
+
+  // ---- the heartbeat under a teased reel: a lub-dub thump pair, 84 bpm on the first teased reel and 8 bpm quicker on each one after
+  // (100 bpm on the third), started by tease(n) and stopped when the teased reel lands (its heavy reelStop), when the spin's reel bed
+  // stops, on a skip (slam), at the end of the round (stopBeds), when sound or effects are switched off, and after 8 s whatever happens.
+  _hbStart(n) {
+    this._hbStop('next');
+    if (!this._ok() || Time.slam) return;
+    const c = this.ctx, g = c.createGain(), bpm = Math.min(108, 84 + n * 8), period = 60 / bpm, t0 = c.currentTime;
+    g.gain.value = 1; g.connect(this.sfxBus);
+    const hb = this._hb = { g, period, bpm, n, next: t0 + 0.06, until: t0 + 8, beats: 0, oscs: new Set(), timer: 0 };
+    const pump = () => {
+      if (this._hb !== hb) return;
+      while (hb.next < c.currentTime + 0.25) {
+        if (hb.next > hb.until) return this._hbStop('cap');
+        for (const [dt, f, v] of [[0, 56, .85], [period * .3, 48, .6]]) for (const o of this._thump(hb.next + dt, f, v, .15, g)) { hb.oscs.add(o); o.onended = () => hb.oscs.delete(o); }
+        hb.next += period; hb.beats++;
+      }
+    };
+    hb.timer = setInterval(pump, 60); pump();
+    this.hbLog = (this.hbLog || []).concat({ ev: 'start', n, bpm, t: +t0.toFixed(2) }).slice(-40);
+  },
+  _hbStop(why) {
+    const hb = this._hb; if (!hb) return; this._hb = null; clearInterval(hb.timer);
+    const t = this.ctx.currentTime;
+    try { hb.g.gain.cancelScheduledValues(t); hb.g.gain.setValueAtTime(hb.g.gain.value, t); hb.g.gain.linearRampToValueAtTime(0, t + 0.04); } catch (e) {}
+    for (const o of hb.oscs) try { o.stop(t + 0.05); } catch (e) {}
+    setTimeout(() => { try { hb.g.disconnect(); } catch (e) {} }, 200);
+    this.hbLog = (this.hbLog || []).concat({ ev: 'stop', why, beats: hb.beats, t: +t.toFixed(2) }).slice(-40);
+  },
 
   // ---- old synth kit, still used as the fallback ----
   tone(freq, dur, { type = 'square', vol = 0.2, at = 0, to = null, attack = 0.004, pitch = this._pitch() } = {}) {
@@ -344,29 +420,31 @@ const Sfx = {
     const stop = () => { if (!this.beds.delete(stop)) return; const e = c.currentTime; g.gain.cancelScheduledValues(e); g.gain.setValueAtTime(g.gain.value, e); g.gain.linearRampToValueAtTime(0, e + 0.06); s.stop(e + 0.08); };
     this.beds.add(stop); return stop;
   },
-  stopBeds() { Array.from(this.beds).forEach(s => s()); this._musicTo('musicBase'); },   // a round is over: back to the base-game music
+  stopBeds() { Array.from(this.beds).forEach(s => s()); this._hbStop('round end'); this._tierLv = null; this._musicTo('musicBase'); },   // a round is over: back to the base-game music
 
   // ---- the cues the game calls ----
   click() { this._play('click', { vary: true }) || SYNTH.click.call(this); },
   spin() { if ((Time.turbo || Time.slam) && this.live) for (const l of [...this.live]) this._cut(l); this._play('spin') || SYNTH.spin.call(this); },
-  spinBed() { const stop = this._bedFile('spinBed', () => SYNTH.spinBed.call(this)); this._spinStop = stop; return stop; },
+  spinBed() { const bed = this._bedFile('spinBed', () => SYNTH.spinBed.call(this)), stop = () => { bed(); this._hbStop('reels down'); }; this._spinStop = stop; return stop; },   // the reels are all down: no heartbeat either
   // the player skipped: the reel whirr stops on the spot, so the landing thunks are all that is left to hear (Oz 2026-11-18)
   // ...and the build-up sounds that were timed to the slow reels (the tease roll, the spin whoosh) are cut with it, so nothing
   // drags on after the board has already landed
   slam() {
+    this._hbStop('skip');
     if (this._spinStop) { this._spinStop(); this._spinStop = null; }
     if (this.live && this.ctx) { const t = this.ctx.currentTime; for (const l of this.live) if (l.name === 'tease' || l.name === 'spin') { try { l.g.gain.cancelScheduledValues(t); l.g.gain.setValueAtTime(l.g.gain.value, t); l.g.gain.linearRampToValueAtTime(0, t + 0.05); l.s.stop(t + 0.06); } catch (e) { /* already over */ } } }
   },
   // heavy: the last reel, or a teased reel slamming down: the same thud, lower and louder, with the Rabbit Hole slap deep under it
-  reelStop(heavy) { if (!this._play('reelStop', heavy ? { rate: .8, vol: 1.3 } : { vary: true })) return SYNTH.reelStop.call(this); if (heavy) this._play('bagSlap', { rate: .55, vol: .35 }); },
+  reelStop(heavy) { if (heavy) this._hbStop('landed'); if (!this._play('reelStop', heavy ? { rate: .8, vol: 1.3 } : { vary: true })) return SYNTH.reelStop.call(this); if (heavy) this._play('bagSlap', { rate: .55, vol: .35 }); },
   // n: Bags landed so far this spin; the chime climbs a pentatonic step for each one
   bag(n) {
     if (!this._play('bagSlap', { vary: true })) return SYNTH.bag.call(this, n);
     const steps = [0, 2, 4, 7, 9, 12, 14, 16], k = steps[Math.max(0, Math.min(steps.length - 1, (n | 0) - 1))];
     this._play('bagChime', { rate: Math.pow(2, k / 12), at: 0.035 });
   },
-  // n: how many reels have teased already this spin; each one sits a little higher
-  tease(n = 0) { if (Time.slam) return; this._play('tease', { rate: Math.pow(1.06, Math.min(n, 5)) }) || SYNTH.tease.call(this, n); },   // a skipped spin has no time for a build-up
+  // n: how many reels have teased already this spin; each one sits a little higher, and its heartbeat runs a little quicker.
+  // Called with no n (the Now Or Never card) it is the riser alone: no reel is crawling, so no heartbeat.
+  tease(n) { if (Time.slam) return; const k = n | 0; this._play('tease', { rate: Math.pow(1.06, Math.min(k, 5)) }) || SYNTH.tease.call(this, k); if (n !== undefined) this._hbStart(k); },   // a skipped spin has no time for a build-up
   tossWarn() {},   // Time's Up: the swing whoosh at the release does this job
   lastTick() { this._play('lastTick', { vol: 1.1 }) || SYNTH.tick.call(this); },
   vanish() { this._play('watchVanish') || SYNTH.sizzle.call(this); },
@@ -380,8 +458,28 @@ const Sfx = {
   winTiny() { this._play('winTiny', { vary: true }) || SYNTH.winTiny.call(this); },
   winSmall() { this._play('winSmall') || SYNTH.winSmall.call(this); },
   line() { this._play('line', { vary: true }) || SYNTH.line.call(this); },
-  bagTrigger(n) { const k = Math.pow(2, (Math.max(3, Math.min(6, n | 0)) - 3) * 2 / 12); if (this._play('bagTrigger', { rate: k })) this._duck(1.2); else SYNTH.bagTrigger.call(this, n); },
-  fanfare(lv) { lv = Math.max(0, Math.min(4, lv | 0)); if (this._play('fanfare' + lv)) this._duck([1.6, 2.2, 2.8, 3.4, 4.2][lv]); else SYNTH.fanfare.call(this, lv); },
+  // the holes land: bright and on the board. The hit pitched by hole count (a whole step per hole past 3), its body an octave down
+  // under a lowpass, a shimmer copy an octave up through a highpass just after it, and the Rabbit Hole slap deep under the front.
+  bagTrigger(n) {
+    const k = Math.pow(2, (Math.max(3, Math.min(6, n | 0)) - 3) * 2 / 12);
+    if (!this._stack('bagTrigger', [['bagTrigger', { rate: k, vol: 1 }], ['bagTrigger', { rate: k / 2, vol: .5, lp: 500 }], ['bagSlap', { rate: .6, vol: .7 }],
+      ['bagTrigger', { rate: k * 2, vol: .3, hp: 2200, at: .06 }]], { dur: 1.4, duck: 1.4 })) SYNTH.bagTrigger.call(this, n);
+  },
+  // tier stingers: one 9.7 s recording (every fanfare file and bigOrder are the same take), so each tier is made bigger than the one
+  // before by pitch (whole steps up), gain, how far into the swell it starts (the take builds for 2.5 s; higher tiers jump in hotter),
+  // how long it rings, an octave copy on top, a deep copy under it, front hits, and on the top tiers later hits that keep climbing.
+  // While a tier card is up, a count step into a higher tier (countHit) plays that tier's stinger, so the sound climbs with the words.
+  fanfare(lv) {
+    lv = Math.max(0, Math.min(4, lv | 0)); this._tierLv = lv;
+    const f = 'fanfare' + lv, T = [[1, .75, 0, 2.2], [1.122, .9, .5, 3], [1.26, 1, .8, 3.8], [1.335, 1.1, 1, 4.6], [1.498, 1.2, 1.2, 6]][lv], [rate, vol, off, dur] = T;
+    const L = [[f, { rate, vol, off }]];
+    if (lv >= 1) L.push([f, { rate: rate * 2, vol: [0, .2, .28, .32, .38][lv], off, at: lv === 1 ? .12 : .1, hp: 900 }], ['countBoom', { rate: [1, 1, .85, .8, .75][lv], vol: [0, .55, .8, .9, 1][lv] }]);
+    if (lv >= 2) L.push([lv >= 3 ? 'bigOrder' : f, { rate: rate / 2, vol: [0, 0, .35, .45, .55][lv], off, lp: [0, 0, 600, 500, 700][lv] }], ['bagSlap', { rate: [0, 0, .7, .66, .6][lv], vol: [0, 0, .45, .55, .8][lv] }], ['~boom', { f: [0, 0, 62, 56, 50][lv], vol: [0, 0, .5, .6, .8][lv], dur: .45 }]);
+    if (lv >= 3) L.push(['countBoom', { rate: .95, vol: .7, at: .55 }], ['clang', { rate: .9, vol: .35, at: .55 }], ['~boom', { f: 60, vol: .55, at: .55 }]);
+    if (lv === 4) L.push(['clang', { rate: .7, vol: .45 }], ['countBoom', { rate: 1.05, vol: .8, at: 1.15 }], ['clang', { rate: 1.05, vol: .45, at: 1.15 }], ['~boom', { f: 70, vol: .5, at: 1.15 }],
+      [f, { rate: 2, vol: .25, off: 3, at: 2, hp: 1500 }]);
+    if (!this._stack(f, L, { dur, duck: dur })) SYNTH.fanfare.call(this, lv);
+  },
   tick() { this._play('tick', { vary: true }) || SYNTH.tick.call(this); },
   // art pass 2, the time's up moment, from sounds already in the set: the hands' fast sweep is the tick run quick and high, the stamp
   // is the Rabbit Hole slap pitched down with a soft clang under it; a watch on its last spin ticks softly as that spin starts
@@ -389,16 +487,31 @@ const Sfx = {
   stamp() { if (!this._play('bagSlap', { rate: .74, vol: 1 })) return SYNTH.splat.call(this); this._play('clang', { rate: .8, vol: .35, at: .01 }); },
   softTick() { this._play('tick', { rate: .9, vol: .45 }) || SYNTH.tick.call(this); },
   countHit(lv) {
+    if (this._tierLv != null && lv > this._tierLv && lv <= 4) return this.fanfare(lv);   // a step up into a bigger tier: its own stinger
     if (!this._play('countBoom')) return SYNTH.countHit.call(this, lv);   // a6: the boom alone (the bell on top was a second voice)
   },
   lose() { this._play('lose') || SYNTH.lose.call(this); },
-  rush(tier = 1) { tier = Math.max(1, Math.min(3, tier | 0)); if (this._play('rush' + tier)) this._duck(1.6); else SYNTH.rush.call(this, tier); this._musicTo('musicRush'); },
+  // the three bonus intros (one shared recording, the same take as the trigger), each its own colour so none sounds like the holes landing:
+  // 1 is darker and lower (3 steps down, lowpass), a boom under it and a muffled second hit; 2 is the take as recorded with a fifth on
+  // top and a second hit a step higher; 3 is brighter and higher (3 steps up) with an octave shimmer, a deep copy, and two more hits climbing.
+  rush(tier = 1) {
+    tier = Math.max(1, Math.min(3, tier | 0)); const f = 'rush' + tier;
+    const L = [
+      [[f, { rate: .84, vol: 1, lp: 2400 }], ['countBoom', { rate: .8, vol: .7 }], ['~boom', { f: 52, vol: .5 }], [f, { rate: .84, vol: .4, lp: 1500, at: .32 }]],
+      [[f, { rate: 1, vol: 1.05 }], [f, { rate: 1.498, vol: .35, at: .04 }], ['countBoom', { rate: .9, vol: .75 }], [f, { rate: 1.122, vol: .6, at: .3 }]],
+      [[f, { rate: 1.19, vol: 1.1 }], [f, { rate: 2.38, vol: .35, hp: 1500 }], [f, { rate: .595, vol: .55, lp: 500 }], ['bagSlap', { rate: .62, vol: .7 }], ['clang', { rate: .8, vol: .35 }],
+        ['~boom', { f: 48, vol: .7 }], [f, { rate: 1.335, vol: .65, at: .28 }], [f, { rate: 1.498, vol: .6, at: .56 }]],
+    ][tier - 1];
+    if (!this._stack(f, L, { dur: [1.6, 1.8, 2.4][tier - 1], duck: [1.6, 1.8, 2.4][tier - 1] })) SYNTH.rush.call(this, tier);
+    this._musicTo('musicRush');
+  },
   rushEnd() { this._play('rushEnd') || SYNTH.rushEnd.call(this); this._musicTo('musicBase'); },
   // One recorded stampede (ElevenLabs, 2026-11-20); a bigger Rush plays it a touch lower and louder. The recording swells to its peak
   // STAMPEDE_PEAK seconds in. It is started part-way in, so that peak always lands on the middle of the transition (where the dust
   // closes over the screen), and it is faded out as the transition ends: in Turbo and Super Turbo the sound is as short as the picture.
   stampede() {},   // Time's Up: the clock wipe ticks with Sfx.tick
-  bigOrder() { if (this._play('bigOrder')) this._duck(4); else SYNTH.bigOrder.call(this); },
+  // the max win takeover: the take deep and dark (4 steps down, lowpass) straight into its swell, with the slap and a boom under the front
+  bigOrder() { if (!this._stack('bigOrder', [['bigOrder', { rate: .8, vol: 1.2, off: 1, lp: 1800 }], ['bagSlap', { rate: .55, vol: .8 }], ['~boom', { f: 45, vol: .8, dur: .6 }]], { dur: 3.5, duck: 3.5 })) SYNTH.bigOrder.call(this); },
   buyConfirm() { this._play('buyConfirm') || SYNTH.buyConfirm.call(this); },
   buyCancel() { this._play('buyCancel') || SYNTH.buyCancel.call(this); },
   deposit() { this._play('deposit') || SYNTH.deposit.call(this); },
@@ -455,6 +568,7 @@ const SYNTH = {
 // read-only peek for the audio tests: which files decoded, how many buffers each cue started, which fell back to synth
 window.__friesAudio = { get ext() { return AUDIO_EXT; }, get stampedeAt() { return Sfx.stampedeAt || null; }, get loaded() { return Object.keys(Sfx.buf); }, get stats() { return Object.assign({}, Sfx.stats); }, get fallbacks() { return Object.assign({}, Sfx.fallbacks); },
   get state() { return Sfx.ctx ? Sfx.ctx.state : 'none'; }, get level() { return Sfx.master ? Sfx.master.gain.value : null; }, get music() { return Sfx.music ? Sfx.music.name : null; }, get musicOn() { return Sfx.musicOn; }, get beds() { return Sfx.beds.size; }, get musicLevel() { return Sfx.musicBus ? Sfx.musicBus.gain.value : null; },
+  get trail() { return (Sfx.trail || []).slice(); }, get heart() { return { on: !!Sfx._hb, bpm: Sfx._hb ? Sfx._hb.bpm : 0, log: (Sfx.hbLog || []).slice() }; }, get live() { return Sfx.live ? [...Sfx.live].map(l => l.name) : []; },
   cue(name, ...a) { if (typeof Sfx[name] === 'function' && !name.startsWith('_')) { const r = Sfx[name](...a); if (typeof r === 'function') setTimeout(r, 600); } } };   // tests fire each cue once
 
 // ---- 40-assets.js
@@ -1972,7 +2086,11 @@ const SymIdle = {
     if (!im) return;
     const c = f.parentNode.getBoundingClientRect(), r = im.getBoundingClientRect();
     if (!r.width || !c.width) return;
-    const d = devicePixelRatio || 1, px = v => (Math.round(v * d) / d).toFixed(3) + 'px';   // on whole device pixels, like the still
+    // v18 polish bar line 5: the box is the still's own layout box to the 1/64 px, never rounded. Rounding it to whole device pixels
+    // made it up to half a pixel wider or taller than the still (181 x 162 over 181.05 x 161.56 on a 1920 laptop), so the tile picture
+    // inside was scaled and placed a little differently and its gold rim shimmered while an idle played. Laid out on the very same
+    // fractional box, the browser snaps both pictures to the same device pixels at every size and DPR, so the swap is pixel exact.
+    const px = v => v + 'px';
     f.style.left = px(r.left - c.left); f.style.top = px(r.top - c.top); f.style.width = px(r.width); f.style.height = px(r.height);
     el.style.setProperty('--sr', getComputedStyle(im).borderTopLeftRadius);   // b2: the still's own corner, so the tile's corners never change when the layers swap in
   },
@@ -2015,7 +2133,7 @@ const SymIdle = {
       const el = p.el, P = p.clip = players[j], w = el.querySelector('.sia-w'), ch = el.querySelector('.sia-c');
       el.parentNode.parentNode._guardLast = p.b;
       this.fit(el, p.im);
-      { const r = el.getBoundingClientRect(); el.style.setProperty('--sp', (parseFloat(getComputedStyle(p.im).paddingTop) || r.width * .035).toFixed(2) + 'px'); }   // the still's own padding (a low sits smaller in its cell), like the CSS moves
+      { const r = el.getBoundingClientRect(), sp = getComputedStyle(p.im).paddingTop; el.style.setProperty('--sp', parseFloat(sp) ? sp : (r.width * .035) + 'px'); }   // v18 line 5: the still's exact padding, not rounded   // the still's own padding (a low sits smaller in its cell), like the CSS moves
       const cv = document.createElement('canvas'); cv.className = 'sia-v'; cv.width = ch.naturalWidth || 340; cv.height = ch.naturalHeight || 340;   // the char picture's own size: the clip is drawn just like it
       const cs = getComputedStyle(ch); cv.style.cssText = `position:absolute;inset:0;width:100%;height:100%;box-sizing:border-box;padding:${cs.paddingTop};border-radius:${cs.borderTopLeftRadius};object-fit:${cs.objectFit || 'contain'};display:block;max-width:none`;
       // b2 (polish bar line 5): a clip with a panel mask (the caterpillar) is drawn through it, so its rim stays the still's own pixels
@@ -2058,7 +2176,7 @@ const SymIdle = {
     // b2: the overlay is shown before it is measured (.sia is display:none until .on, so every pivot came out of a 0 x 0 box)
     el.classList.add('on'); im.classList.add('sia-hide');
     const r = el.getBoundingClientRect(), pad = parseFloat(getComputedStyle(im).paddingTop) || r.width * .035, bw = r.width - 2 * pad, bh = r.height - 2 * pad;
-    el.style.setProperty('--sp', pad.toFixed(2) + 'px');
+    el.style.setProperty('--sp', pad + 'px');   // v18 line 5: the still's exact padding (6.328 px, not 6.33), so the pictures sit where the still's do
     const ar = (ch.naturalWidth || 1) / (ch.naturalHeight || 1), dw = Math.min(bw, bh * ar), dh = dw / ar;
     w.style.transformOrigin = `${(pad + (bw - dw) / 2 + a.fx * dw).toFixed(1)}px ${(pad + (bh - dh) / 2 + a.fy * dh).toFixed(1)}px`;
     if (a.parts === 'crown') crownFit(el, pad + (bw - dw) / 2, pad + (bh - dh) / 2, dw, dh);
@@ -2903,6 +3021,10 @@ function fitTierCard(o) {
   // under the card is blurred and darkened (the board only; Petrik and the HUD stay sharp), so the count reads at a glance
   let v = o.querySelector('.tw-veil'); if (!v) { v = el('div', 'tw-veil'); o.insertBefore(v, o.firstChild); }
   v.style.cssText = `left:${r.left.toFixed(1)}px;top:${r.top.toFixed(1)}px;width:${r.width.toFixed(1)}px;height:${r.height.toFixed(1)}px`;
+  // v18 (Engine mock 2026-12-03: "31.75x your bet" cut off below the card at 1200x675): the whole card, its sub line and tap prompt
+  // included, fits inside the board; a card taller than the board shrinks until it does (room kept for the tap prompt added later)
+  const room = r.height * .9, ch = c.offsetHeight;
+  if (ch > room) { const w2 = w * room / ch; c.style.width = w2.toFixed(1) + 'px'; o.style.setProperty('--tcw', w2.toFixed(1) + 'px'); }
 }
 addEventListener('resize', () => { const o = $('moment'); if (o && /\btierwin\b/.test(o.className)) requestAnimationFrame(() => fitTierCard(o)); });
 function overlayOff() { CardRabbit.stop(); Scenes.off(); Clips.hush(false); for (const o of [$('boardOverlay'), $('moment')]) if (o) { o.className = ''; o.innerHTML = ''; } document.documentElement.classList.remove('moment'); }
@@ -3445,7 +3567,7 @@ async function rushIntro(rush) {
     setStage(rush.tier);
     const art = titleArt(rush.tier);   // the Rush's drawn title (three-star review: "the LUNCH RUSH thing looks rather low quality"); typed name if it is missing
     const name = bonusName(rush), holes = (BONUS[rush.tier] || {}).holes || '';
-    overlay('intro tier-' + rush.tier, `${cardRabbit('intro')}<div class="ov-kick">${Letters.line(holes, 'Rabbit Holes')}</div>${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}<div class="ov-num">${Letters.line(+rush.spins, 'Free Spins')}</div><div class="ov-sub">Every watch keeps its multiplier and counts down. When its time is up, it vanishes.</div><span class="ov-tap">Tap to start</span>`);
+    overlay('intro tier-' + rush.tier, `${cardRabbit('intro')}<div class="ov-kick">${Letters.line(holes, 'Rabbit Holes')}</div>${art ? `<div class="ov-plate"><img class="ov-title" src="${art}" alt=""><span class="ov-plate-name">${Letters.html(name)}</span></div>` : `<div class="ov-big ov-standin">${Letters.html(name)}</div>`}<div class="ov-num">${Letters.line(+rush.spins, 'Free Spins')}</div><div class="ov-sub">Every watch keeps its multiplier and counts down. When its time is up, it vanishes. <b class="ov-maxwin">Win up to ${fmtPlain(GAME.maxWin || 33333)}x</b></div><span class="ov-tap">Tap to start</span>`);
     Letters.paintLines($('moment'));   // b1: the drawn numerals on the holes and free spins lines
   });
   // the bonus has started: he jumps for joy (Oz 2026-11-26), and keeps at it while the card waits for the tap: one pass and then the
@@ -5261,11 +5383,11 @@ const INTRO_KEY = 'timesup.nointro';
 const Intro = {
   shown: false,
   skipped: () => store.get(INTRO_KEY) === '1',
-  // the watches in the picture show two real values from the math, so the art never promises a number the game cannot pay
+  // the watches in the picture show two real values from the math (v18: the range, smallest and biggest), so the art never promises a number the game cannot pay
   tokens() {
     const vals = [].concat(...Object.values((GAME && GAME.tiers) || {})).map(Number).filter(v => v > 1).sort((a, b) => a - b);
     const u = [...new Set(vals)];
-    return u.length >= 2 ? [u[0], u[1]] : [2, 3];
+    return u.length >= 2 ? [u[0], u[u.length - 1]] : [2, 3];   // v18 (polish bar line 21, volatility you can see): the smallest and the biggest watch, not the two smallest
   },
   label: () => (matchMedia('(hover:none) and (pointer:coarse)').matches ? 'Tap' : 'Click') + ' To Play',
   render() {

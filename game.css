@@ -2832,3 +2832,17 @@ html:not(.perched) #hank::before{left:27%;right:39%;top:84.8%;height:4.2%;backgr
 .rm #amb *{animation:none!important}
 @media (prefers-reduced-motion:reduce){#amb *{animation:none!important}#amb .amb-fall,#amb .amb-drop{display:none!important}}
 .rm #amb .amb-fall,.rm #amb .amb-drop{display:none!important}
+/* ==== v18 (Engine mock 2026-12-03) ==== */
+/* rank 1: the backdrop's ambient props (lamps, lanterns, pennants, petals) floated over every painted card: their .amb-s.on
+   visibility:visible beat the #bgs hide above (a visible child shows through a hidden parent). The painted card is the whole screen,
+   so the ambient layer goes entirely while one is up. */
+html.moment.scened #amb{display:none!important}
+/* rank 4: the bonus intro's "N Rabbit Holes" plate touched the top edge on a short laptop (1366x768): keep a clear band above it */
+html body #moment.intro .mo-card{padding-top:max(14px,3vh)!important;box-sizing:border-box;max-height:100vh}
+/* rank 15: Rules and Settings opened at different sizes, so the sheet jumped when switching between them: one size for both */
+:root:not([data-layout=portrait]) body #modalSet .sheet{max-width:min(96vw,1000px)!important;height:min(94vh,920px);max-height:100%}
+/* rank 2: the big-win card's own Rabbit stood over the BALANCE plate (all sizes) and, on a phone, over the info and sound buttons.
+   A big-win card leaves the board and the HUD in view, so the board Rabbit stays on show where he is planted (polish bar line 20:
+   he never leaves his spot) and the card's copy of him is not shown. He still plays the big-win clip (Hank picks it). */
+html.moment:has(#moment.tierwin.on) #hank{opacity:1!important}
+#moment.tierwin > .ov-rabbit{display:none!important}
