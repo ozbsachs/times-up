@@ -2817,6 +2817,10 @@ const brisk = () => (Time.turbo ? 1 : UI.rushing ? A9.bonus : A9.base);
 const quick = (normal, fast) => (Time.turbo ? fast : Math.round(normal * brisk()));
 // how long the WIN box counts a line win, by its size in x-bet: about 0.5 s for change, 1.1 s at 10x, up to 1.9 s (was 0.36 or 0.56 s)
 // a9: the bonus's count runs at A9.bonus; the base game's WIN count keeps its a5 length (Oz asked for it; only its throws and hits got quicker)
+// v17 (Oz 2026-12-02: "if its not a hit that shows up with a play card ... it needs to be quick dopamine hits on the wins"): a
+// win with no big-win card and no peak banner counts fast (about 0.4 to 0.5 s, no COUNT_SLOW) and gets out of the way quickly
+const SNAP = { pre: 140, post: 150, postBig: 500, postFree: 380, clip: 2.4 };
+const snapMs = pay => calm(Math.min(650, Math.round(350 + 160 * Math.log10(1 + Math.max(0, pay)))), pay >= 2 ? 560 : 360);
 const meterMs = pay => slowCount(UI.rushing && !Time.turbo ? 1200 : calm(Math.min(1900, Math.round(520 + 520 * Math.log10(1 + Math.max(0, pay)))), pay >= 2 ? 560 : 360));
 
 function setStage(tier) {
@@ -3129,7 +3133,7 @@ async function tickDown(spin) {
   for (const [b, l] of dropping) { Board.setLeft(b, l); b.el.classList.remove('ticked'); void b.el.offsetWidth; b.el.classList.add('ticked'); }
   if (dropping.some(([, l]) => l === 1)) { Sfx.lastTick(); trace('lastTick', dropping.filter(([, l]) => l === 1).length); }   // the dial and the digit turn red now
   if (going.length) await timesUp(going.map(([b]) => b));
-  await wait(going.length || dropping.length ? quick(280, 160) : 0);   // a5: the dropped timers are held a moment longer at normal speed
+  await wait(going.length ? quick(120, 80) : dropping.length ? quick(280, 160) : 0);   // v17: after a bust, straight on   // a5: the dropped timers are held a moment longer at normal speed
 }
 
 // Art pass 2: the time's up moment. The game holds before the next spin while each expiring watch's hands sweep to 12, it shakes, a
@@ -3139,13 +3143,14 @@ async function tickDown(spin) {
 // board stays near 0.9 s. It only runs on a spin where a watch runs out; it is read off the book's spin.baskets (left 1 before
 // the drop), so replay and a resumed round play it the same way.
 // a5 (Oz 2026-11-27: a calmer bonus, longer holds on expiries): normal speed sweeps, stamps and holds longer; Turbo keeps EXPIRY_FAST
-const EXPIRY_FAST = { sweep: 210, stamp: 140, hold: 150, settle: 150, gap: 80, gapAll: 150 };
-const EXPIRY_CALM = { sweep: 300, stamp: 180, hold: 290, settle: 220, gap: 110, gapAll: 200 };
+// v17 (Oz 2026-12-02: "clocks need to bust faster when its their last spin"): about half the old beat, near 0.5 s at normal speed
+const EXPIRY_FAST = { sweep: 120, stamp: 90, hold: 60, settle: 70, gap: 50, gapAll: 100 };
+const EXPIRY_CALM = { sweep: 160, stamp: 110, hold: 100, settle: 100, gap: 60, gapAll: 120 };
 // a9: the bonus's normal speed runs it at 0.65 (sweep 0.2 s, stamp and hold 0.3 s): the stamp still reads, the beat is shorter
-const EXPIRY_A9 = 1.08;   // a12: x1.3 with the rest of the bonus; a13: x1.28 again (bonus .585 -> .75)
+const EXPIRY_A9 = 1;   // v17: was 1.08   // a12: x1.3 with the rest of the bonus; a13: x1.28 again (bonus .585 -> .75)
 // round 4 (streamer: "the x50 expired with the same small stamp as an x2"): x10 and up gets a bigger stamp, a screen shake, a heavier
 // thud and 0.15 s more hold; x50 and up a bigger stamp still, a harder shake and 0.28 s more
-const EXPIRY_BIG = [{ min: 50, scale: 1.45, shake: 16, hold: 280 }, { min: 10, scale: 1.22, shake: 9, hold: 150 }];
+const EXPIRY_BIG = [{ min: 50, scale: 1.45, shake: 16, hold: 140 }, { min: 10, scale: 1.22, shake: 9, hold: 70 }];   // v17: holds halved
 const expiryBig = v => EXPIRY_BIG.find(x => +v >= x.min) || null;
 async function timesUp(list) {
   const EXPIRY = calm(EXPIRY_CALM, EXPIRY_FAST), n = list.length, k = n >= 5 ? .6 : n >= 3 ? .78 : 1, gap = n < 2 ? 0 : n === 2 ? EXPIRY.gap : EXPIRY.gapAll * (n >= 5 ? .7 : 1) / (n - 1);
@@ -3164,8 +3169,8 @@ async function timesUp(list) {
     if (i < 3) wait(stampMs * .7).then(() => { Sfx.stamp(); if (big) { Sfx.reelStop(true); FX.shake(big.shake); trace('timesUpBig', { v: b.value, scale: big.scale }); } });   // the thud lands with the stamp; more than three at once is one noise
     await wait(stampMs + hold + (big ? big.hold * a9 : 0));
     if (i === 0) Sfx.vanish();
-    Board.vanish(b, { race: 70, onBreak: () => { if (!broke) { broke = true; trace('timesUpBreak', n); } } });
-    await wait(70);
+    Board.vanish(b, { race: 40, onBreak: () => { if (!broke) { broke = true; trace('timesUpBreak', n); } } });
+    await wait(40);
   }));
   await wait(EXPIRY.settle * k * a9);
 }
@@ -3337,25 +3342,27 @@ async function showWins(spin, isFree) {
   for (const key of hitCells) { const [r, h] = key.split(':').map(Number), c = Board.cell(r, h), b = Board.baskets.get(key); cells.push([r, h]);
     if (b) add('watch', { host: b.el, canvas: b.cv, hide: b.img });
     else { Board.reels[r].img(h).classList.add('s-hit'); add(SYM[spin.grid[r][h]], { host: c, canvas: c._cv, hide: Board.reels[r].img(h) }); } }
-  groups.forEach((targets, k) => clips.push(Clips.play(k, targets, 1.5 / Math.max(.6, brisk()), true)));   // a9: the hit clips run quicker at normal speed (bonus 2.5x, base 2x), never frantic; Turbo as before
+  const held0 = holdsFinal(spin, isFree), snap = !held0 && !(isFree && spin.pay >= PEAK_X && !Time.hold) && !(!isFree && Show.tier);   // v17: no card, no banner = a quick hit
+  trace('snapWin', snap);
+  groups.forEach((targets, k) => clips.push(Clips.play(k, targets, (snap && !Time.turbo ? SNAP.clip : 1.5) / Math.max(.6, brisk()), true)));   // a9: the hit clips run quicker at normal speed (bonus 2.5x, base 2x), never frantic; Turbo as before
   popCells({ cells });
   for (const w of order) { trace('line', { line: w.line, pay: w.pay, mult: w.mult });
     const vs = w.cells.map(([r, h]) => Board.baskets.get(Board.key(r, h))).filter(Boolean).map(b => +b.value), sum = vs.reduce((a, v) => a + v, 0);
     if (vs.length && sum !== +w.mult) trace('multMismatch', { line: w.line, mult: w.mult, shown: vs }); }   // round 4 streamer: the card's Best multi must be a multiplier the board showed
   lineLabel(order.length > 1 ? linesLabelHtml(spin, true) : lineLabelHtml(order[0], true));
-  await wait(quick(300, 300));
+  await wait(snap ? quick(SNAP.pre, 140) : quick(300, 300));
   await comboMulti(spin);
   const held = holdsFinal(spin, isFree);   // a8: the total this spin reaches belongs to the tier card that follows
   const peak = isFree && spin.pay >= PEAK_X && !Time.hold && !held;   // a8: no peak banner on the spin that reaches the final total (the tier card follows, and a peak above the card's opening tier read backwards)
   Sfx.line(); if (!peak) LinePops.show(order, hidePay);   // each line's money pops up over its own symbols and sits about 2 s (no pops under the peak banner)
   lineLabel(order.length > 1 ? linesLabelHtml(spin, hidePay) : lineLabelHtml(order[0], hidePay));
   if (peak) await Promise.all([peakBanner(spin), Meter.to(base + spin.pay, quick(1600, 900), true)]);
-  else if (!held) await Meter.to(base + spin.pay, meterMs(spin.pay), isFree);   // a5: the count's length follows the win's size
+  else if (!held) await Meter.to(base + spin.pay, snap ? snapMs(spin.pay) : meterMs(spin.pay), isFree);   // a5: the count's length follows the win's size
   else await wait(meterMs(spin.pay));   // a8: the same beat, with no number moving
   trace('winCounted', { total: spin.total, text: Meter.text });
-  if (isFree) { await wait(quick(950, 500)); return; }   // the timers tick about 0.95 s after the win has landed (a5: was 0.5 s, Gate 5 had cut it from 3 s)
-  if (!big) { await wait(quick(450, 200)); return; }   // pocket change in the base game: the last clips finish under the next press
-  await Promise.race([Promise.all(clips), wait(quick(1400, 400))]);   // a5: a base win of 2x or more holds up to 1.4 s (was 0.9 s)
+  if (isFree) { await wait(snap ? quick(SNAP.postFree, 300) : quick(950, 500)); return; }   // the timers tick about 0.95 s after the win has landed (a5: was 0.5 s, Gate 5 had cut it from 3 s)
+  if (!big) { await wait(snap ? quick(SNAP.post, 120) : quick(450, 200)); return; }   // pocket change in the base game: the last clips finish under the next press
+  await Promise.race([Promise.all(clips), wait(snap ? quick(SNAP.postBig, 300) : quick(1400, 400))]);   // a5: a base win of 2x or more holds up to 1.4 s (was 0.9 s)
 }
 
 // Several watches on one winning line add up to one multiplier (the math adds them: x2 + x25 pays x27). Their numbers fly together
